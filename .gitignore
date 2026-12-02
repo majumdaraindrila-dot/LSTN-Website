@@ -5,3 +5,4 @@ site/dist-ssr/
 *.local
 .DS_Store
 preview-*.png
+v2-*.png
