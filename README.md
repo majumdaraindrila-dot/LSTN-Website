@@ -12,6 +12,7 @@ A responsive company website for LSTN, built with **React + Vite**. The build ou
 lstn-website/
 ├── README.md                  ← you are here
 ├── docs/
+│   ├── MESSAGING.md           ← voice, page structure, benefits library (v1 review)
 │   ├── EDITING-CONTENT.md     ← how to change text, images, links, logos
 │   ├── DEPLOYMENT-BLACKNIGHT.md ← step-by-step upload to Blacknight (FTP/FTPS)
 │   ├── CONTACT-FORM.md        ← how the enquiry form delivers messages
@@ -90,18 +91,20 @@ Deployment steps: **[docs/DEPLOYMENT-BLACKNIGHT.md](docs/DEPLOYMENT-BLACKNIGHT.m
 
 ## Pages
 
-| URL | Purpose | Main CTA |
+Every page follows the same structure: **what it is → why you should care → the outcome → proof → one CTA**. See `docs/MESSAGING.md`.
+
+| URL | Purpose | CTA |
 |---|---|---|
-| `/` | Home: hero, proof, why LSTN, what we do, events, outcomes, network, community, careers, partners | Join the Network → Circle |
-| `/about` | Mission & vision, story, community as infrastructure, ecosystem model (`#ecosystem`), founders & team | Explore the Ecosystem |
-| `/events` | Formats, event format, cities, highlights, testimonials. **No event calendar**, by design | Join Our Events → Circle |
-| `/community` | Global community, Circle platform, Germany/Switzerland hubs, benefits | Join the Global Hub → Circle |
-| `/careers` | Community-based vs traditional recruitment; professionals → Circle, employers → contact. **No job board**, by design | Get Matched / Hire Through LSTN |
-| `/partners` | Why partner, regional sponsorship, reach & audience, benefits, sponsors, success stories | Become a Partner → contact |
+| `/` | Home: hero, connection stats, why we exist (ecosystem graphic), six ways to grow, events, testimonials, logo wall, regions, careers, partners | Join the Network → Circle |
+| `/about` | Mission & vision, why we started, ecosystem model (`#ecosystem`), founders & team | Join the Network |
+| `/events` | Formats, outcomes, 12 roundtable topics, three Life Sciences hubs, highlights, testimonials. **No event calendar**, by design | Join the Network |
+| `/community` | Why a community, what you get (mentorship, answers, AI upskilling, network), hubs, proof, Circle platform | Join the Network |
+| `/careers` | Community-based vs traditional recruitment, companies first, then professionals, career community. **No job board**, by design | Find talent → contact · Get matched → talent form / Circle |
+| `/partners` | Audience (stats + donut charts), benefits, regional decks, past sponsors, success stories | Become a Partner → contact |
 | `/contact` | Enquiry types (preselect form topic), contact form, email & social | Send Message |
 | `/privacy`, `/imprint` | Legal templates (**must be completed**) | n/a |
 
-The CTA redirect map in the brief is implemented exactly. Links such as `/contact?topic=careers` preselect the matching enquiry type.
+Links such as `/contact?topic=careers` preselect the matching enquiry type.
 
 ## Design system
 

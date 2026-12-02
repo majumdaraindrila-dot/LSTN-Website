@@ -1,7 +1,8 @@
 import {
   CalendarDays, MonitorSmartphone, TrendingUp, ChartNoAxesCombined, Coins, Building2, Eye, Handshake,
   Users, UserRoundSearch, Presentation, Lightbulb, Mail, MapPin, Target, Infinity as InfinityIcon,
-  Telescope, Sparkles, Network, Globe,
+  Telescope, Sparkles, Network, Globe, GraduationCap, Zap, PiggyBank, ShieldCheck, ScanSearch, Cpu,
+  Stethoscope, Leaf,
 } from 'lucide-react'
 
 /** Map of semantic icon names (used in content files) to icon components. */
@@ -27,6 +28,15 @@ const map = {
   globe: Globe,
   mail: Mail,
   pin: MapPin,
+  mentor: GraduationCap,
+  speed: Zap,
+  cost: PiggyBank,
+  trusted: ShieldCheck,
+  insight: ScanSearch,
+  ai: Cpu,
+  shield: ShieldCheck,
+  clinical: Stethoscope,
+  leaf: Leaf,
 }
 
 export default function Icon({ name, ...props }) {

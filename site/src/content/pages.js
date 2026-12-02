@@ -3,108 +3,96 @@
  *  PAGE COPY
  * ============================================================================
  *  All visible text for each page lives here, in page order.
- *  Edit the strings — layouts update automatically.
- *  Images: paths point into /public/images.
+ *
+ *  Copy rules (from the v1 review — see docs/MESSAGING.md):
+ *   • Speak to the visitor: "you" and "we" — never "LSTN does…"
+ *   • Every page: what it is → why you should care → the outcome → proof → ONE CTA
+ *   • Each benefit from the benefits library appears once per page — no repeats
+ *   • American English ("aging", "organization")
+ *
  *  CTA destinations: `to` = page on this site, `href: 'circle'` = Circle link
  *  from site.js, any other `href` = external URL.
  * ============================================================================
  */
 
+const JOIN = { label: 'Join the Network', href: 'circle' }
+
 export const home = {
   hero: {
-    eyebrow: 'Life Sciences × Technology',
-    title: 'Where life sciences and technology connect to advance health',
-    highlight: 'connect', // word shown in lime
-    text: 'LSTN connects and advances leaders, founders, builders and operators in life sciences to build better relationships, unlock opportunities, knowledge, and skills, and collaborate to advance health.',
-    primary: { label: 'Join the Network', href: 'circle' },
-    secondary: { label: 'Explore Events', to: '/events' },
-    image: '/images/photos/event-room.webp',
-    // Optional background video (muted loop). Put the file in /public/videos and set e.g. '/videos/hero.mp4'.
-    video: null, // TODO add real LSTN event video
+    eyebrow: 'Home',
+    title: 'Advance yourself. Advance health.',
+    highlight: 'Advance health.', // shown in lime
+    text: 'Join a peer-to-peer community of founders, scientists, operators and investors across Life Sciences and Tech. Meet the people you need, learn what comes next — from AI to regulation — and grow your career or your company.',
+    primary: JOIN,
+    // Brief: active speed-networking shot, one pair in front, one behind.
+    image: '/images/photos/one-to-one-conversation.webp', // TODO replace with the new speed-networking hero photo
+    imagePosition: 'center 40%',
+    video: null, // TODO optional, e.g. '/videos/hero.mp4'
   },
   proof: {
     title: 'Connecting the people building the future of health.',
   },
   why: {
-    eyebrow: 'Why LSTN exists',
+    eyebrow: 'Why we exist',
     title: 'From silos to convergence.',
-    text: 'The biggest challenges in health cannot be solved by one technology, company or discipline alone. LSTN brings together the people, knowledge, technology, opportunities and capital needed to help these ecosystems connect, collaborate and grow.',
-    infraTitle: 'Community as Infrastructure.',
-    infraText: 'Facilitating connection, convergence, and coordination in life sciences to advance health and help you grow.',
-    cta: { label: 'About LSTN', to: '/about' },
+    text: 'The biggest challenges in health won’t be solved by one technology, company or discipline. We bring together the people, knowledge, technology and capital that need to meet — so the ecosystem can move faster, together.',
+    infraTitle: 'Community as infrastructure.',
+    infraText: 'You grow by being connected. When you grow, so does the future of health.',
   },
   whatWeDo: {
     eyebrow: 'What we do',
-    title: 'One network. Multiple ways to connect and grow.',
-    text: 'LSTN creates the infrastructure for meaningful connections and collaborations across the life sciences × tech ecosystem.',
+    title: 'One network. Six ways to grow.',
+    text: 'Everything we build — online and in person — is designed to give you a tangible result today, while moving health forward tomorrow.',
   },
   events: {
     eyebrow: 'Events',
-    title: 'Community-driven, curated networking. High-signal, less noise.',
+    title: 'Skip the noise. Meet the right people.',
     text: [
-      'Large conferences can be expensive, crowded and difficult to navigate.',
-      'LSTN creates curated, high-signal networking experiences designed to make it easier to build trust, meet the right people, and form new business development and collaborations.',
+      'Big conferences are expensive, crowded and leave the connecting to chance.',
+      'Our evenings are small by design: you’re matched with relevant people, you join a focused conversation with experts, and you leave with follow-ups — not a stack of business cards.',
     ],
-    formatTitle: 'Our flagship format',
     format: [
-      { title: 'Leaders and builders in the same room', text: 'Curating leaders, builders and operators across life sciences × tech to connect and address key challenges.' },
-      { title: 'Speed Networking', text: 'Connecting you with the right person or team through 1:1 matchmaking.' },
-      { title: 'Expert-led roundtables', text: 'Discuss key challenges to unlock new knowledge, skills and partnerships.' },
-      { title: '+ Open networking', text: 'Continue the conversations that matter most.' },
+      { title: 'Matched 1:1 conversations', text: 'We pair you with the people you should be talking to. No cold approaching.' },
+      { title: 'Expert-led roundtables', text: 'Practical insight on AI, regulation, clinical and go-to-market from people doing the work.' },
+      { title: 'Open networking', text: 'Continue the conversations that matter most to you.' },
     ],
     images: ['/images/photos/speed-networking-berlin.webp', '/images/photos/roundtable-berlin.webp', '/images/photos/one-to-one-conversation.webp'],
-    cta: { label: 'View Events', to: '/events' },
+    more: { label: 'How our events work', to: '/events' },
   },
   outcomes: {
-    eyebrow: 'Real connections. Real outcomes.',
-    title: 'More than networking.',
-    text: 'LSTN is designed to create connections that continue after the event ends.',
+    eyebrow: 'Proof',
+    title: 'Connections that turn into outcomes.',
+    text: 'What members tell us happened after they met someone through us.',
   },
   network: {
     eyebrow: 'The network',
-    title: 'Across life sciences. Across technology.',
-    text: 'LSTN connects professionals and organizations across:',
-    orgsTitle: 'Organizations represented across our network',
-    sponsorsTitle: 'Past event sponsors',
+    title: 'Who you’ll meet.',
+    text: 'People from global pharma, leading research institutes and fast-growing startups across:',
+    orgsTitle: 'Organizations in our network',
   },
   community: {
     eyebrow: 'Community',
-    title: 'One network. Multiple hubs.',
-    lead: 'Connect with the LSTN community online and in person.',
-    text: 'Meet professionals across life sciences × tech, discover events and opportunities, exchange knowledge and build relationships beyond individual events.',
-    cards: [
-      { title: 'Global Community', text: 'Connect through the LSTN online community.', cta: { label: 'Join the Global Hub', href: 'circle' } },
-      { title: 'Germany', text: 'Join the German life sciences × tech community and discover local events.', cta: { label: 'Join Germany', href: 'circleGermany' }, places: 'Berlin · Frankfurt–Rhein-Main' },
-      { title: 'Switzerland', text: 'Connect with the growing LSTN community in Switzerland.', cta: { label: 'Join Switzerland', href: 'circleSwitzerland' }, places: 'Basel' },
-    ],
-    more: { label: 'Explore Community', to: '/community' },
+    title: 'Local roots. Global reach.',
+    text: 'Meet in person in three Life Sciences hubs and stay connected online between events — with mentors, peers and answers when you need them.',
+    more: { label: 'Why a community', to: '/community' },
   },
   careers: {
     eyebrow: 'Careers',
-    title: 'Grow your career — or your team.',
-    lead: 'Great ecosystems depend on great people.',
-    text: 'LSTN supports professional growth and company growth through high-trust, community-driven recruitment, connecting life sciences × tech professionals with relevant opportunities and employers.',
-    talent: { title: 'Looking for your next opportunity?', cta: { label: 'Get Matched', href: 'circle' } },
-    employers: { title: 'Looking for talent?', cta: { label: 'Hire Through LSTN', to: '/contact?topic=careers' } },
-    more: { label: 'Explore Careers', to: '/careers' },
+    title: 'Hire faster. Get hired smarter.',
+    companies: { title: 'For companies', text: 'Find hard-to-find talent through people who understand your field — faster and at a fraction of agency costs.' },
+    talent: { title: 'For professionals', text: 'Get access to a trusted network of companies, hiring insights and roles you won’t find on job boards.' },
+    more: { label: 'Explore careers', to: '/careers' },
   },
   partners: {
-    eyebrow: 'Partners & sponsors',
-    title: 'Put your company at the center of advancing health.',
-    text: 'Partner with LSTN to connect with curated leaders and builders across life sciences × technology. Build your presence through:',
-    benefits: [
-      { icon: 'visibility', title: 'Brand Visibility', text: 'Build awareness before, during and after events.' },
-      { icon: 'bizdev', title: 'Business Development', text: 'Create meaningful relationships with potential clients and collaborators online and offline.' },
-      { icon: 'match', title: 'Curated Matchmaking', text: 'Meet relevant professionals through targeted networking, online and offline.' },
-      { icon: 'leadership', title: 'Thought Leadership', text: 'Lead conversations through expert roundtables and community activities.' },
-    ],
-    primary: { label: 'Become a Partner', to: '/contact?topic=partnerships' },
-    secondary: { label: 'Explore Partnerships', to: '/partners' },
+    eyebrow: 'Partners',
+    title: 'Put your company in the room.',
+    text: 'Reach decision-makers, lead the conversation at roundtables and build relationships that turn into business.',
+    more: { label: 'Partner with us', to: '/partners' },
   },
   finalCta: {
-    title: 'Join a growing community of leaders and builders advancing health at the intersection of life sciences and tech.',
-    primary: { label: 'Join the Network', href: 'circle' },
-    secondary: { label: 'Explore Upcoming Events', to: '/events' },
+    title: 'Your next connection is waiting.',
+    text: 'Join thousands of people advancing their careers, companies and the future of health.',
+    primary: JOIN,
   },
 }
 
@@ -112,265 +100,227 @@ export const about = {
   hero: {
     eyebrow: 'About us',
     title: 'Connecting people. Breaking silos. Advancing health.',
-    text: 'Life Sciences Tech Network (LSTN) is a growing community connecting professionals, innovators, and companies across life sciences and technology to advance health.',
+    text: 'We’re a community of people across Life Sciences and Tech who help each other grow — because better-connected people build better health.',
     image: '/images/photos/roundtable-berlin.webp',
   },
   mission: {
-    title: 'Our Mission',
-    text: 'To break down silos across life sciences and technology by connecting the right people, knowledge, resources, and opportunities.',
+    title: 'Our mission',
+    text: 'To connect you with the people, knowledge and opportunities you need to grow — and, together, to break down the silos holding health back.',
   },
   vision: {
-    title: 'Our Vision',
-    text: 'A connected global ecosystem where collaboration accelerates innovation, business growth, and better health outcomes.',
+    title: 'Our vision',
+    text: 'A connected global ecosystem where every person who wants to advance health has the network to do it.',
   },
   story: {
     eyebrow: 'Why we started',
     title: 'Great connections shouldn’t depend on expensive conferences.',
     text: [
-      'Traditional industry events can be costly, crowded, and often lack meaningful follow-up. Meanwhile, valuable knowledge, talent, and opportunities remain scattered across disconnected networks.',
-      'We started LSTN to change that — making high-value networking more accessible, targeted, and impactful.',
-      'Today, we’re building a strong network of founders, scientists, operators, investors, and industry leaders who come together to share knowledge, build relationships, and create real business opportunities.',
+      'We kept seeing the same thing: talented people and companies who should know each other, scattered across networks that never meet. Big events cost a lot and rarely lead anywhere.',
+      'So we built the alternative — small, focused events and an online community where the right introductions happen by design.',
+      'Today, founders, scientists, operators, investors and industry leaders use it to learn, find mentors, hire, get hired and close deals.',
     ],
     image: '/images/photos/one-to-one-conversation.webp',
   },
-  infrastructure: {
-    eyebrow: 'Community as Infrastructure',
-    title: 'Stronger connections. More trust. Better collaborations.',
-    text: [
-      'We believe trust is essential to real collaboration and innovation.',
-      'Through curated events, an online community, career connections, and cross-city collaboration, LSTN creates opportunities for people and organizations to connect, collaborate and grow.',
-    ],
-    closing: 'Because the future of health will need to be built together.',
-    cta: { label: 'Explore the Ecosystem', to: '/about#ecosystem' },
-  },
   ecosystem: {
-    eyebrow: 'Ecosystem model',
-    title: 'From fragmented ecosystems to collective advancement.',
-    text: 'Bringing people, expertise, data, technology, and capital together.',
+    eyebrow: 'Our model',
+    title: 'From fragmented ecosystems to one learning system.',
+    text: 'Science, technology and data only reach their potential when they feed into each other. Community is the infrastructure that makes that happen.',
   },
   team: {
     eyebrow: 'Founders & team',
-    title: 'Meet the People Behind LSTN',
-    text: 'Built by life sciences leaders and builders, LSTN brings together a team of founders, volunteers, and ambassadors committed to strengthening the ecosystem.',
+    title: 'The people behind the network.',
+    text: 'Built by Life Sciences leaders and builders — and powered by volunteers and ambassadors in every hub.',
     volunteersTitle: 'Volunteers & Ambassadors',
   },
   finalCta: {
-    title: 'Because the future of health is built together.',
-    primary: { label: 'Join the Network', href: 'circle' },
+    title: 'The future of health is built together.',
+    text: 'Be part of it.',
+    primary: JOIN,
   },
 }
 
 export const events = {
   hero: {
     eyebrow: 'Events',
-    title: 'Better networking. Less noise.',
-    text: 'Meet the people shaping life sciences and technology through curated conversations, expert-led discussions, and meaningful connections.',
-    primary: { label: 'Join Our Events', href: 'circle' },
-    note: 'Event announcements and registration happen in our Circle community.',
+    title: 'Skip the conference and social media noise.',
+    text: 'Small, focused evenings where you’re matched with the right peers, hear from people at the cutting edge, and leave with real next steps.',
     image: '/images/photos/event-hall.webp',
     video: null, // TODO optional short highlight video, e.g. '/videos/events-hero.mp4'
   },
   formats: {
-    eyebrow: 'Speed networking & roundtables',
-    title: 'Designed for meaningful connections.',
-    text: 'Skip the conference noise. Connect directly with relevant founders, operators, scientists, and industry leaders.',
+    eyebrow: 'What it is',
+    title: 'Two formats. One evening.',
+    text: 'Three hours that combine targeted introductions with practical insight.',
     cards: [
-      { title: 'Speed Networking', text: 'Focused 1:1 conversations that help you meet relevant people and make every introduction count.', image: '/images/photos/speed-networking-berlin.webp' },
-      { title: 'Expert Roundtables', text: 'Small-group discussions led by industry experts, designed to exchange knowledge and explore opportunities.', image: '/images/photos/roundtable-berlin.webp' },
+      { title: 'Speed networking', text: 'Short 1:1 conversations with people we’ve matched to you — so every introduction is worth your time.', image: '/images/photos/speed-networking-berlin.webp' },
+      { title: 'Expert roundtables', text: 'Small-group discussions led by practitioners, where you can ask the questions you can’t ask on stage.', image: '/images/photos/roundtable-berlin.webp' },
     ],
   },
-  format: {
-    eyebrow: 'Our event format',
-    title: 'Every conversation counts.',
-    text: 'A structured experience combining targeted introductions, practical insights, and open networking.',
+  outcomes: {
+    eyebrow: 'What you leave with',
+    title: 'Every connection counts.',
+    text: 'No one comes for the format. You come for what happens next.',
+    items: [
+      { icon: 'connections', title: 'The right contacts', text: 'Customers, partners, investors, mentors or your next hire — chosen for relevance, not luck.' },
+      { icon: 'knowledge', title: 'An edge on what’s next', text: 'Insight on AI, regulation and market shifts from the people shaping them.' },
+      { icon: 'opportunities', title: 'Concrete follow-ups', text: 'Pilots, projects and contracts have started at our tables.' },
+    ],
+    formatLine: ['3 hours', 'Matched 1:1 conversations', 'Expert-led roundtables', 'Open networking'],
+  },
+  topics: {
+    eyebrow: 'Roundtable topics',
+    title: 'What we’ve discussed.',
+    text: 'Each event has an overarching theme. These are the conversations our roundtables keep coming back to.',
+    pastHostsTitle: 'Roundtables led by experts from',
   },
   cities: {
-    eyebrow: 'Where we connect',
-    title: 'Local connections. Cross-border opportunities.',
-    text: 'Bringing life sciences × tech professionals together in key innovation hubs.',
+    eyebrow: 'Where we meet',
+    title: 'Three Life Sciences hubs.',
+    text: 'Local connections with cross-border reach.',
   },
   highlights: {
-    eyebrow: 'Past events & highlights',
-    title: 'See the network in action.',
-    text: 'From AI in Life Sciences to startup innovation, our events bring people and perspectives together.',
+    eyebrow: 'Highlights',
+    title: 'See it for yourself.',
+    text: 'From AI in Life Sciences to startup nights — a look inside the room.',
     items: [
       { topic: 'AI × Life Sciences', image: '/images/photos/event-room.webp', video: 'aiInLifeSciences' },
       { topic: 'Life Sciences Startups', image: '/images/photos/speed-networking-berlin.webp', video: 'lifeSciencesStartups' },
       { topic: 'Go-To-Market', image: '/images/photos/roundtable-wide.webp' },
-      { topic: 'Speed Networking', image: '/images/photos/attendee-close-up.webp' },
+      { topic: 'Speed networking', image: '/images/photos/attendee-close-up.webp' },
     ],
   },
   testimonials: {
     eyebrow: 'Testimonials',
-    title: 'Real conversations. Real outcomes.',
-    text: 'Connections that lead to collaborations, projects, and new business opportunities.',
+    title: 'What happened next.',
   },
   finalCta: {
-    title: 'Don’t miss the next connection.',
-    text: 'Join our community to discover events and stay connected.',
-    primary: { label: 'Join the Community', href: 'circle' },
+    title: 'Don’t miss the next one.',
+    text: 'Events are announced first in our community. Join to get your invite.',
+    primary: JOIN,
   },
 }
 
 export const community = {
   hero: {
     eyebrow: 'Community',
-    title: 'One network. Multiple hubs.',
-    subtitle: 'Connect locally. Collaborate globally.',
-    text: 'Join professionals across life sciences and technology to share knowledge, build relationships, and create opportunities.',
-    primary: { label: 'Join the Global Hub', href: 'circle' },
+    title: 'Your peers in Life Sciences and Tech. All year round.',
+    text: 'A place to ask, share, learn and be found — online every day, and in person in your hub.',
     image: '/images/photos/event-hall.webp',
   },
-  global: {
-    eyebrow: 'Global community',
-    title: 'Your network, beyond borders.',
-    text: 'Connect with professionals, innovators, and companies across global life sciences × tech ecosystems.',
-    cta: { label: 'Join the Global Community', href: 'circle' },
+  why: {
+    eyebrow: 'Why a community',
+    title: 'Not just another event.',
+    text: 'At a generic event you meet whoever happens to be there. In a community, you meet people who share your field, your challenges and your ambition — again and again.',
+    points: [
+      { title: 'Like-minded people', text: 'Everyone is building in Life Sciences and Tech, so conversations go deep, fast.' },
+      { title: 'A sense of belonging', text: 'Familiar faces at every event, and people who remember what you’re working on.' },
+      { title: 'Help that keeps going', text: 'Relationships continue online long after the evening ends.' },
+    ],
+  },
+  outcomes: {
+    eyebrow: 'What you get',
+    title: 'Become who you want to be — faster.',
+    text: 'Founders become better founders. BD people get more shots on goal. Scientists find their way into industry. Here’s how.',
+    items: [
+      { icon: 'mentor', title: 'Find a mentor — or become one', text: 'Learn from people a few steps ahead, or give back to the next generation of scientists and founders.' },
+      { icon: 'knowledge', title: 'Get your questions answered', text: 'Ask the community about regulation, fundraising, hiring or AI and get answers from people who’ve been there.' },
+      { icon: 'growth', title: 'Upskill for the age of AI', text: 'Stay current on LLMs, agentic tools, validation and the frameworks reshaping regulated work.' },
+      { icon: 'connections', title: 'Build a network that lasts', text: 'Grow relationships across companies, hubs and disciplines that compound over your career.' },
+    ],
+  },
+  hubs: {
+    eyebrow: 'Where we meet',
+    title: 'Three hubs. One network.',
+    text: 'Meet locally, connect globally — with members across Germany, Switzerland and beyond.',
   },
   platform: {
     eyebrow: 'Online platform',
-    title: 'Stay connected beyond events.',
-    text: 'One space to connect with members, exchange knowledge, and discover opportunities.',
+    title: 'Between events, it continues online.',
+    text: 'One shared space for every hub, on Circle.',
     features: [
-      { title: 'Community Feed', text: 'Updates, questions and conversations from members.' },
-      { title: 'Announcements', text: 'Be first to hear about upcoming events in every hub.' },
-      { title: 'Introduce Yourself', text: 'Share what you’re building and who you want to meet.' },
-      { title: 'Events & Matchmaking', text: 'Register for events and business matchmaking at speed.' },
+      { title: 'Community feed', text: 'Questions, wins and discussions from members.' },
+      { title: 'Announcements', text: 'Be first to hear about events in every hub.' },
+      { title: 'Introduce yourself', text: 'Say what you’re building and who you want to meet.' },
+      { title: 'Career space', text: 'Hiring trends, opportunities and peer advice.' },
     ],
     // Put a real Circle screenshot at this path to replace the placeholder.
     screenshot: null, // TODO e.g. '/images/circle-screenshot.webp'
-    cta: { label: 'Explore the Community', href: 'circle' },
-  },
-  hubs: {
-    eyebrow: 'Regional hubs',
-    title: 'Local communities. Global connections.',
-    text: 'Build stronger networks through regional engagement and collaboration.',
-    cards: [
-      { title: 'Germany', text: 'Connect with life sciences × tech professionals across Germany, including Berlin and Frankfurt–Rhein-Main.', places: ['Berlin', 'Frankfurt–Rhein-Main'], cta: { label: 'Join Germany', href: 'circleGermany' } },
-      { title: 'Switzerland', text: 'Explore connections and opportunities across Switzerland’s life sciences and technology ecosystem.', places: ['Basel'], cta: { label: 'Join Switzerland', href: 'circleSwitzerland' } },
-    ],
-  },
-  collaboration: {
-    eyebrow: 'Networking & collaboration',
-    title: 'From introductions to opportunities.',
-    text: 'Meet relevant people, exchange ideas, and build relationships that extend beyond individual events.',
-    steps: [
-      { title: 'Connect', text: 'Meet relevant people online and at curated events.' },
-      { title: 'Exchange', text: 'Share knowledge, challenges and perspectives.' },
-      { title: 'Collaborate', text: 'Turn relationships into projects and partnerships.' },
-    ],
-  },
-  benefits: {
-    eyebrow: 'Community benefits',
-    title: 'Find your people. Grow your possibilities.',
-    items: [
-      { icon: 'connections', title: 'Meaningful Connections', text: 'Meet people across life sciences and technology.' },
-      { icon: 'knowledge', title: 'Knowledge Exchange', text: 'Learn from expertise and perspectives across the ecosystem.' },
-      { icon: 'opportunities', title: 'Opportunities', text: 'Discover relevant collaborations and professional connections.' },
-      { icon: 'growth', title: 'Growth', text: 'Build your network, career, and business.' },
-    ],
   },
   finalCta: {
-    title: 'Your next connection starts here.',
-    text: 'Become part of the global life sciences × tech network.',
-    primary: { label: 'Join the Global Hub', href: 'circle' },
+    title: 'Find your people.',
+    text: 'Join the network and meet your peers online today.',
+    primary: JOIN,
   },
 }
 
 export const careers = {
   hero: {
     eyebrow: 'Careers',
-    title: 'The right connections create better opportunities.',
-    text: 'Connecting life sciences × tech professionals and employers through community-driven recruitment.',
-    primary: { label: 'Find Opportunities', href: 'circle' },
-    secondary: { label: 'Find Talent', to: '/contact?topic=careers' },
+    title: 'Hire faster. Get hired smarter.',
+    text: 'Community-based recruitment for Life Sciences and Tech — built on relationships, not keyword searches.',
     imageA: '/images/photos/speed-networking-berlin.webp',
     imageB: '/images/photos/roundtable-berlin.webp',
   },
   why: {
-    eyebrow: 'Why community-based recruitment',
-    title: 'Beyond job boards. Towards meaningful connections.',
-    text: 'Traditional recruitment often starts with job postings and CVs. LSTN brings people and companies together through industry-focused relationships, shared knowledge, and community engagement.',
-    traditional: ['Job posting first', 'Broad candidate searches', 'CV-led introductions', 'Often limited to active applicants'],
-    community: ['Professional connection first', 'Industry-focused network', 'Knowledge and relationship-led introductions', 'Potential to connect beyond active job seekers'],
-    note: 'These are descriptions of the two approaches, not performance guarantees.',
+    eyebrow: 'Why it works',
+    title: 'Beyond job boards and generalist recruiters.',
+    text: 'We already know the people. That changes who you can reach and how fast.',
+    community: ['Connection first, then the role', 'An industry-native network', 'Introductions based on knowledge and trust', 'Reaches people who aren’t actively looking'],
+    traditional: ['Job posting first', 'Broad, generic candidate searches', 'CV-led introductions', 'Limited to active applicants'],
+    note: 'These describe the two approaches, not guaranteed results.',
+  },
+  companies: {
+    eyebrow: 'For companies',
+    title: 'Cheaper. Faster. Better.',
+    text: 'Specialist roles take months to fill. Generalist recruiters don’t understand the science, send irrelevant CVs and charge a fortune. We work differently.',
+    image: '/images/photos/roundtable-wide.webp',
+    benefits: [
+      { icon: 'reach', title: 'People who get the role', text: 'We understand Life Sciences and Tech, so you only see candidates who fit.' },
+      { icon: 'speed', title: 'Shortlists in days', text: 'We already know our talent pool and can identify potential hires fast.' },
+      { icon: 'cost', title: 'A fraction of agency fees', text: 'And we only take on searches where we know we can help.' },
+    ],
   },
   professionals: {
     eyebrow: 'For professionals',
-    title: 'Your next opportunity starts with a connection.',
-    text: 'Discover relevant companies, build relationships, exchange knowledge, and explore career opportunities through the LSTN community.',
+    title: 'Opportunities you won’t find elsewhere.',
+    text: 'Get matched with roles through a network of companies we know and trust — with less competition than on job boards.',
     image: '/images/photos/one-to-one-conversation.webp',
     benefits: [
-      { icon: 'connections', title: 'Relevant Connections', text: 'Meet professionals and organizations across your field.' },
-      { icon: 'opportunities', title: 'Career Opportunities', text: 'Discover opportunities through the community.' },
-      { icon: 'growth', title: 'Professional Growth', text: 'Learn, share, and advance alongside industry peers.' },
+      { icon: 'trusted', title: 'Trusted company network', text: 'Direct access to hiring managers at companies we’ve worked with.' },
+      { icon: 'insight', title: 'Inside insight', text: 'Know what a company is really like before you apply.' },
+      { icon: 'globe', title: 'Unique roles', text: 'Including English-speaking jobs in the DACH region for international talent.' },
     ],
-    cta: { label: 'Join the Career Community', href: 'circle' },
-  },
-  employers: {
-    eyebrow: 'For employers',
-    title: 'Find talent through the power of community.',
-    text: 'Connect with professionals across biotech, pharma, medtech, digital health, and AI through an industry-focused network.',
-    image: '/images/photos/roundtable-wide.webp',
-    benefits: [
-      { icon: 'reach', title: 'Industry-Focused Reach', text: 'Connect with talent across relevant life sciences and technology disciplines.' },
-      { icon: 'match', title: 'Community-Based Matching', text: 'Discover professionals beyond conventional job applications.' },
-      { icon: 'longterm', title: 'Long-Term Relationships', text: 'Build meaningful connections with potential future team members.' },
-    ],
-    cta: { label: 'Hire Through LSTN', to: '/contact?topic=careers' },
   },
   resources: {
-    eyebrow: 'Career community & resources',
-    title: 'Connect. Learn. Advance.',
-    text: 'Access professional connections, industry insights, and career-related opportunities through the community.',
+    eyebrow: 'Career community',
+    title: 'Get guidance from peers who’ve done it.',
+    text: 'Our career space on Circle keeps you ahead between opportunities.',
     items: [
-      { icon: 'connections', title: 'Networking', text: 'Build relationships with peers, founders and hiring teams.' },
-      { icon: 'knowledge', title: 'Knowledge', text: 'Industry insights, roundtables and shared expertise.' },
-      { icon: 'growth', title: 'Career Growth', text: 'Opportunities surfaced through the community.' },
+      { icon: 'growth', title: 'Hiring trends', text: 'What companies are hiring for, and where.' },
+      { icon: 'insight', title: 'Positioning', text: 'CV, LinkedIn and interview advice for Life Sciences roles.' },
+      { icon: 'connections', title: 'Ask & share', text: 'Questions answered by peers and hiring managers.' },
     ],
-    cta: { label: 'Explore the Community', href: 'circle' },
   },
   finalCta: {
     title: 'Great careers and great teams start with the right people.',
-    professionals: { title: 'For professionals', text: 'Join the LSTN community on Circle to discover opportunities.', cta: { label: 'Join the Community', href: 'circle' } },
-    employers: { title: 'For employers', text: 'Tell us who you’re looking for and we’ll be in touch.', cta: { label: 'Find Talent', to: '/contact?topic=careers' } },
+    companies: { title: 'Hiring?', text: 'Tell us who you’re looking for. We’ll tell you honestly if we can help.', cta: { label: 'Find talent', to: '/contact?topic=careers' } },
+    // TODO: when the talent sign-up form is ready, set `links.talentForm` in site.js
+    professionals: { title: 'Looking?', text: 'Join the network and share your profile so we can match you.', cta: { label: 'Get matched', href: 'talentForm' } },
   },
 }
 
 export const partners = {
   hero: {
     eyebrow: 'Partners & sponsors',
-    title: 'Grow your business. Strengthen the ecosystem.',
-    text: 'Connect with the people, ideas, and opportunities shaping life sciences and technology.',
-    primary: { label: 'Become a Partner', to: '/contact?topic=partnerships' },
+    title: 'Get in front of the people who decide.',
+    text: 'Partner with us to meet founders, executives and buyers across Life Sciences and Tech — in rooms small enough for real conversations.',
     image: '/images/photos/event-room.webp',
   },
-  why: {
-    eyebrow: 'Why partner with LSTN',
-    title: 'Access to the right leaders and builders. Meaningful connections.',
-    text: 'LSTN connects your organization with founders, scientists, operators, investors, and decision-makers across life sciences × tech.',
-    cards: [
-      { icon: 'leadership', title: 'Decision-makers', text: 'Executives, senior leaders and founders make up the majority of our audience.' },
-      { icon: 'match', title: 'Curated rooms', text: 'Around 60 hand-picked participants per flagship event — high signal, less noise.' },
-      { icon: 'cities', title: 'Regional depth', text: 'Hubs in Berlin, Frankfurt–Rhein-Main and Basel, plus a global online community.' },
-      { icon: 'growth', title: 'Lasting impact', text: 'Visibility before, during and after events — online and in person.' },
-    ],
-  },
-  sponsorship: {
-    eyebrow: 'Sponsorship opportunities',
-    title: 'Put your brand at the center of innovation and growth.',
-    text: 'Support high-impact networking events and engage with relevant professionals across regional life sciences ecosystems.',
-    regions: [
-      { key: 'berlin', title: 'Berlin', country: 'Germany', text: 'Connect with founders, operators, and industry leaders through curated life sciences × tech events.', deckLabel: 'View Berlin Sponsorship' },
-      { key: 'frankfurt', title: 'Frankfurt–Rhein-Main', country: 'Germany', text: 'Build relationships across one of Germany’s key pharma, biotech, and innovation regions.', deckLabel: 'View Sponsorship Deck' },
-      { key: 'basel', title: 'Basel / Switzerland', country: 'Switzerland', text: 'Engage with professionals across Switzerland’s life sciences and technology ecosystem.', deckLabel: 'View Sponsorship Deck' },
-    ],
-  },
-  reach: {
-    eyebrow: 'Audience & reach',
-    title: 'Reach the leaders and builders driving innovation.',
-    text: 'A network spanning biotech, pharma, digital health, medtech, and AI.',
-    note: 'Audience composition based on 2026 sponsorship-deck figures.', // TODO confirm figures are current
+  audience: {
+    eyebrow: 'Who you’ll reach',
+    title: 'Decision-makers, not passers-by.',
+    text: 'Our audience spans biotech, pharma, digital health, medtech and AI — and most are senior.',
+    note: 'Audience composition based on 2026 sponsorship-deck figures.', // TODO update with current Circle data
     composition: [
       { label: 'Vertical', parts: [['Biotech', 30], ['Pharma', 25], ['Digital Health', 25], ['MedTech', 20]] },
       { label: 'Company type', parts: [['Startups', 40], ['Scale-ups', 25], ['Growth', 20], ['Corporate', 15]] },
@@ -379,28 +329,37 @@ export const partners = {
     ],
   },
   benefits: {
-    eyebrow: 'Partner benefits',
-    title: 'More than visibility. Real opportunities.',
-    text: 'Build relationships, position your expertise, and become part of an active professional community.',
+    eyebrow: 'What you get',
+    title: 'Visibility that turns into business.',
+    text: 'Every partnership is built around outcomes you can measure.',
     items: [
-      { icon: 'bizdev', title: 'Business Development', text: 'Build relationships with potential clients and collaborators.' },
-      { icon: 'visibility', title: 'Brand Visibility', text: 'Increase awareness before, during, and after LSTN events.' },
-      { icon: 'match', title: 'Curated Matchmaking', text: 'Connect with professionals relevant to your business.' },
-      { icon: 'leadership', title: 'Thought Leadership', text: 'Share expertise through roundtables and community activities.' },
+      { icon: 'bizdev', title: 'Pipeline', text: 'Meet qualified prospects and collaborators face to face.' },
+      { icon: 'leadership', title: 'Thought leadership', text: 'Host a roundtable on the topic you want to own.' },
+      { icon: 'match', title: 'Targeted introductions', text: 'We connect you with the profiles that matter to your business.' },
+      { icon: 'visibility', title: 'Presence', text: 'Be seen before, during and after each event — online and offline.' },
+    ],
+  },
+  sponsorship: {
+    eyebrow: 'Sponsorship by region',
+    title: 'Choose your hub.',
+    text: 'Each region has its own audience and calendar.',
+    regions: [
+      { key: 'berlin', title: 'Berlin', country: 'Germany', text: 'Founders, operators and industry leaders in Germany’s startup capital.', deckLabel: 'View Berlin deck' },
+      { key: 'frankfurt', title: 'Frankfurt Rhein-Main', country: 'Germany', text: 'One of Germany’s key pharma, biotech and innovation regions.', deckLabel: 'View deck' },
+      { key: 'basel', title: 'Basel–Zürich', country: 'Switzerland', text: 'Switzerland’s Life Sciences and technology ecosystem.', deckLabel: 'View deck' },
     ],
   },
   sponsors: {
     eyebrow: 'Past event sponsors',
-    title: 'Supported by organizations across life sciences.',
+    title: 'In good company.',
   },
   stories: {
     eyebrow: 'Success stories',
-    title: 'Partnerships that create impact.',
-    text: 'Discover how LSTN connections lead to collaborations and business opportunities.',
+    title: 'What partners got out of it.',
   },
   finalCta: {
-    title: 'Let’s create opportunities together.',
-    text: 'Partner with LSTN to connect, collaborate, and grow.',
+    title: 'Let’s grow your business together.',
+    text: 'Tell us what you want to achieve and we’ll put together the right package.',
     primary: { label: 'Become a Partner', to: '/contact?topic=partnerships' },
   },
 }
@@ -408,22 +367,22 @@ export const partners = {
 export const contact = {
   hero: {
     eyebrow: 'Contact',
-    title: 'Let’s connect.',
-    text: 'Have a question, an idea, or an opportunity to collaborate? We’d love to hear from you.',
+    title: 'Let’s talk.',
+    text: 'A question, an idea or a partnership in mind? We’d love to hear from you.',
   },
   types: {
     title: 'How can we help?',
-    text: 'Whether you’re interested in partnerships, community, careers, or events, start here.',
+    text: 'Pick a topic and we’ll make sure your message reaches the right person.',
     cards: [
-      { icon: 'mail', title: 'General Enquiries', text: 'Questions about LSTN or anything else.', topic: 'general' },
+      { icon: 'mail', title: 'General', text: 'Anything else on your mind.', topic: 'general' },
       { icon: 'bizdev', title: 'Partnerships', text: 'Sponsorship and partnership opportunities.', topic: 'partnerships' },
       { icon: 'connections', title: 'Community', text: 'Hubs, membership and volunteering.', topic: 'community' },
-      { icon: 'events', title: 'Careers & Events', text: 'Hiring through LSTN or event questions.', topic: 'careers' },
+      { icon: 'events', title: 'Careers & Events', text: 'Hiring through us, or event questions.', topic: 'careers' },
     ],
   },
   form: {
-    title: 'Start a conversation.',
-    text: 'Tell us a little about your enquiry and we’ll direct it to the right place.',
+    title: 'Send us a message.',
+    text: 'We usually reply within two working days.', // TODO confirm response time
     topics: [
       { value: 'general', label: 'General' },
       { value: 'partnerships', label: 'Partnerships & Sponsorships' },
@@ -436,6 +395,6 @@ export const contact = {
   },
   social: {
     title: 'Stay connected.',
-    text: 'Follow LSTN and explore our professional community.',
+    text: 'Follow us and join the conversation.',
   },
 }

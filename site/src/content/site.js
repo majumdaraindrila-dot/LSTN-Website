@@ -31,6 +31,10 @@ export const links = {
   circleGermany: 'https://bit.ly/lstn-circle', // TODO confirm Germany hub URL
   circleSwitzerland: 'https://bit.ly/lstn-circle', // TODO confirm Switzerland hub URL
 
+  // Careers "Get matched" button. Falls back to Circle until the talent
+  // sign-up form is ready — then paste the form URL here.
+  talentForm: 'https://bit.ly/lstn-circle', // TODO replace with talent sign-up form URL
+
   linkedin: 'https://www.linkedin.com/company/life-sciences-tech-network/', // TODO confirm LinkedIn company URL
   newsletter: 'https://linktr.ee/lifesciencestechnetwork', // TODO replace with newsletter sign-up URL
   linktree: 'https://linktr.ee/lifesciencestechnetwork',
@@ -56,9 +60,10 @@ export const links = {
  * Headline statistics. One source of truth used across Home, Events and Partners.
  */
 export const stats = {
-  followers: { value: 5000, suffix: '+', label: 'Unique followers across the globe' }, // TODO confirm (sponsorship deck says 4,250+)
-  participants: { value: 60, suffix: '', label: 'Curated participants at flagship events' },
-  organizations: { value: 15, suffix: '+', label: 'Organizations supporting the LSTN community' },
+  followers: { value: 5000, suffix: '+', label: 'Unique followers across the globe' }, // TODO confirm with latest LinkedIn/Circle numbers
+  connections: { value: 3000, suffix: '+', label: 'Connections made between members' }, // TODO confirm
+  hubs: { value: 3, suffix: '', label: 'Life Sciences hubs: Berlin, Frankfurt Rhein-Main, Basel–Zürich' },
+  sponsors: { value: 15, suffix: '+', label: 'Organizations have sponsored our events' },
 }
 
 /**
@@ -110,41 +115,41 @@ export const footer = {
  */
 export const seo = {
   '/': {
-    title: 'LSTN — Life Sciences Tech Network | Where life sciences and technology connect',
+    title: 'Life Sciences Tech Network — Advance yourself. Advance health.',
     description:
-      'LSTN connects leaders, founders, builders and operators across life sciences and technology through curated events, an online community and community-driven recruitment.',
+      'A peer-to-peer community for founders, scientists, operators and investors in Life Sciences and Tech. Meet the right people, learn what’s next and grow your career or company.',
   },
   '/about': {
-    title: 'About LSTN — Connecting people. Breaking silos. Advancing health.',
+    title: 'About us — Life Sciences Tech Network',
     description:
-      'Why Life Sciences Tech Network exists, our mission and vision, the ecosystem we are building and the people behind it.',
+      'Why we exist, our mission and vision, our community model and the people behind the network.',
   },
   '/events': {
-    title: 'Events — Speed networking & expert roundtables | LSTN',
+    title: 'Events — Speed networking & expert roundtables | Life Sciences Tech Network',
     description:
-      'Curated, high-signal life sciences × tech networking: 1:1 speed networking, expert-led roundtables and open networking in Berlin, Frankfurt–Rhein-Main and Basel.',
+      'Small, focused evenings in Berlin, Frankfurt Rhein-Main and Basel–Zürich: matched 1:1 conversations, expert roundtables and real follow-ups.',
   },
   '/community': {
-    title: 'Community — One network. Multiple hubs. | LSTN',
+    title: 'Community — Your peers in Life Sciences and Tech | Life Sciences Tech Network',
     description:
-      'Join the global LSTN community and regional hubs in Germany and Switzerland to share knowledge, build relationships and create opportunities.',
+      'Find mentors, get answers, upskill for the age of AI and build a lasting network — online and in person.',
   },
   '/careers': {
-    title: 'Careers — Community-driven recruitment | LSTN',
+    title: 'Careers — Hire faster. Get hired smarter. | Life Sciences Tech Network',
     description:
-      'Connecting life sciences × tech professionals and employers through high-trust, community-driven recruitment.',
+      'Community-based recruitment for Life Sciences and Tech: specialist talent for companies, trusted opportunities for professionals.',
   },
   '/partners': {
-    title: 'Partners & Sponsors — Grow your business with LSTN',
+    title: 'Partners & Sponsors | Life Sciences Tech Network',
     description:
-      'Partner with LSTN to reach curated leaders and builders across biotech, pharma, digital health, medtech and AI through events and community.',
+      'Reach decision-makers across biotech, pharma, digital health, medtech and AI through events, roundtables and our community.',
   },
   '/contact': {
-    title: 'Contact LSTN — Let’s connect',
+    title: 'Contact us | Life Sciences Tech Network',
     description:
-      'Get in touch with Life Sciences Tech Network about partnerships, sponsorship, community, careers or events.',
+      'Get in touch about partnerships, sponsorship, community, careers or events.',
   },
-  '/privacy': { title: 'Privacy Policy | LSTN', description: 'Privacy policy of Life Sciences Tech Network.' },
-  '/imprint': { title: 'Imprint | LSTN', description: 'Legal notice (Impressum) of Life Sciences Tech Network.' },
-  '/404': { title: 'Page not found | LSTN', description: 'The page you were looking for could not be found.' },
+  '/privacy': { title: 'Privacy Policy | Life Sciences Tech Network', description: 'Privacy policy of Life Sciences Tech Network.' },
+  '/imprint': { title: 'Imprint | Life Sciences Tech Network', description: 'Legal notice (Impressum) of Life Sciences Tech Network.' },
+  '/404': { title: 'Page not found | Life Sciences Tech Network', description: 'The page you were looking for could not be found.' },
 }

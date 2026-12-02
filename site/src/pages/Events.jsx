@@ -1,10 +1,11 @@
 import { Play } from 'lucide-react'
 import { events as c } from '../content/pages'
 import { links } from '../content/site'
-import { testimonials, eventFormat, cities } from '../content/shared'
+import { testimonials, cities, roundtableTopics, pastRoundtableHosts } from '../content/shared'
 import PageHero from '../components/ui/PageHero'
 import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
+import Icon from '../components/ui/Icon'
 import Placeholder from '../components/ui/Placeholder'
 import { TestimonialCarousel } from '../components/ui/Testimonials'
 import CtaBand from '../components/ui/CtaBand'
@@ -12,9 +13,9 @@ import CtaBand from '../components/ui/CtaBand'
 export default function Events() {
   return (
     <>
+      {/* What it is */}
       <PageHero variant="image" {...c.hero} />
 
-      {/* Speed networking & roundtables */}
       <section className="section section--light" aria-labelledby="formats-title">
         <div className="container">
           <SectionHead eyebrow={c.formats.eyebrow} title={<span id="formats-title">{c.formats.title}</span>} text={c.formats.text} layout="split" />
@@ -32,23 +33,49 @@ export default function Events() {
         </div>
       </section>
 
-      {/* Event format */}
-      <section className="section section--deep" aria-labelledby="format-title">
+      {/* Outcome */}
+      <section className="section section--deep" aria-labelledby="outcomes-title">
         <div className="container">
-          <SectionHead eyebrow={c.format.eyebrow} title={<span id="format-title">{c.format.title}</span>} text={c.format.text} layout="center" />
-          <Reveal as="ol" className="format-steps" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-            {eventFormat.map((f) => (
-              <li className="format-step" key={f.label}>
-                <span className="format-step__value">{f.value}{f.unit && <small>{f.unit}</small>}</span>
-                <p>{f.label}</p>
-              </li>
+          <SectionHead eyebrow={c.outcomes.eyebrow} title={<span id="outcomes-title">{c.outcomes.title}</span>} text={c.outcomes.text} layout="center" />
+          <div className="grid grid--3">
+            {c.outcomes.items.map((o, i) => (
+              <Reveal key={o.title} className="card card--dark" delay={i * 0.08}>
+                <span className="icon-badge icon-badge--lg"><Icon name={o.icon} /></span>
+                <h3>{o.title}</h3>
+                <p>{o.text}</p>
+              </Reveal>
             ))}
+          </div>
+          <Reveal as="ul" className="format-line" aria-label="Event format">
+            {c.outcomes.formatLine.map((f) => <li key={f}>{f}</li>)}
           </Reveal>
         </div>
       </section>
 
-      {/* Where we connect */}
-      <section className="section section--white" aria-labelledby="cities-title">
+      {/* Roundtable topics */}
+      <section className="section section--white" aria-labelledby="topics-title">
+        <div className="container">
+          <SectionHead eyebrow={c.topics.eyebrow} title={<span id="topics-title">{c.topics.title}</span>} text={c.topics.text} layout="split" />
+          <Reveal as="ul" className="topic-grid">
+            {roundtableTopics.map((t, i) => (
+              <li key={t.topic} className="topic">
+                <span className="topic__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <Icon name={t.icon} className="topic__icon" />
+                <span>{t.topic}</span>
+              </li>
+            ))}
+          </Reveal>
+          <Reveal className="hosts mt-lg">
+            <h3 className="logo-wall__title">{c.topics.pastHostsTitle}</h3>
+            <ul className="hosts__list">
+              {pastRoundtableHosts.map((h, i) => <li key={i} className={h.startsWith('[') ? 'is-placeholder' : ''}>{h}</li>)}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Where we meet */}
+      <section className="section section--light" aria-labelledby="cities-title">
         <div className="container">
           <SectionHead eyebrow={c.cities.eyebrow} title={<span id="cities-title">{c.cities.title}</span>} text={c.cities.text} layout="split" />
           <div className="grid grid--3">
@@ -67,7 +94,7 @@ export default function Events() {
         </div>
       </section>
 
-      {/* Past events & highlights */}
+      {/* Proof: highlights */}
       <section className="section section--dark" aria-labelledby="highlights-title">
         <div className="container">
           <SectionHead eyebrow={c.highlights.eyebrow} title={<span id="highlights-title">{c.highlights.title}</span>} text={c.highlights.text} layout="split" />
@@ -82,7 +109,7 @@ export default function Events() {
                     <h3>{item.topic}</h3>
                     {item.video && (videoUrl ? (
                       <a className="btn btn--primary btn--sm" href={videoUrl} target="_blank" rel="noopener noreferrer">
-                        <Play aria-hidden="true" /> Watch Highlights<span className="visually-hidden">: {item.topic} (opens in a new tab)</span>
+                        <Play aria-hidden="true" /> Watch highlights<span className="visually-hidden">: {item.topic} (opens in a new tab)</span>
                       </a>
                     ) : (
                       <span className="btn btn--secondary btn--sm" aria-disabled="true"><Play aria-hidden="true" /> Highlight reel coming soon</span>
@@ -95,14 +122,15 @@ export default function Events() {
         </div>
       </section>
 
-      {/* Testimonials */}
+      {/* Proof: testimonials */}
       <section className="section section--pink" aria-labelledby="testimonials-title">
         <div className="container">
-          <SectionHead eyebrow={c.testimonials.eyebrow} title={<span id="testimonials-title">{c.testimonials.title}</span>} text={c.testimonials.text} layout="split" />
-          <Reveal><TestimonialCarousel items={[testimonials.dennis, testimonials.julian, testimonials.rizgar]} /></Reveal>
+          <SectionHead eyebrow={c.testimonials.eyebrow} title={<span id="testimonials-title">{c.testimonials.title}</span>} />
+          <Reveal><TestimonialCarousel items={[testimonials.dennis, testimonials.julian, testimonials.rizgar, testimonials.paulina]} /></Reveal>
         </div>
       </section>
 
+      {/* One CTA */}
       <CtaBand title={c.finalCta.title} text={c.finalCta.text} primary={c.finalCta.primary} />
     </>
   )

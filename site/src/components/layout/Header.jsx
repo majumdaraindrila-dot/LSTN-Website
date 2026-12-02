@@ -46,10 +46,7 @@ export default function Header() {
         <div className="container site-header__inner">
           <Link to="/" className="brand" aria-label={`${site.name} — home`}>
             <Logo title="" aria-hidden="true" />
-            <span className="brand__text">
-              Life Sciences Tech Network
-              <small>Life sciences × tech</small>
-            </span>
+            <span className="brand__text">Life Sciences Tech Network</span>
           </Link>
           <nav className="main-nav" aria-label="Main">
             {nav.map((item) => (

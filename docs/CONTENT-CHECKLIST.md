@@ -2,51 +2,55 @@
 
 Every item below is a placeholder or an unconfirmed value in the current build. Search the code for `TODO` to find each one.
 
+## From the v1 review (action items)
+
+- [ ] **Hero photo:** an active speed-networking shot with one pair in front and one behind. Currently a 1:1 conversation photo as a stand-in (`home.hero.image` in `pages.js`).
+- [ ] **Logo wall (Nicholas):** finalize max 15–18 logos, mostly bigger names plus good startups. idalab and Galagos are removed. Add Basel / Swiss names (e.g. Roche, Novartis) once logo files and approval exist (`networkOrganizations` in `shared.js`).
+- [ ] **Testimonials:** collect new ones and get written permission. The current four from the 2026 deck are placeholders.
+- [ ] **Roundtable topics:** confirm the draft list of 12 and the companies that led roundtables (NVIDIA and Bayer are listed; four "[Company — confirm]" slots remain) (`roundtableTopics`, `pastRoundtableHosts` in `shared.js`).
+- [ ] **Highlight reels:** add YouTube/Vimeo URLs (`links.highlightVideos` in `site.js`).
+- [ ] **Talent sign-up form:** once ready, set `links.talentForm`. Until then "Get matched" goes to Circle.
+- [ ] **External review:** one or two paid website experts review v2 before the final draft.
+
+## Open questions from the review
+
+- [ ] Should "sponsors" be renamed on the Partners page? (Currently "Partners & sponsors".)
+- [ ] Careers CTA: Circle or a sign-up form? (Wired to `links.talentForm`, a one-line change.)
+- [ ] The Home hero eyebrow now reads "Home", as discussed. Confirm you want this, or remove it.
+
+## Numbers
+
+- [ ] **5,000+ unique followers** and **3,000+ connections made**: confirm, ideally with current Circle/LinkedIn data.
+- [ ] Audience composition donuts (Partners) use 2026 deck figures: update with Circle data.
+- [ ] Dennis K. title: the deck says "Consultant, Temedica", an older brief says "Angel Investor and Consultant".
+
 ## Links (`site/src/content/site.js`)
 
-- [ ] **Final domain:** `site.url` (currently `https://www.lifesciencestechnetwork.com`, assumed from the email domain)
-- [x] **Circle (global):** `https://bit.ly/lstn-circle`, as supplied in the brief
-- [ ] **Germany hub URL:** currently falls back to the global Circle link
-- [ ] **Switzerland hub URL:** currently falls back to the global Circle link
-- [ ] **LinkedIn company page:** `https://www.linkedin.com/company/life-sciences-tech-network/` is a *best guess* and **must be verified**
+- [ ] **Final domain:** `site.url`
+- [x] **Circle (global):** `https://bit.ly/lstn-circle`
+- [ ] **LinkedIn company page:** current value is a *best guess* and must be verified
 - [ ] **Newsletter sign-up URL:** currently points to the Linktree
-- [ ] **Event highlight reels** (AI × Life Sciences, Life Sciences Startups): buttons show "coming soon"
-- [ ] **Regional sponsorship decks:** buttons go to the contact form until PDFs are approved for public download
-
-## Numbers & claims
-
-- [ ] **Followers:** the home brief says **5,000+**, the 2026 sponsorship deck says **4,250+**. The site uses 5,000+ everywhere (one setting in `stats`).
-- [ ] 60 curated participants / 15+ organizations: confirm still accurate
-- [ ] Audience composition chart (Partners page) uses 2026 deck figures: confirm
-- [ ] Dennis K. title: the deck says "Consultant, Temedica", the home brief says "Angel Investor and Consultant". Pick one.
+- [ ] **Regional sponsorship decks:** cards show "Deck coming soon" until PDFs are added
 
 ## Images & media
 
-- [ ] **8–15 high-quality event photos** with permission. The current photos were extracted from the brand PDFs; several are small (≈600 px) and should be replaced with originals.
-- [ ] **Nicholas C. Fiorenza portrait:** the brief says it needs to change
-- [ ] Founder LinkedIn profile URLs
-- [ ] Volunteer & ambassador names, roles, photos, LinkedIn links (4 labelled placeholders on About)
-- [ ] Frankfurt–Rhein-Main and Basel city photos (labelled placeholders on Events)
-- [ ] **Authentic Circle screenshot** for the laptop mockup (Community page)
-- [ ] Separate testimonial portraits in higher resolution (current ones come from the deck)
-- [ ] Hero video (optional)
-- [ ] Original LSTN logo files. The site uses a vector trace of the logo from the ecosystem graphic; compare it with the master SVG.
-
-## Logos
-
-- [ ] **Approval to display** each organization and sponsor logo, plus the wording "Organizations represented across our network" and "Past event sponsors"
-- [ ] Higher-resolution / SVG versions of logos (the current ones come from the deck)
-
-## Legal (required before launch, Germany)
-
-- [ ] **Imprint (Impressum):** legal entity, address, representatives, register, VAT ID (`site/src/pages/Legal.jsx`)
-- [ ] **Privacy Policy:** controller, hosting, contact form processing, rights (template provided)
-- [ ] Cookie/analytics: the site currently uses **no cookies or analytics**, so no cookie banner is needed. If analytics or embedded YouTube are added, add a consent tool and update the policy.
+- [ ] 8–15 high-quality event photos with permission. The current ones are extracted from PDFs and several are small.
+- [ ] Nicholas C. Fiorenza portrait (needs to change)
+- [ ] Founder LinkedIn URLs; volunteer & ambassador profiles (4 placeholders on About)
+- [ ] Frankfurt Rhein-Main and Basel–Zürich photos (placeholders on Events)
+- [ ] Authentic Circle screenshot (Community page)
+- [ ] Original LSTN logo files, to compare with the vector trace in use
 
 ## Brand
 
-- [ ] Web-font licences for **Nourd** and **Computer Says No** (substitutes in use until then)
-- [ ] Confirm brand hex codes. The ones in use are from *LSTN Designs 2026*: `#321B45 #4D2A69 #D3BEE4 #96F200 #C7FF6D #EFFFD5 #FD2FEE #FD67F2 #FFE5FD`.
+- [ ] Web-font licences for **Nourd** and **Computer Says No**. Headings already use semi-bold (600) with −25 tracking. The substitute font (Outfit) looks a little heavier than Nourd SemiBold; swapping in Nourd will fix that.
+
+## Legal (required before launch, Germany)
+
+- [ ] **Imprint (Impressum)**: `site/src/pages/Legal.jsx`
+- [ ] **Privacy Policy**: template provided
+- [ ] No cookies or analytics are used. If that changes, add a consent tool.
+- [ ] Approval to display each organization and sponsor logo
 
 ## Contact form
 

@@ -1,4 +1,4 @@
-import { HeartPulse, Brain, Dna, Pill, MonitorSmartphone, UsersRound, BrainCircuit, RefreshCcw } from 'lucide-react'
+import { HeartPulse, Brain, Dna, Pill, MonitorSmartphone, UsersRound, BrainCircuit, RefreshCcw, ArrowLeftRight, Infinity as InfinityIcon } from 'lucide-react'
 import Reveal from '../ui/Reveal'
 
 function CellIcon(props) {
@@ -17,17 +17,16 @@ const silos = [
   { label: 'Neurodegenerative Disease', Icon: Brain },
   { label: 'Metabolic Disease', Icon: RefreshCcw },
 ]
-const nodes = [
-  { label: 'Biotech', Icon: Dna },
-  { label: 'Pharma', Icon: Pill },
-  { label: 'Health Tech', Icon: MonitorSmartphone },
-  { label: 'Patient Data', Icon: UsersRound },
-  { label: 'AI', Icon: BrainCircuit },
+/** Three streams that feed into each other, then merge into one learning system. */
+const streams = [
+  { title: 'Science', items: 'Biotech · Pharma', icons: [Dna, Pill] },
+  { title: 'Technology', items: 'Health Tech · AI', icons: [MonitorSmartphone, BrainCircuit] },
+  { title: 'Data', items: 'Patient & real-world data', icons: [UsersRound] },
 ]
 
 /**
- * Simplified web version of the LSTN ecosystem graphic:
- * "From Disease and Technology Silos → Convergence and Cures".
+ * Web version of the ecosystem graphic: disease & technology silos →
+ * three streams (science, technology, data) feeding into each other → one learning system.
  */
 export default function EcosystemGraphic() {
   return (
@@ -37,7 +36,7 @@ export default function EcosystemGraphic() {
           <span className="eco__step">01</span>
           <div>
             <h3>From disease and technology silos…</h3>
-            <p>Chronic diseases share major underlying pathways (e.g. ageing), but the ecosystems tackling them remain fragmented and siloed. They cannot be solved by one technology, company, or treatment alone.</p>
+            <p>Chronic diseases share major underlying pathways (e.g. aging), but the ecosystems tackling them remain fragmented and siloed. They cannot be solved by one technology, company, or treatment alone.</p>
           </div>
         </div>
         <ul className="eco__silos" role="list">
@@ -62,18 +61,38 @@ export default function EcosystemGraphic() {
             <p>Silos fragment data, obscure insights, and lose value between boundaries. The future of medicine will be based on integrated, continuously learning systems to enable better prevention and eventual cures.</p>
           </div>
         </div>
-        <div className="eco__loop">
-          <svg className="eco__loop-line" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
-            <rect x="4" y="4" width="992" height="112" rx="56" fill="none" stroke="rgba(150,242,0,.45)" strokeWidth="2" strokeDasharray="6 8" vectorEffect="non-scaling-stroke" />
-          </svg>
-          <ul className="eco__nodes" role="list">
-            {nodes.map(({ label, Icon }) => (
-              <li key={label}>
-                <span className="eco__node"><Icon aria-hidden="true" strokeWidth={1.6} /></span>
-                <span>{label}</span>
-              </li>
-            ))}
-          </ul>
+        <div className="eco__streams">
+          {streams.map((st, i) => (
+            <div key={st.title} className="eco__stream-wrap">
+              {i > 0 && (
+                <span className="eco__link" aria-hidden="true" title="Feeds into each other">
+                  <ArrowLeftRight />
+                </span>
+              )}
+              <div className="eco__stream">
+                <span className="eco__stream-icons" aria-hidden="true">
+                  {st.icons.map((I, k) => <I key={k} strokeWidth={1.6} />)}
+                </span>
+                <strong>{st.title}</strong>
+                <span>{st.items}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <svg className="eco__funnel" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
+          {['M50 0 C50 50 150 40 150 90', 'M150 0 L150 90', 'M250 0 C250 50 150 40 150 90'].map((d) => (
+            <g key={d}>
+              <path d={d} fill="none" stroke="rgba(150,242,0,.35)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+              <path d={d} fill="none" stroke="#96F200" strokeWidth="2.5" className="eco__flow" vectorEffect="non-scaling-stroke" />
+            </g>
+          ))}
+        </svg>
+        <div className="eco__system">
+          <span className="eco__system-icon" aria-hidden="true"><InfinityIcon strokeWidth={1.6} /></span>
+          <div>
+            <strong>One continuously learning health system</strong>
+            <span>Better prevention today. Cures tomorrow.</span>
+          </div>
         </div>
       </Reveal>
     </div>

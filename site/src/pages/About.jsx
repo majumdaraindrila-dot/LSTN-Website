@@ -4,11 +4,9 @@ import { founders, team, pillars } from '../content/shared'
 import PageHero from '../components/ui/PageHero'
 import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
-import Cta from '../components/ui/Cta'
 import Icon, { LinkedInIcon } from '../components/ui/Icon'
 import CtaBand from '../components/ui/CtaBand'
 import EcosystemGraphic from '../components/graphics/EcosystemGraphic'
-import NetworkGlobe from '../components/graphics/NetworkGlobe'
 
 const initials = (n) => n.split(' ').map((p) => p[0]).slice(0, 2).join('')
 
@@ -22,7 +20,7 @@ export default function About() {
         text={c.hero.text}
         visual={
           <>
-            <div className="media"><img src={c.hero.image} alt="LSTN community members in conversation at a roundtable" fetchPriority="high" /></div>
+            <div className="media"><img src={c.hero.image} alt="Community members in conversation at a roundtable" fetchPriority="high" /></div>
             <img className="page-hero__texture" src="/images/textures/protein-coil.webp" alt="" aria-hidden="true" style={{ width: '120%', left: '-30%', bottom: '-25%' }} />
           </>
         }
@@ -51,29 +49,13 @@ export default function About() {
         <div className="container">
           <div className="split">
             <Reveal className="media media--duotone" style={{ aspectRatio: '4 / 3' }}>
-              <img src={c.story.image} alt="Two professionals in a focused 1:1 conversation at an LSTN event" loading="lazy" />
+              <img src={c.story.image} alt="Two professionals in a focused 1:1 conversation at one of our events" loading="lazy" />
             </Reveal>
             <Reveal delay={0.1}>
               <p className="eyebrow">{c.story.eyebrow}</p>
               <h2 id="story-title">{c.story.title}</h2>
               {c.story.text.map((t) => <p key={t} className="lead">{t}</p>)}
             </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Community as Infrastructure */}
-      <section className="section section--dark" aria-labelledby="infra-title" style={{ overflow: 'hidden' }}>
-        <div className="container">
-          <div className="split">
-            <Reveal>
-              <p className="eyebrow">{c.infrastructure.eyebrow}</p>
-              <h2 id="infra-title">{c.infrastructure.title}</h2>
-              {c.infrastructure.text.map((t) => <p key={t} className="lead">{t}</p>)}
-              <p className="lead" style={{ color: 'var(--lime-500)', fontFamily: 'var(--font-display)', fontWeight: 500 }}>{c.infrastructure.closing}</p>
-              <div className="mt-lg"><Cta cta={c.infrastructure.cta} /></div>
-            </Reveal>
-            <Reveal delay={0.1}><NetworkGlobe /></Reveal>
           </div>
         </div>
       </section>
@@ -86,8 +68,8 @@ export default function About() {
             <EcosystemGraphic />
           </div>
           <Reveal className="mt-xl center">
-            <h3 style={{ fontSize: 'var(--fs-2xl)', color: 'var(--lime-500)' }}>Community as Infrastructure</h3>
-            <p className="lead" style={{ maxWidth: 620, marginInline: 'auto' }}>Facilitating connection, convergence, innovation, and growth in life sciences.</p>
+            <h3 style={{ fontSize: 'var(--fs-2xl)', color: 'var(--lime-500)' }}>Community as infrastructure</h3>
+            <p className="lead" style={{ maxWidth: 620, marginInline: 'auto' }}>Six ways we help you — and the ecosystem — grow.</p>
           </Reveal>
           <div className="grid grid--3 mt-lg pillar-grid">
             {pillars.map((p, i) => (
@@ -144,7 +126,7 @@ export default function About() {
         </div>
       </section>
 
-      <CtaBand title={c.finalCta.title} primary={c.finalCta.primary} />
+      <CtaBand title={c.finalCta.title} text={c.finalCta.text} primary={c.finalCta.primary} />
     </>
   )
 }

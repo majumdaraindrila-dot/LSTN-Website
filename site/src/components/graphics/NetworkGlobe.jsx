@@ -4,8 +4,8 @@
  */
 const hubs = [
   { x: 262, y: 168, label: 'Berlin', main: true },
-  { x: 232, y: 204, label: 'Frankfurt–Rhein-Main', main: true },
-  { x: 220, y: 236, label: 'Basel', main: true },
+  { x: 232, y: 204, label: 'Frankfurt Rhein-Main', main: true },
+  { x: 220, y: 236, label: 'Basel–Zürich', main: true },
   { x: 120, y: 180 }, { x: 330, y: 120 }, { x: 360, y: 250 }, { x: 150, y: 300 },
   { x: 290, y: 330 }, { x: 90, y: 250 }, { x: 200, y: 100 }, { x: 380, y: 180 },
 ]
@@ -13,7 +13,7 @@ const edges = [[0, 1], [1, 2], [0, 4], [0, 10], [1, 3], [2, 6], [2, 7], [0, 9], 
 
 export default function NetworkGlobe({ className = '' }) {
   return (
-    <svg className={className} viewBox="0 0 480 480" role="img" aria-label="Illustration of the global LSTN network connecting hubs in Berlin, Frankfurt–Rhein-Main and Basel">
+    <svg className={className} viewBox="0 0 480 480" role="img" aria-label="Illustration of the global LSTN network connecting hubs in Berlin, Frankfurt Rhein-Main and Basel–Zürich">
       <defs>
         <radialGradient id="globe-fill" cx="40%" cy="35%" r="70%">
           <stop offset="0%" stopColor="#4D2A69" />

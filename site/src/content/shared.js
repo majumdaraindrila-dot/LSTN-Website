@@ -4,6 +4,10 @@
  * or change the path here.
  */
 
+/**
+ * Testimonials — placeholders from the 2026 sponsorship deck.
+ * TODO: collect new testimonials and confirm written permission to publish each one.
+ */
 export const testimonials = {
   dennis: {
     quote:
@@ -63,7 +67,12 @@ export const team = [
 const org = (file, name) => ({ name, src: `/images/logos/organizations/${file}.png` })
 const sp = (file, name, dark = false) => ({ name, src: `/images/logos/sponsors/${file}.png`, dark })
 
-/** "Organizations represented across our network" — from the 2026 sponsorship deck. */
+/**
+ * Home-page logo wall — bigger names plus a few strong startups (max 15–18).
+ * idalab and Galagos removed after the v1 review.
+ * TODO (Nicholas): finalize the list; add Basel / Swiss names (e.g. Roche, Novartis)
+ * once logo files and approval are available — drop files in /public/images/logos/organizations.
+ */
 export const networkOrganizations = [
   org('bayer', 'Bayer'),
   org('pfizer', 'Pfizer'),
@@ -77,22 +86,12 @@ export const networkOrganizations = [
   org('accenture', 'Accenture'),
   org('capgemini', 'Capgemini'),
   org('centogene', 'Centogene'),
-  org('opella', 'Opella'),
-  org('nuvisan', 'Nuvisan'),
-  org('idalab', 'idalab'),
   org('aignostics', 'Aignostics'),
   org('tissuse', 'TissUse'),
   org('cellbricks', 'Cellbricks'),
   org('molecule', 'Molecule'),
-  org('mamahealth', 'mamahealth'),
   org('glycothera', 'Glycothera'),
-  org('captain-cell', 'Captain Cell'),
   org('checkimmune', 'CheckImmune'),
-  org('green-elephant-biotech', 'Green Elephant Biotech'),
-  org('galagos', 'Galagos'),
-  org('medwise-ai', 'medwise.ai'),
-  org('sci2', 'Sci²'),
-  org('tada', 'TADA'),
 ]
 
 /** "Past event sponsors" — from the 2026 sponsorship deck. TODO confirm approval to display. */
@@ -113,69 +112,57 @@ export const pastSponsors = [
   sp('frontwell-solutions', 'FrontWell Solutions', true),
 ]
 
-/** Six pillars of "Community as Infrastructure". `icon` names map to components/ui/Icon.jsx */
+/** Six pillars of "Community as Infrastructure". `icon` names map to components/ui/Icon.jsx; `to` makes the card a link. */
 export const pillars = [
-  {
-    icon: 'events',
-    title: 'Events & Networking',
-    text: 'Curated matchmaking through speed networking and expert-led roundtables that bring the right people and technologies together at the right time.',
-    cta: { label: 'Explore Events', to: '/events' },
-  },
-  {
-    icon: 'platform',
-    title: 'Online Community',
-    text: 'Stay connected across global hubs through online networking, events, upskilling and collaboration.',
-    cta: { label: 'Join our Circle Community', href: 'circle' },
-  },
-  {
-    icon: 'career',
-    title: 'Career Advancement',
-    text: 'Connecting life sciences × tech talent and employers through community-driven recruitment.',
-    cta: { label: 'Explore Careers', to: '/careers' },
-  },
-  {
-    icon: 'data',
-    title: 'Data & Intelligence',
-    text: 'Turning community participation into insights that surface relevant people, needs and opportunities.',
-  },
-  {
-    icon: 'venture',
-    title: 'Venture Building',
-    text: 'Connecting ventures with the people, knowledge and capital needed to create, scale and innovate.',
-  },
-  {
-    icon: 'cities',
-    title: 'Multi-City Collaboration',
-    text: 'Connecting life sciences hubs through online and in-person activities to strengthen collaboration across cities.',
-  },
+  { icon: 'events', title: 'Events & Networking', text: 'Get matched with the right people in person, and learn from experts at small roundtables.', to: '/events' },
+  { icon: 'platform', title: 'Online Community', text: 'One shared space across all hubs to ask questions, find mentors and keep relationships going.', to: '/community' },
+  { icon: 'career', title: 'Career Advancement', text: 'Navigate your next career move — or, if you’re hiring, find specialist talent through people who know the field.', to: '/careers' },
+  { icon: 'data', title: 'Data & Intelligence', text: 'Your participation helps us surface the people and opportunities most relevant to you.' },
+  { icon: 'venture', title: 'Venture Building', text: 'Meet the co-founders, advisors and investors you need to start and scale a company.' },
+  { icon: 'cities', title: 'Multi-City Collaboration', text: 'Tap into peers across Berlin, Frankfurt Rhein-Main and Basel–Zürich, not just your own city.' },
 ]
 
 export const verticals = ['Biotech', 'Pharma', 'Digital Health', 'MedTech', 'AI']
-
-export const eventFormat = [
-  { value: '60', label: 'Curated participants' },
-  { value: '7 × 6', unit: 'min', label: '1:1 speed-networking conversations' },
-  { value: '6', label: 'Expert-led roundtables' },
-  { value: '+', label: 'Open networking' },
-]
 
 export const cities = [
   {
     city: 'Berlin',
     country: 'Germany',
-    text: 'Our founding hub — curated life sciences × tech events in the heart of Berlin’s innovation ecosystem.',
+    text: 'Where it started — Germany’s startup capital, with a dense mix of biotech, digital health and research.',
     image: '/images/photos/berlin.webp',
   },
   {
-    city: 'Frankfurt–Rhein-Main',
+    city: 'Frankfurt Rhein-Main',
     country: 'Germany',
-    text: 'Connecting one of Germany’s key pharma, biotech and innovation regions.',
-    image: '', // TODO add a Frankfurt–Rhein-Main photo
+    text: 'One of Germany’s key pharma, biotech and innovation regions.',
+    image: '', // TODO add a Frankfurt Rhein-Main photo
   },
   {
-    city: 'Basel',
+    city: 'Basel–Zürich',
     country: 'Switzerland',
-    text: 'Engaging professionals across Switzerland’s life sciences and technology ecosystem.',
-    image: '', // TODO add a Basel photo
+    text: 'A global center of pharma and a fast-growing tech scene.',
+    image: '', // TODO add a Basel or Zürich photo
   },
 ]
+
+/**
+ * Roundtable topics (Events page). DRAFT list of 12 — compiled from the review
+ * call and the 2026 event calendar. TODO: confirm topics and add past companies.
+ */
+export const roundtableTopics = [
+  { topic: 'AI & LLMs in Life Sciences', icon: 'ai' },
+  { topic: 'Agentic AI solutions', icon: 'ai' },
+  { topic: 'Validating AI in regulated environments', icon: 'shield' },
+  { topic: 'Regulatory & quality', icon: 'shield' },
+  { topic: 'Clinical development & trials', icon: 'clinical' },
+  { topic: 'Go-to-market & commercialization', icon: 'growth' },
+  { topic: 'Market access & reimbursement', icon: 'reach' },
+  { topic: 'Digital health & DiGA', icon: 'platform' },
+  { topic: 'Health data & interoperability', icon: 'data' },
+  { topic: 'Startup fundraising & venture building', icon: 'venture' },
+  { topic: 'Longevity & healthspan', icon: 'longterm' },
+  { topic: 'Sustainability in Life Sciences', icon: 'leaf' },
+]
+
+/** Companies whose experts have led roundtables. TODO: confirm list and add logos. */
+export const pastRoundtableHosts = ['NVIDIA', 'Bayer', '[Company — confirm]', '[Company — confirm]', '[Company — confirm]', '[Company — confirm]']
