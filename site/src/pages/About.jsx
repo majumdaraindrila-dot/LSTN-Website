@@ -48,7 +48,7 @@ export default function About() {
       <section className="section section--white section--flush-top" aria-labelledby="story-title" style={{ paddingTop: 'calc(var(--section-y) * .3)' }}>
         <div className="container">
           <div className="split">
-            <Reveal className="media media--duotone" style={{ aspectRatio: '4 / 3' }}>
+            <Reveal className="media" style={{ aspectRatio: '4 / 3' }}>
               <img src={c.story.image} alt="Two professionals in a focused 1:1 conversation at one of our events" loading="lazy" />
             </Reveal>
             <Reveal delay={0.1}>

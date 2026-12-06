@@ -75,7 +75,7 @@ export default function Careers() {
       <section className="section section--pink" aria-labelledby="pro-title">
         <div className="container">
           <div className="split split--reverse">
-            <Reveal className="media media--duotone" style={{ aspectRatio: '4 / 5' }}>
+            <Reveal className="media" style={{ aspectRatio: '4 / 5' }}>
               <img src={c.professionals.image} alt="Two professionals in conversation" loading="lazy" />
             </Reveal>
             <Reveal delay={0.1}>

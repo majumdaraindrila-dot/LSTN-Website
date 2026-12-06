@@ -16,7 +16,7 @@ export const site = {
   // sitemap.xml and social-sharing tags.
   url: 'https://www.lifesciencestechnetwork.com', // TODO confirm final domain
   email: 'info@lifesciencestechnetwork.com',
-  defaultShareImage: '/images/photos/event-room.webp',
+  defaultShareImage: '/images/photos/events/speed-networking-pairs.webp',
 }
 
 /**

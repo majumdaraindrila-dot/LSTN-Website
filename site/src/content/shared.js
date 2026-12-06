@@ -69,11 +69,12 @@ const sp = (file, name, dark = false) => ({ name, src: `/images/logos/sponsors/$
 
 /**
  * Home-page logo wall — bigger names plus a few strong startups (max 15–18).
- * idalab and Galagos removed after the v1 review.
- * TODO (Nicholas): finalize the list; add Basel / Swiss names (e.g. Roche, Novartis)
- * once logo files and approval are available — drop files in /public/images/logos/organizations.
+ * Approved for use. Roche, Novartis and NVIDIA added (logos from Wikimedia Commons);
+ * idalab, Galagos, Capgemini, Glycothera and CheckImmune removed to stay at 18.
  */
 export const networkOrganizations = [
+  org('roche', 'Roche'),
+  org('novartis', 'Novartis'),
   org('bayer', 'Bayer'),
   org('pfizer', 'Pfizer'),
   org('sanofi', 'Sanofi'),
@@ -81,17 +82,15 @@ export const networkOrganizations = [
   org('merck', 'Merck'),
   org('gsk', 'GSK'),
   org('johnson-johnson', 'Johnson & Johnson Innovative Medicine'),
+  org('nvidia', 'NVIDIA'),
   org('charite', 'Charité – Universitätsmedizin Berlin'),
   org('max-delbrueck-center', 'Max Delbrück Center'),
   org('accenture', 'Accenture'),
-  org('capgemini', 'Capgemini'),
   org('centogene', 'Centogene'),
   org('aignostics', 'Aignostics'),
   org('tissuse', 'TissUse'),
   org('cellbricks', 'Cellbricks'),
   org('molecule', 'Molecule'),
-  org('glycothera', 'Glycothera'),
-  org('checkimmune', 'CheckImmune'),
 ]
 
 /** "Past event sponsors" — from the 2026 sponsorship deck. TODO confirm approval to display. */
@@ -164,5 +163,5 @@ export const roundtableTopics = [
   { topic: 'Sustainability in Life Sciences', icon: 'leaf' },
 ]
 
-/** Companies whose experts have led roundtables. TODO: confirm list and add logos. */
-export const pastRoundtableHosts = ['NVIDIA', 'Bayer', '[Company — confirm]', '[Company — confirm]', '[Company — confirm]', '[Company — confirm]']
+/** Companies whose experts have led roundtables (CDD Vault and Co.Lab from the Life Sciences Startups event slide). */
+export const pastRoundtableHosts = ['NVIDIA', 'Nebius', 'Visium', 'Bayer', 'CDD Vault', 'Co.Lab']

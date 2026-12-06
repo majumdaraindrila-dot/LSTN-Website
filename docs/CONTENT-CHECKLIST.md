@@ -4,10 +4,12 @@ Every item below is a placeholder or an unconfirmed value in the current build. 
 
 ## From the v1 review (action items)
 
-- [ ] **Hero photo:** an active speed-networking shot with one pair in front and one behind. Currently a 1:1 conversation photo as a stand-in (`home.hero.image` in `pages.js`).
-- [ ] **Logo wall (Nicholas):** finalize max 15–18 logos, mostly bigger names plus good startups. idalab and Galagos are removed. Add Basel / Swiss names (e.g. Roche, Novartis) once logo files and approval exist (`networkOrganizations` in `shared.js`).
+- [x] **Hero photo:** active speed-networking shot from the Nov 2026 album. Event photos across all pages now come from that album (`public/images/photos/events/`, originals in `source-material/event-photos-nov-2026/`).
+- [ ] **Second photo album** (photos.app.goo.gl/Cqt3VfLNyY2Eck8t5) returns *404 Not Found*. Re-share it publicly to use more photos.
+- [x] **Logo wall:** approved. 18 logos with Roche, Novartis and NVIDIA added (from Wikimedia Commons). idalab, Galagos, Capgemini, Glycothera and CheckImmune removed to stay at 18. Swap any in `networkOrganizations` in `shared.js`.
 - [ ] **Testimonials:** collect new ones and get written permission. The current four from the 2026 deck are placeholders.
-- [ ] **Roundtable topics:** confirm the draft list of 12 and the companies that led roundtables (NVIDIA and Bayer are listed; four "[Company — confirm]" slots remain) (`roundtableTopics`, `pastRoundtableHosts` in `shared.js`).
+- [ ] **Roundtable topics:** confirm the draft list of 12 (`roundtableTopics` in `shared.js`).
+- [x] **Roundtable hosts:** NVIDIA, Nebius, Visium, Bayer, CDD Vault, Co.Lab. The last two are from the Life Sciences Startups event slide; confirm.
 - [ ] **Highlight reels:** add YouTube/Vimeo URLs (`links.highlightVideos` in `site.js`).
 - [ ] **Talent sign-up form:** once ready, set `links.talentForm`. Until then "Get matched" goes to Circle.
 - [ ] **External review:** one or two paid website experts review v2 before the final draft.
@@ -34,7 +36,7 @@ Every item below is a placeholder or an unconfirmed value in the current build. 
 
 ## Images & media
 
-- [ ] 8–15 high-quality event photos with permission. The current ones are extracted from PDFs and several are small.
+- [x] Event photos: 18 selected from the Nov 2026 album. Confirm everyone pictured is OK with website use.
 - [ ] Nicholas C. Fiorenza portrait (needs to change)
 - [ ] Founder LinkedIn URLs; volunteer & ambassador profiles (4 placeholders on About)
 - [ ] Frankfurt Rhein-Main and Basel–Zürich photos (placeholders on Events)
@@ -50,7 +52,7 @@ Every item below is a placeholder or an unconfirmed value in the current build. 
 - [ ] **Imprint (Impressum)**: `site/src/pages/Legal.jsx`
 - [ ] **Privacy Policy**: template provided
 - [ ] No cookies or analytics are used. If that changes, add a consent tool.
-- [ ] Approval to display each organization and sponsor logo
+- [x] Approval to display organization and sponsor logos
 
 ## Contact form
 

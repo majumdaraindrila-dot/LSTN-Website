@@ -24,8 +24,8 @@ export const home = {
     highlight: 'Advance health.', // shown in lime
     text: 'Join a peer-to-peer community of founders, scientists, operators and investors across Life Sciences and Tech. Meet the people you need, learn what comes next — from AI to regulation — and grow your career or your company.',
     primary: JOIN,
-    // Brief: active speed-networking shot, one pair in front, one behind.
-    image: '/images/photos/one-to-one-conversation.webp', // TODO replace with the new speed-networking hero photo
+    // Active speed-networking shot: one pair in front, more behind (Nov 2026 event).
+    image: '/images/photos/events/speed-networking-pairs.webp',
     imagePosition: 'center 40%',
     video: null, // TODO optional, e.g. '/videos/hero.mp4'
   },
@@ -56,7 +56,7 @@ export const home = {
       { title: 'Expert-led roundtables', text: 'Practical insight on AI, regulation, clinical and go-to-market from people doing the work.' },
       { title: 'Open networking', text: 'Continue the conversations that matter most to you.' },
     ],
-    images: ['/images/photos/speed-networking-berlin.webp', '/images/photos/roundtable-berlin.webp', '/images/photos/one-to-one-conversation.webp'],
+    images: ['/images/photos/events/speed-networking-table.webp', '/images/photos/events/roundtable-group.webp', '/images/photos/events/one-to-one-chat.webp'],
     more: { label: 'How our events work', to: '/events' },
   },
   outcomes: {
@@ -101,7 +101,7 @@ export const about = {
     eyebrow: 'About us',
     title: 'Connecting people. Breaking silos. Advancing health.',
     text: 'We’re a community of people across Life Sciences and Tech who help each other grow — because better-connected people build better health.',
-    image: '/images/photos/roundtable-berlin.webp',
+    image: '/images/photos/events/roundtable-women.webp',
   },
   mission: {
     title: 'Our mission',
@@ -119,7 +119,7 @@ export const about = {
       'So we built the alternative — small, focused events and an online community where the right introductions happen by design.',
       'Today, founders, scientists, operators, investors and industry leaders use it to learn, find mentors, hire, get hired and close deals.',
     ],
-    image: '/images/photos/one-to-one-conversation.webp',
+    image: '/images/photos/events/matched-conversation.webp',
   },
   ecosystem: {
     eyebrow: 'Our model',
@@ -144,7 +144,7 @@ export const events = {
     eyebrow: 'Events',
     title: 'Skip the conference and social media noise.',
     text: 'Small, focused evenings where you’re matched with the right peers, hear from people at the cutting edge, and leave with real next steps.',
-    image: '/images/photos/event-hall.webp',
+    image: '/images/photos/events/event-room-welcome.webp',
     video: null, // TODO optional short highlight video, e.g. '/videos/events-hero.mp4'
   },
   formats: {
@@ -152,8 +152,8 @@ export const events = {
     title: 'Two formats. One evening.',
     text: 'Three hours that combine targeted introductions with practical insight.',
     cards: [
-      { title: 'Speed networking', text: 'Short 1:1 conversations with people we’ve matched to you — so every introduction is worth your time.', image: '/images/photos/speed-networking-berlin.webp' },
-      { title: 'Expert roundtables', text: 'Small-group discussions led by practitioners, where you can ask the questions you can’t ask on stage.', image: '/images/photos/roundtable-berlin.webp' },
+      { title: 'Speed networking', text: 'Short 1:1 conversations with people we’ve matched to you — so every introduction is worth your time.', image: '/images/photos/events/speed-networking-focus.webp' },
+      { title: 'Expert roundtables', text: 'Small-group discussions led by practitioners, where you can ask the questions you can’t ask on stage.', image: '/images/photos/events/expert-roundtable.webp' },
     ],
   },
   outcomes: {
@@ -183,10 +183,10 @@ export const events = {
     title: 'See it for yourself.',
     text: 'From AI in Life Sciences to startup nights — a look inside the room.',
     items: [
-      { topic: 'AI × Life Sciences', image: '/images/photos/event-room.webp', video: 'aiInLifeSciences' },
-      { topic: 'Life Sciences Startups', image: '/images/photos/speed-networking-berlin.webp', video: 'lifeSciencesStartups' },
-      { topic: 'Go-To-Market', image: '/images/photos/roundtable-wide.webp' },
-      { topic: 'Speed networking', image: '/images/photos/attendee-close-up.webp' },
+      { topic: 'Life Sciences Startups', image: '/images/photos/events/life-sciences-startups-screen.webp', video: 'lifeSciencesStartups' },
+      { topic: 'AI × Life Sciences', image: '/images/photos/events/roundtable-insights.webp', video: 'aiInLifeSciences' },
+      { topic: 'Expert roundtables', image: '/images/photos/events/roundtable-discussion.webp' },
+      { topic: 'Speed networking', image: '/images/photos/events/peer-conversation.webp' },
     ],
   },
   testimonials: {
@@ -205,7 +205,7 @@ export const community = {
     eyebrow: 'Community',
     title: 'Your peers in Life Sciences and Tech. All year round.',
     text: 'A place to ask, share, learn and be found — online every day, and in person in your hub.',
-    image: '/images/photos/event-hall.webp',
+    image: '/images/photos/events/roundtable-group.webp',
   },
   why: {
     eyebrow: 'Why a community',
@@ -258,8 +258,8 @@ export const careers = {
     eyebrow: 'Careers',
     title: 'Hire faster. Get hired smarter.',
     text: 'Community-based recruitment for Life Sciences and Tech — built on relationships, not keyword searches.',
-    imageA: '/images/photos/speed-networking-berlin.webp',
-    imageB: '/images/photos/roundtable-berlin.webp',
+    imageA: '/images/photos/events/business-handshake.webp',
+    imageB: '/images/photos/events/mentor-conversation.webp',
   },
   why: {
     eyebrow: 'Why it works',
@@ -273,7 +273,7 @@ export const careers = {
     eyebrow: 'For companies',
     title: 'Cheaper. Faster. Better.',
     text: 'Specialist roles take months to fill. Generalist recruiters don’t understand the science, send irrelevant CVs and charge a fortune. We work differently.',
-    image: '/images/photos/roundtable-wide.webp',
+    image: '/images/photos/events/roundtable-insights.webp',
     benefits: [
       { icon: 'reach', title: 'People who get the role', text: 'We understand Life Sciences and Tech, so you only see candidates who fit.' },
       { icon: 'speed', title: 'Shortlists in days', text: 'We already know our talent pool and can identify potential hires fast.' },
@@ -284,7 +284,7 @@ export const careers = {
     eyebrow: 'For professionals',
     title: 'Opportunities you won’t find elsewhere.',
     text: 'Get matched with roles through a network of companies we know and trust — with less competition than on job boards.',
-    image: '/images/photos/one-to-one-conversation.webp',
+    image: '/images/photos/events/community-laughing.webp',
     benefits: [
       { icon: 'trusted', title: 'Trusted company network', text: 'Direct access to hiring managers at companies we’ve worked with.' },
       { icon: 'insight', title: 'Inside insight', text: 'Know what a company is really like before you apply.' },
@@ -314,7 +314,7 @@ export const partners = {
     eyebrow: 'Partners & sponsors',
     title: 'Get in front of the people who decide.',
     text: 'Partner with us to meet founders, executives and buyers across Life Sciences and Tech — in rooms small enough for real conversations.',
-    image: '/images/photos/event-room.webp',
+    image: '/images/photos/events/open-networking.webp',
   },
   audience: {
     eyebrow: 'Who you’ll reach',
