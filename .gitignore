@@ -6,3 +6,4 @@ site/dist-ssr/
 .DS_Store
 preview-*.png
 v2-*.png
+preview/
