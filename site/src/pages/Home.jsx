@@ -96,6 +96,12 @@ export default function Home() {
                 <h3 style={{ color: 'var(--lime-500)', fontSize: 'var(--fs-2xl)' }}>{c.why.infraTitle}</h3>
                 <p className="lead">{c.why.infraText}</p>
               </div>
+              {c.why.image && (
+                <figure className="why-photo">
+                  <img src={c.why.image} alt="Members deep in conversation around a roundtable" loading="lazy" />
+                  <figcaption><span className="why-photo__dot" aria-hidden="true" />{c.why.imageCaption}</figcaption>
+                </figure>
+              )}
             </Reveal>
             <EcosystemGraphic />
           </div>

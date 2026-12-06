@@ -38,6 +38,8 @@ export const home = {
     text: 'The biggest challenges in health won’t be solved by one technology, company or discipline. We bring together the people, knowledge, technology and capital that need to meet — so the ecosystem can move faster, together.',
     infraTitle: 'Community as infrastructure.',
     infraText: 'You grow by being connected. When you grow, so does the future of health.',
+    image: '/images/photos/events/table-conversation-lively.webp',
+    imageCaption: 'Roundtable conversations in Berlin',
   },
   whatWeDo: {
     eyebrow: 'What we do',
@@ -223,7 +225,7 @@ export const community = {
   outcomes: {
     eyebrow: 'What you get',
     title: 'Become who you want to be — faster.',
-    text: 'Founders become better founders. BD people get more shots on goal. Scientists find their way into industry. Here’s how.',
+    text: 'Founders become better founders. Business development (BD) people get more shots on goal. Scientists find their way into industry. Here’s how.',
     items: [
       { icon: 'mentor', title: 'Find a mentor — or become one', text: 'Learn from people a few steps ahead, or give back to the next generation of scientists and founders.' },
       { icon: 'knowledge', title: 'Get your questions answered', text: 'Ask the community about regulation, fundraising, hiring or AI and get answers from people who’ve been there.' },
@@ -295,7 +297,7 @@ export const careers = {
     eyebrow: 'For professionals',
     title: 'Opportunities you won’t find elsewhere.',
     text: 'Get matched with roles through a network of companies we know and trust — with less competition than on job boards.',
-    image: '/images/photos/events/community-laughing.webp',
+    image: '/images/photos/events/two-people-table-talk.webp',
     benefits: [
       { icon: 'trusted', title: 'Trusted company network', text: 'Direct access to hiring managers at companies we’ve worked with.' },
       { icon: 'insight', title: 'Inside insight', text: 'Know what a company is really like before you apply.' },
