@@ -102,6 +102,7 @@ export const about = {
     title: 'Connecting people. Breaking silos. Advancing health.',
     text: 'We’re a community of people across Life Sciences and Tech who help each other grow — because better-connected people build better health.',
     image: '/images/photos/events/roundtable-women.webp',
+    imagePosition: 'center 35%',
   },
   mission: {
     title: 'Our mission',
@@ -131,6 +132,8 @@ export const about = {
     title: 'The people behind the network.',
     text: 'Built by Life Sciences leaders and builders — and powered by volunteers and ambassadors in every hub.',
     volunteersTitle: 'Volunteers & Ambassadors',
+    teamPhoto: '/images/photos/events/team-volunteers.webp',
+    teamPhotoCaption: 'Part of the team behind our Berlin events.'
   },
   finalCta: {
     title: 'The future of health is built together.',
@@ -185,8 +188,8 @@ export const events = {
     items: [
       { topic: 'Life Sciences Startups', image: '/images/photos/events/life-sciences-startups-screen.webp', video: 'lifeSciencesStartups' },
       { topic: 'AI × Life Sciences', image: '/images/photos/events/roundtable-insights.webp', video: 'aiInLifeSciences' },
-      { topic: 'Expert roundtables', image: '/images/photos/events/roundtable-discussion.webp' },
-      { topic: 'Speed networking', image: '/images/photos/events/peer-conversation.webp' },
+      { topic: 'Expert roundtables', image: '/images/photos/events/roundtable-circle.webp' },
+      { topic: 'Speed networking', image: '/images/photos/events/pairs-networking-room.webp' },
     ],
   },
   testimonials: {
@@ -205,7 +208,7 @@ export const community = {
     eyebrow: 'Community',
     title: 'Your peers in Life Sciences and Tech. All year round.',
     text: 'A place to ask, share, learn and be found — online every day, and in person in your hub.',
-    image: '/images/photos/events/roundtable-group.webp',
+    image: '/images/photos/events/host-lstn-banner.webp',
   },
   why: {
     eyebrow: 'Why a community',
@@ -265,8 +268,9 @@ export const careers = {
     eyebrow: 'Careers',
     title: 'Hire faster. Get hired smarter.',
     text: 'Community-based recruitment for Life Sciences and Tech — built on relationships, not keyword searches.',
-    imageA: '/images/photos/events/business-handshake.webp',
-    imageB: '/images/photos/events/mentor-conversation.webp',
+    image: '/images/photos/events/speed-networking-room.webp',
+    imageA: '/images/photos/events/speed-networking-room.webp',
+    imageB: '/images/photos/events/table-conversations.webp',
   },
   why: {
     eyebrow: 'Why it works',
@@ -280,7 +284,7 @@ export const careers = {
     eyebrow: 'For companies',
     title: 'Cheaper. Faster. Better.',
     text: 'Specialist roles take months to fill. Generalist recruiters don’t understand the science, send irrelevant CVs and charge a fortune. We work differently.',
-    image: '/images/photos/events/roundtable-insights.webp',
+    image: '/images/photos/events/roundtable-company-table.webp',
     benefits: [
       { icon: 'reach', title: 'People who get the role', text: 'We understand Life Sciences and Tech, so you only see candidates who fit.' },
       { icon: 'speed', title: 'Shortlists in days', text: 'We already know our talent pool and can identify potential hires fast.' },
@@ -321,7 +325,7 @@ export const partners = {
     eyebrow: 'Partners & sponsors',
     title: 'Get in front of the people who decide.',
     text: 'Partner with us to meet founders, executives and buyers across Life Sciences and Tech — in rooms small enough for real conversations.',
-    image: '/images/photos/events/open-networking.webp',
+    image: '/images/photos/events/speed-networking-rows.webp',
   },
   audience: {
     eyebrow: 'Who you’ll reach',
@@ -376,6 +380,8 @@ export const contact = {
     eyebrow: 'Contact',
     title: 'Let’s talk.',
     text: 'A question, an idea or a partnership in mind? We’d love to hear from you.',
+    image: '/images/photos/events/business-handshake.webp',
+    imagePosition: 'center 40%',
   },
   types: {
     title: 'How can we help?',

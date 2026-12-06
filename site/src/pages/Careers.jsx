@@ -23,18 +23,7 @@ export default function Careers() {
   return (
     <>
       {/* What it is */}
-      <PageHero
-        variant="split"
-        eyebrow={c.hero.eyebrow}
-        title={c.hero.title}
-        text={c.hero.text}
-        visual={
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', alignItems: 'center' }}>
-            <div className="media" style={{ aspectRatio: '3 / 4' }}><img src={c.hero.imageA} alt="Professionals meeting at a speed-networking evening" fetchPriority="high" /></div>
-            <div className="media" style={{ aspectRatio: '3 / 4', marginTop: '3rem' }}><img src={c.hero.imageB} alt="A team in discussion at a roundtable" /></div>
-          </div>
-        }
-      />
+      <PageHero variant="image" eyebrow={c.hero.eyebrow} title={c.hero.title} text={c.hero.text} image={c.hero.image} />
 
       {/* Why — community-based recruitment on the LEFT */}
       <section className="section section--light" aria-labelledby="why-title">

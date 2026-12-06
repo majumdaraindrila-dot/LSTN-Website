@@ -13,18 +13,7 @@ const initials = (n) => n.split(' ').map((p) => p[0]).slice(0, 2).join('')
 export default function About() {
   return (
     <>
-      <PageHero
-        variant="split"
-        eyebrow={c.hero.eyebrow}
-        title={c.hero.title}
-        text={c.hero.text}
-        visual={
-          <>
-            <div className="media"><img src={c.hero.image} alt="Community members in conversation at a roundtable" fetchPriority="high" /></div>
-            <img className="page-hero__texture" src="/images/textures/protein-coil.webp" alt="" aria-hidden="true" style={{ width: '120%', left: '-30%', bottom: '-25%' }} />
-          </>
-        }
-      />
+      <PageHero variant="image" eyebrow={c.hero.eyebrow} title={c.hero.title} text={c.hero.text} image={c.hero.image} imagePosition={c.hero.imagePosition} />
 
       {/* Mission & Vision */}
       <section className="section section--light" aria-label="Mission and vision">
@@ -111,6 +100,12 @@ export default function About() {
           <Reveal className="mt-xl">
             <h3 className="logo-wall__title">{c.team.volunteersTitle}</h3>
           </Reveal>
+          {c.team.teamPhoto && (
+            <Reveal as="figure" className="team-photo">
+              <img src={c.team.teamPhoto} alt="Volunteers and team members smiling together at an event" loading="lazy" />
+              <figcaption>{c.team.teamPhotoCaption}</figcaption>
+            </Reveal>
+          )}
           <div className="grid grid--4">
             {team.map((m, i) => (
               <Reveal key={i} className="member" delay={i * 0.05}>

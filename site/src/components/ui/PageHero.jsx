@@ -7,7 +7,7 @@ import ConnectionLines from '../graphics/ConnectionLines'
  *  variant 'split'  → text left, visual right (pass `visual`)
  *  variant 'plain'  → minimal purple hero with connection-line illustration
  */
-export default function PageHero({ eyebrow, title, subtitle, text, primary, secondary, note, image, video, variant = 'plain', visual, children }) {
+export default function PageHero({ eyebrow, title, subtitle, text, primary, secondary, note, image, video, variant = 'plain', visual, imagePosition, children }) {
   const actions = (primary || secondary) && (
     <div className="cluster">
       <Cta cta={primary} variant="primary" />
@@ -27,13 +27,22 @@ export default function PageHero({ eyebrow, title, subtitle, text, primary, seco
 
   if (variant === 'image') {
     return (
+      <>
       <header className="page-hero page-hero--image">
         <div className="hero__media" aria-hidden="true">
-          {video ? <video src={video} poster={image} autoPlay muted loop playsInline /> : <img src={image} alt="" fetchPriority="high" />}
+          {video ? <video src={video} poster={image} autoPlay muted loop playsInline /> : <img src={image} alt="" fetchPriority="high" style={imagePosition ? { objectPosition: imagePosition } : undefined} />}
         </div>
-        <ConnectionLines className="hero__lines" />
-        <div className="container">{copy}</div>
+        <ConnectionLines className="hero__lines" animated />
+        <div className="container">
+          {copy}
+          {/* Same bottom row as the Home hero, so text sits at the same height on every page */}
+          <div className="hero__foot hero__foot--end">
+            <a href="#after-hero" className="scroll-cue"><span aria-hidden="true" />Scroll</a>
+          </div>
+        </div>
       </header>
+      <div id="after-hero" />
+      </>
     )
   }
   if (variant === 'split') {

@@ -813,3 +813,39 @@ h2 { font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.5rem); }
 .space-list__icon svg { width: 19px; height: 19px; }
 .space-list h3 { font-size: 1.1rem; margin: 0 0 0.2rem; }
 .space-list p { margin: 0; color: var(--ink-on-dark-soft); font-size: var(--fs-sm); }
+
+/* Soft (faded-photo) hero */
+.page-hero--soft .hero__media img { filter: saturate(0.9); }
+.page-hero--soft .hero__media::after {
+  background:
+    linear-gradient(90deg, rgba(31, 16, 48, 0.88) 0%, rgba(50, 27, 69, 0.6) 45%, rgba(50, 27, 69, 0.25) 100%),
+    linear-gradient(0deg, rgba(31, 16, 48, 0.7), transparent 45%);
+}
+
+/* About: team photo */
+.team-photo { margin: 0 0 2rem; position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 21 / 9; }
+.team-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.team-photo figcaption { position: absolute; left: 1.25rem; bottom: 1rem; padding: 0.4rem 0.8rem; border-radius: 999px; background: rgba(22, 11, 32, 0.7); backdrop-filter: blur(6px); color: var(--white); font-size: var(--fs-sm); }
+@media (max-width: 640px) { .team-photo { aspect-ratio: 4 / 3; } }
+
+/* ---------- Unified photo heroes (same look as Home on every page) ---------- */
+.page-hero--image {
+  min-height: min(100svh, 980px);
+  padding: calc(var(--header-h) + 4rem) 0 clamp(3rem, 6vw, 5rem);
+}
+.page-hero--image .hero__media::after {
+  background:
+    linear-gradient(90deg, rgba(22, 11, 32, 0.92) 0%, rgba(31, 16, 48, 0.75) 45%, rgba(50, 27, 69, 0.35) 100%),
+    linear-gradient(0deg, rgba(22, 11, 32, 0.85) 0%, transparent 45%);
+}
+.page-hero--image .hero__content { max-width: 900px; }
+.page-hero--image h1 { max-width: 18ch; }
+/* "Alive": very slow zoom on hero photos — no layout shift, off for reduced motion */
+.hero__media { overflow: hidden; }
+.hero__media img { animation: hero-drift 24s ease-in-out infinite alternate; transform-origin: 60% 50%; will-change: transform; }
+@keyframes hero-drift { from { transform: scale(1); } to { transform: scale(1.07); } }
+@media (prefers-reduced-motion: reduce) { .hero__media img { animation: none; } }
+.hero__foot--end { justify-content: flex-end; }
+.page-hero--image .hero__foot { margin-top: clamp(3rem, 7vw, 5.5rem); }
+.page-hero--image .lead { margin-bottom: 0; }
+.page-hero--image .lead + .cluster { margin-top: 2.25rem; }

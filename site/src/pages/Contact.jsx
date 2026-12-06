@@ -36,7 +36,7 @@ export default function Contact() {
 
   return (
     <>
-      <PageHero {...c.hero} />
+      <PageHero variant="image" {...c.hero} />
 
       <section className="section section--light section--tight" aria-labelledby="types-title">
         <div className="container">
