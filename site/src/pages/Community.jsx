@@ -1,4 +1,6 @@
-import { MapPin, Check, Newspaper } from 'lucide-react'
+import { MapPin, Check, Newspaper, Zap, Search, Hand, Briefcase, Megaphone, MessagesSquare } from 'lucide-react'
+
+const PLATFORM_ICONS = { zap: Zap, search: Search, hand: Hand, briefcase: Briefcase, megaphone: Megaphone, forum: MessagesSquare }
 import { community as c } from '../content/pages'
 import { stats, links } from '../content/site'
 import { cities, testimonials } from '../content/shared'
@@ -98,30 +100,42 @@ export default function Community() {
         </div>
       </section>
 
-      {/* Platform features — lower on the page */}
+      {/* Platform — what's inside Circle (lower on the page) */}
       <section className="section section--dark" aria-labelledby="platform-title" style={{ overflow: 'hidden' }}>
         <div className="container">
           <SectionHead eyebrow={c.platform.eyebrow} title={<span id="platform-title">{c.platform.title}</span>} text={c.platform.text} layout="split" />
-          <div className="split" style={{ gridTemplateColumns: '1.4fr 1fr' }}>
-            <Reveal className="laptop">
-              <div className="laptop__screen">
-                {c.platform.screenshot ? (
-                  <img src={c.platform.screenshot} alt="Our community on the Circle platform" loading="lazy" />
-                ) : (
-                  <Placeholder label="Authentic screenshot of our Circle community" hint="Set community.platform.screenshot in content/pages.js" />
-                )}
+          <div className="platform">
+            <Reveal className="platform__visual">
+              <div className="laptop">
+                <div className="laptop__screen laptop__screen--shot">
+                  {c.platform.screenshot ? (
+                    <img src={c.platform.screenshot} alt="Inside our Circle community: the Introduce Yourself space, with Member Central, Community Forum, Careers and Matchmaking Hub in the sidebar" loading="lazy" />
+                  ) : (
+                    <Placeholder label="Authentic screenshot of our Circle community" hint="Set community.platform.screenshot in content/pages.js" />
+                  )}
+                </div>
+                <div className="laptop__base" aria-hidden="true" />
               </div>
-              <div className="laptop__base" aria-hidden="true" />
+              {c.platform.callouts.map((co, i) => {
+                const I = PLATFORM_ICONS[co.icon]
+                return (
+                  <div key={co.title} className={`callout callout--${co.pos}`} style={{ animationDelay: `${i * -2}s` }} aria-hidden="true">
+                    <span className="callout__icon"><I /></span>
+                    <span><strong>{co.title}</strong><small>{co.text}</small></span>
+                  </div>
+                )
+              })}
             </Reveal>
-            <Reveal delay={0.1}>
-              <ul className="feature-list">
-                {c.platform.features.map((f) => (
+            <Reveal as="ul" className="space-list" delay={0.1}>
+              {c.platform.features.map((f) => {
+                const I = PLATFORM_ICONS[f.icon]
+                return (
                   <li key={f.title}>
-                    <span className="feature-list__dot" aria-hidden="true" />
+                    <span className="space-list__icon" aria-hidden="true"><I /></span>
                     <div><h3>{f.title}</h3><p>{f.text}</p></div>
                   </li>
-                ))}
-              </ul>
+                )
+              })}
             </Reveal>
           </div>
         </div>

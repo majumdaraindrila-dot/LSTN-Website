@@ -40,7 +40,7 @@ Every item below is a placeholder or an unconfirmed value in the current build. 
 - [ ] Nicholas C. Fiorenza portrait (needs to change)
 - [ ] Founder LinkedIn URLs; volunteer & ambassador profiles (4 placeholders on About)
 - [ ] Frankfurt Rhein-Main and Basel–Zürich photos (placeholders on Events)
-- [ ] Authentic Circle screenshot (Community page)
+- [x] Circle screenshot (Community page): real 'Introduce Yourself' view, cropped, with the viewer's own avatar blurred. Swap it via `community.platform.screenshot` in `pages.js`.
 - [ ] Original LSTN logo files, to compare with the vector trace in use
 
 ## Brand

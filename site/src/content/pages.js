@@ -236,15 +236,22 @@ export const community = {
   platform: {
     eyebrow: 'Online platform',
     title: 'Between events, it continues online.',
-    text: 'One shared space for every hub, on Circle.',
+    text: 'One shared space for every hub, on Circle. Here’s what’s inside.',
+    // Real spaces in our Circle community (icon names map to lucide icons in Community.jsx)
     features: [
-      { title: 'Community feed', text: 'Questions, wins and discussions from members.' },
-      { title: 'Announcements', text: 'Be first to hear about events in every hub.' },
-      { title: 'Introduce yourself', text: 'Say what you’re building and who you want to meet.' },
-      { title: 'Career space', text: 'Hiring trends, opportunities and peer advice.' },
+      { icon: 'megaphone', title: 'Member Central', text: 'Announcements, self-paced onboarding and a member directory to find the right people.' },
+      { icon: 'hand', title: 'Introduce Yourself', text: 'Share what you’re building and who you want to meet — so the right people find you.' },
+      { icon: 'forum', title: 'Community Forum', text: 'Ask, share and discuss with peers across every hub.' },
+      { icon: 'briefcase', title: 'Careers', text: 'Roles, hiring trends and career advice from people in the field.' },
+      { icon: 'zap', title: 'Matchmaking Hub', text: 'Speed Circle Live sessions plus Seeking & Offering boards to get exactly what you need.' },
     ],
-    // Put a real Circle screenshot at this path to replace the placeholder.
-    screenshot: null, // TODO e.g. '/images/circle-screenshot.webp'
+    // Floating highlights around the screenshot
+    callouts: [
+      { icon: 'zap', title: 'Speed Circle Live', text: 'Online matchmaking', pos: 'tl' },
+      { icon: 'search', title: 'Seeking & Offering', text: 'Ask for what you need', pos: 'r' },
+      { icon: 'hand', title: 'Introduce yourself', text: 'Get found by the right people', pos: 'bl' },
+    ],
+    screenshot: '/images/circle-screenshot.webp',
   },
   finalCta: {
     title: 'Find your people.',
