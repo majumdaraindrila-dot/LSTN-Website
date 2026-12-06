@@ -11,7 +11,7 @@
 export const site = {
   name: 'Life Sciences Tech Network',
   shortName: 'LSTN',
-  tagline: 'Advancing health by connecting the life sciences × tech ecosystems.',
+  tagline: 'Advancing health by connecting the Life Sciences and Tech ecosystems.',
   // Final production domain, no trailing slash. Used for canonical URLs,
   // sitemap.xml and social-sharing tags.
   url: 'https://www.lifesciencestechnetwork.com', // TODO confirm final domain
@@ -35,8 +35,13 @@ export const links = {
   // sign-up form is ready — then paste the form URL here.
   talentForm: 'https://bit.ly/lstn-circle', // TODO replace with talent sign-up form URL
 
-  linkedin: 'https://www.linkedin.com/company/life-sciences-tech-network/', // TODO confirm LinkedIn company URL
-  newsletter: 'https://linktr.ee/lifesciencestechnetwork', // TODO replace with newsletter sign-up URL
+  // LinkedIn company pages per region. `linkedin` is the default used for the LinkedIn icon.
+  linkedinGermany: 'https://www.linkedin.com/company/lifesciencestechnetwork-germany/',
+  linkedinSwitzerland: 'https://www.linkedin.com/company/lifesciencestechnetwork-switzerland/',
+  linkedin: 'https://www.linkedin.com/company/lifesciencestechnetwork-germany/',
+
+  // Newsletter sign-up (Mailchimp)
+  newsletter: 'https://mailchi.mp/techspeednetworking/lstn-berlin-newsletter',
   linktree: 'https://linktr.ee/lifesciencestechnetwork',
 
   // Regional sponsorship decks. Put an approved PDF in /public/downloads/ and
@@ -97,11 +102,10 @@ export const footer = {
     { label: 'Contact', to: '/contact' },
   ],
   connect: [
-    { label: 'LinkedIn', href: links.linkedin },
-    { label: 'Join our Newsletter', href: links.newsletter },
     { label: 'Global Community / Circle', href: links.circle },
-    { label: 'Germany', href: links.circleGermany },
-    { label: 'Switzerland', href: links.circleSwitzerland },
+    { label: 'Join our Newsletter', href: links.newsletter },
+    { label: 'LinkedIn — Germany', href: links.linkedinGermany },
+    { label: 'LinkedIn — Switzerland', href: links.linkedinSwitzerland },
   ],
   legal: [
     { label: 'Privacy Policy', to: '/privacy' },

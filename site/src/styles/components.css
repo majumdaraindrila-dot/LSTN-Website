@@ -768,3 +768,12 @@ h2 { font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.5rem); }
 .benefit-list .icon-badge svg { width: 22px; height: 22px; }
 .benefit-list h3 { font-size: 1.1rem; margin: 0 0 0.2rem; }
 .benefit-list p { margin: 0; color: var(--ink-soft); font-size: var(--fs-sm); }
+
+/* Social follow links */
+.footer-social a { position: relative; }
+.footer-social__tag { position: absolute; right: -6px; bottom: -6px; padding: 1px 4px; border-radius: 4px; background: var(--lime-500); color: var(--aubergine-900); font-family: var(--font-mono); font-size: 0.55rem; font-weight: 500; line-height: 1.3; }
+.follow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1.5rem; }
+.follow-row__label { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-right: 0.25rem; }
+.follow-chip { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.9rem; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--aubergine-700); font-weight: 600; font-size: var(--fs-sm); text-decoration: none; transition: border-color 0.2s, background-color 0.2s; }
+.follow-chip svg { width: 15px; height: 15px; color: var(--aubergine-600); }
+.follow-chip:hover { border-color: var(--aubergine-600); background: var(--pink-50); }

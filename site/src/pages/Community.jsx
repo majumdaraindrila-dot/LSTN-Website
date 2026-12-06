@@ -1,11 +1,11 @@
-import { MapPin, Check } from 'lucide-react'
+import { MapPin, Check, Newspaper } from 'lucide-react'
 import { community as c } from '../content/pages'
-import { stats } from '../content/site'
+import { stats, links } from '../content/site'
 import { cities, testimonials } from '../content/shared'
 import PageHero from '../components/ui/PageHero'
 import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
-import Icon from '../components/ui/Icon'
+import Icon, { LinkedInIcon } from '../components/ui/Icon'
 import Placeholder from '../components/ui/Placeholder'
 import StatCounter from '../components/ui/StatCounter'
 import { QuoteCard } from '../components/ui/Testimonials'
@@ -74,6 +74,12 @@ export default function Community() {
                   </li>
                 ))}
               </ul>
+              <div className="follow-row">
+                <span className="follow-row__label">Follow your hub</span>
+                <a href={links.linkedinGermany} target="_blank" rel="noopener noreferrer" className="follow-chip"><LinkedInIcon /> Germany<span className="visually-hidden"> on LinkedIn (opens in a new tab)</span></a>
+                <a href={links.linkedinSwitzerland} target="_blank" rel="noopener noreferrer" className="follow-chip"><LinkedInIcon /> Switzerland<span className="visually-hidden"> on LinkedIn (opens in a new tab)</span></a>
+                <a href={links.newsletter} target="_blank" rel="noopener noreferrer" className="follow-chip"><Newspaper aria-hidden="true" /> Newsletter<span className="visually-hidden"> (opens in a new tab)</span></a>
+              </div>
             </Reveal>
           </div>
         </div>

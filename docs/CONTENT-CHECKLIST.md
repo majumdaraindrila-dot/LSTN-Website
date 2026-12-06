@@ -30,8 +30,8 @@ Every item below is a placeholder or an unconfirmed value in the current build. 
 
 - [ ] **Final domain:** `site.url`
 - [x] **Circle (global):** `https://bit.ly/lstn-circle`
-- [ ] **LinkedIn company page:** current value is a *best guess* and must be verified
-- [ ] **Newsletter sign-up URL:** currently points to the Linktree
+- [x] **LinkedIn pages:** Germany and Switzerland company pages (footer, Contact, Community)
+- [x] **Newsletter:** Mailchimp Berlin newsletter (footer, Contact, Community)
 - [ ] **Regional sponsorship decks:** cards show "Deck coming soon" until PDFs are added
 
 ## Images & media

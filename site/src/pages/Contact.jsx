@@ -28,9 +28,10 @@ export default function Contact() {
 
   const socials = [
     { icon: <Mail aria-hidden="true" />, label: 'Email', value: site.email, href: `mailto:${site.email}` },
-    { icon: <LinkedInIcon />, label: 'LinkedIn', value: 'Life Sciences Tech Network', href: links.linkedin, ext: true },
-    { icon: <CircleIcon />, label: 'Global community', value: 'LSTN Circle', href: links.circle, ext: true },
-    { icon: <Newspaper aria-hidden="true" />, label: 'Newsletter', value: 'Join our Newsletter', href: links.newsletter, ext: true },
+    { icon: <CircleIcon />, label: 'Global community', value: 'Join us on Circle', href: links.circle, ext: true },
+    { icon: <LinkedInIcon />, label: 'LinkedIn — Germany', value: 'Follow Berlin & Frankfurt Rhein-Main', href: links.linkedinGermany, ext: true },
+    { icon: <LinkedInIcon />, label: 'LinkedIn — Switzerland', value: 'Follow Basel–Zürich', href: links.linkedinSwitzerland, ext: true },
+    { icon: <Newspaper aria-hidden="true" />, label: 'Newsletter', value: 'Get event news by email', href: links.newsletter, ext: true },
   ]
 
   return (
