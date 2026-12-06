@@ -11,7 +11,7 @@ Every item below is a placeholder or an unconfirmed value in the current build. 
 - [ ] **Roundtable topics:** confirm the draft list of 12 (`roundtableTopics` in `shared.js`).
 - [x] **Roundtable hosts:** NVIDIA, Nebius, Visium, Bayer, CDD Vault, Co.Lab. The last two are from the Life Sciences Startups event slide; confirm.
 - [ ] **Highlight reels:** add YouTube/Vimeo URLs (`links.highlightVideos` in `site.js`).
-- [ ] **Talent sign-up form:** once ready, set `links.talentForm`. Until then "Get matched" goes to Circle.
+- [x] **Careers buttons:** Find talent → Circle Dealmakers, Get matched → Circle Offering
 - [ ] **External review:** one or two paid website experts review v2 before the final draft.
 
 ## Open questions from the review
@@ -39,7 +39,7 @@ Every item below is a placeholder or an unconfirmed value in the current build. 
 - [x] Event photos: 18 selected from the Nov 2026 album. Confirm everyone pictured is OK with website use.
 - [ ] Nicholas C. Fiorenza portrait (needs to change)
 - [ ] Founder LinkedIn URLs; volunteer & ambassador profiles (4 placeholders on About)
-- [ ] Frankfurt Rhein-Main and Basel–Zürich photos (placeholders on Events)
+- [ ] Frankfurt Rhein-Main and Basel–Zürich: on-brand skyline illustrations for now (sources in `source-material/city-illustrations/`). Swap for real photos when available.
 - [x] Circle screenshot (Community page): real 'Introduce Yourself' view, cropped, with the viewer's own avatar blurred. Swap it via `community.platform.screenshot` in `pages.js`.
 - [ ] Original LSTN logo files, to compare with the vector trace in use
 

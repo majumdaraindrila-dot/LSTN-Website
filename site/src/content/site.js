@@ -31,9 +31,9 @@ export const links = {
   circleGermany: 'https://bit.ly/lstn-circle', // TODO confirm Germany hub URL
   circleSwitzerland: 'https://bit.ly/lstn-circle', // TODO confirm Switzerland hub URL
 
-  // Careers "Get matched" button. Falls back to Circle until the talent
-  // sign-up form is ready — then paste the form URL here.
-  talentForm: 'https://bit.ly/lstn-circle', // TODO replace with talent sign-up form URL
+  // Careers buttons → Circle spaces
+  talentForm: 'https://lstn-a0a479.circle.so/c/offering', // "Get matched" (professionals)
+  findTalent: 'https://lstn-a0a479.circle.so/c/dealmakers', // "Find talent" (companies)
 
   // LinkedIn company pages per region. `linkedin` is the default used for the LinkedIn icon.
   linkedinGermany: 'https://www.linkedin.com/company/lifesciencestechnetwork-germany/',
@@ -90,6 +90,7 @@ export const nav = [
   { label: 'Community', to: '/community' },
   { label: 'Careers', to: '/careers' },
   { label: 'Partners', to: '/partners' },
+  { label: 'Contact', to: '/contact' },
 ]
 
 export const footer = {

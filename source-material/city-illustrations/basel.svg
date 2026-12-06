@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4D2A69"/><stop offset="0.7" stop-color="#321B45"/><stop offset="1" stop-color="#1f1030"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FD67F2" stop-opacity="0"/><stop offset="0.75" stop-color="#FD67F2" stop-opacity="0.3"/><stop offset="1" stop-color="#FD67F2" stop-opacity="0.12"/></linearGradient>
+    <linearGradient id="bld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4590"/><stop offset="1" stop-color="#3a2052"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="230" cy="160" r="70" fill="#FD67F2" opacity="0.18"/><circle cx="230" cy="160" r="38" fill="#FFE5FD" opacity="0.55"/>
+  <rect y="300" width="1200" height="245" fill="url(#glow)"/>
+  <g fill="url(#bld)" stroke="#96F200" stroke-width="2.5" stroke-linejoin="round">
+    <!-- old town -->
+    <polygon points="40,540 40,470 80,440 120,470 120,540"/><polygon points="120,540 120,480 155,455 190,480 190,540"/>
+    <!-- Münster twin spires -->
+    <rect x="230" y="400" width="170" height="140"/>
+    <polygon points="245,400 245,270 270,190 295,270 295,400"/><polygon points="335,400 335,270 360,190 385,270 385,400"/>
+    <polygon points="290,400 315,360 340,400"/>
+    <polygon points="430,540 430,470 470,445 510,470 510,540"/>
+    <!-- Roche towers (stepped) -->
+    <polygon points="760,540 760,150 820,150 820,190 860,190 860,250 900,250 900,320 930,320 930,540"/>
+    <polygon points="960,540 960,280 1000,280 1000,310 1030,310 1030,360 1055,360 1055,540"/>
+    <rect x="1080" y="450" width="80" height="90"/>
+    <rect x="560" y="455" width="70" height="85"/><rect x="640" y="430" width="80" height="110"/>
+  </g>
+  <g stroke="#96F200" stroke-width="1.6" opacity="0.6">
+    <line x1="760" y1="200" x2="820" y2="200"/><line x1="760" y1="260" x2="860" y2="260"/><line x1="760" y1="330" x2="900" y2="330"/><line x1="760" y1="400" x2="930" y2="400"/><line x1="760" y1="470" x2="930" y2="470"/>
+    <line x1="960" y1="330" x2="1030" y2="330"/><line x1="960" y1="400" x2="1055" y2="400"/><line x1="960" y1="470" x2="1055" y2="470"/>
+  </g>
+  <rect y="540" width="1200" height="260" fill="#1f1030"/>
+  <!-- Mittlere Brücke arches over the Rhine -->
+  <path d="M0 560 H1200" stroke="#96F200" stroke-width="3"/>
+  <g fill="none" stroke="#96F200" stroke-width="3">
+    <path d="M60 640 Q140 575 220 640 Q300 575 380 640 Q460 575 540 640 Q620 575 700 640 Q780 575 860 640 Q940 575 1020 640 Q1100 575 1180 640"/>
+  </g>
+  <path d="M40 600 H1200" stroke="#96F200" stroke-width="3"/>
+  <g stroke="#96F200" stroke-width="2" opacity="0.45" stroke-linecap="round">
+    <line x1="100" y1="690" x2="340" y2="690"/><line x1="460" y1="710" x2="760" y2="710"/><line x1="820" y1="695" x2="1120" y2="695"/><line x1="250" y1="745" x2="520" y2="745"/><line x1="640" y1="760" x2="960" y2="760"/>
+  </g>
+</svg>

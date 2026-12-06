@@ -82,7 +82,7 @@ export default function Events() {
             {cities.map((city, i) => (
               <Reveal key={city.city} className="city-card" delay={i * 0.08}>
                 <div className="city-card__media">
-                  {city.image ? <img src={city.image} alt="" loading="lazy" /> : <img src="/images/textures/protein-wide.webp" alt="" loading="lazy" style={{ opacity: 0.5 }} />}
+                  {city.image ? <img src={city.image} alt="" loading="lazy" style={city.imagePosition ? { objectPosition: city.imagePosition } : undefined} /> : <img src="/images/textures/protein-wide.webp" alt="" loading="lazy" style={{ opacity: 0.5 }} />}
                 </div>
                 {!city.image && <div className="city-card__ph"><Placeholder label={`${city.city} photo`} /></div>}
                 <span className="city-card__country">{city.country}</span>

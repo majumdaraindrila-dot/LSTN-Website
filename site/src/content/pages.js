@@ -316,9 +316,8 @@ export const careers = {
   },
   finalCta: {
     title: 'Great careers and great teams start with the right people.',
-    companies: { title: 'Hiring?', text: 'Tell us who you’re looking for. We’ll tell you honestly if we can help.', cta: { label: 'Find talent', to: '/contact?topic=careers' } },
-    // TODO: when the talent sign-up form is ready, set `links.talentForm` in site.js
-    professionals: { title: 'Looking?', text: 'Join the network and share your profile so we can match you.', cta: { label: 'Get matched', href: 'talentForm' } },
+    companies: { title: 'Hiring?', text: 'Share the role in our Dealmakers space and meet people who already know the field.', cta: { label: 'Find talent', href: 'findTalent' } },
+    professionals: { title: 'Looking?', text: 'Tell us what you offer in our Offering space so we can match you with the right companies.', cta: { label: 'Get matched', href: 'talentForm' } },
   },
 }
 
@@ -409,7 +408,16 @@ export const contact = {
     error: 'Sorry, something went wrong sending your message. Please try again or email us directly.',
   },
   social: {
-    title: 'Stay connected.',
-    text: 'Follow us and join the conversation.',
+    title: 'Prefer to reach out directly?',
+    text: 'Email us, or follow along where the community lives.',
   },
+  next: {
+    title: 'What happens next',
+    steps: [
+      'We read every message ourselves.',
+      'The right person on the team replies, usually within two working days.',
+      'If it makes sense, we set up a short call.',
+    ],
+  },
+  hubsTitle: 'Where we meet',
 }

@@ -79,7 +79,6 @@ export default function Header() {
               {item.label} <ArrowRight aria-hidden="true" />
             </NavLink>
           ))}
-          <NavLink to="/contact">Contact <ArrowRight aria-hidden="true" /></NavLink>
         </nav>
         <a className="btn btn--primary" href={links.circle} target="_blank" rel="noopener noreferrer">
           Join the Network <ArrowUpRight aria-hidden="true" />

@@ -134,13 +134,14 @@ export const cities = [
     city: 'Frankfurt Rhein-Main',
     country: 'Germany',
     text: 'One of Germany’s key pharma, biotech and innovation regions.',
-    image: '', // TODO add a Frankfurt Rhein-Main photo
+    image: '/images/photos/frankfurt.webp', // illustration — TODO swap for a real photo when available
   },
   {
     city: 'Basel–Zürich',
     country: 'Switzerland',
     text: 'A global center of pharma and a fast-growing tech scene.',
-    image: '', // TODO add a Basel or Zürich photo
+    image: '/images/photos/basel.webp', // illustration — TODO swap for a real photo when available
+    imagePosition: '25% center',
   },
 ]
 
