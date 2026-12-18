@@ -19,6 +19,12 @@ function Donut({ row }) {
       <div className="donut2__body">
         <div className="donut2__chart">
           <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <mask id={`wipe-${row.label.replace(/\W+/g, '-')}`}>
+                <circle className="donut2__wipe" cx="50" cy="50" r={R} fill="none" stroke="#fff" strokeWidth="18" strokeDasharray={C} transform="rotate(-90 50 50)" />
+              </mask>
+            </defs>
+            <g mask={`url(#wipe-${row.label.replace(/\W+/g, '-')})`}>
             {row.parts.map(([name, pct], i) => {
               const len = (pct / 100) * C
               const dash = Math.max(0, len - GAP)
@@ -31,6 +37,7 @@ function Donut({ row }) {
               offset += len
               return seg
             })}
+            </g>
           </svg>
           <div className="donut2__center" aria-hidden="true">
             <strong>{top[1]}%</strong>

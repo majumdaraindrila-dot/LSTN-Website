@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import './styles/index.css'
 import { enablePreviewAssets } from './lib/previewAssets'
+import { initMotion } from './lib/motion'
 
 const root = document.getElementById('root')
 const app = (
@@ -20,3 +21,6 @@ else createRoot(root).render(app)
 
 // StackBlitz preview only: load images from GitHub (no effect on the real site)
 enablePreviewAssets()
+
+// Scroll progress, 3D card tilt and hero depth (respects reduced motion)
+initMotion()

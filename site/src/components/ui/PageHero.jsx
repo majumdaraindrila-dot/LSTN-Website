@@ -1,4 +1,5 @@
 import Cta from './Cta'
+import { SplitWords } from './SectionHead'
 import ConnectionLines from '../graphics/ConnectionLines'
 
 /**
@@ -17,7 +18,7 @@ export default function PageHero({ eyebrow, title, subtitle, text, primary, seco
   const copy = (
     <div className="hero__content">
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h1>{title}{subtitle && <><br /><span className="text-accent">{subtitle}</span></>}</h1>
+      <h1 className="split-heading"><SplitWords>{title}</SplitWords>{subtitle && <><br /><span className="text-accent">{subtitle}</span></>}</h1>
       {text && <p className="lead">{text}</p>}
       {actions}
       {note && <p className="page-hero__note">{note}</p>}
