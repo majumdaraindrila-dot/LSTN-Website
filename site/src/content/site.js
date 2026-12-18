@@ -31,9 +31,9 @@ export const links = {
   circleGermany: 'https://bit.ly/lstn-circle', // TODO confirm Germany hub URL
   circleSwitzerland: 'https://bit.ly/lstn-circle', // TODO confirm Switzerland hub URL
 
-  // Careers buttons → Circle spaces
-  talentForm: 'https://lstn-a0a479.circle.so/c/offering', // "Get matched" (professionals)
-  findTalent: 'https://lstn-a0a479.circle.so/c/dealmakers', // "Find talent" (companies)
+  // Careers buttons. Companies are NOT sent to Circle (review decision) — they email the team.
+  talentForm: 'https://lstn-a0a479.circle.so/c/offering', // "Get matched" (professionals → Circle Offering)
+  findTalent: 'mailto:info@lifesciencestechnetwork.com?subject=Hiring%20through%20LSTN', // "Email our team" (companies)
 
   // LinkedIn company pages per region. `linkedin` is the default used for the LinkedIn icon.
   linkedinGermany: 'https://www.linkedin.com/company/lifesciencestechnetwork-germany/',
@@ -44,13 +44,12 @@ export const links = {
   newsletter: 'https://mailchi.mp/techspeednetworking/lstn-berlin-newsletter',
   linktree: 'https://linktr.ee/lifesciencestechnetwork',
 
-  // Regional sponsorship decks. Put an approved PDF in /public/downloads/ and
-  // set the path, e.g. '/downloads/LSTN-Berlin-Sponsorship-2026.pdf'.
-  // While null, the button links to the contact form instead.
+  // Regional sponsorship decks (Google Drive). The Drive files must be shared
+  // as "Anyone with the link can view" for visitors to open them.
   sponsorshipDecks: {
-    berlin: null, // TODO add approved public Berlin deck
-    frankfurt: null,
-    basel: null,
+    berlin: 'https://drive.google.com/file/d/1TZxaHluZMZZpn4GcY0KIWYk0F9nfn04R/view',
+    frankfurt: 'https://drive.google.com/file/d/1oN4MegrurlwKxoIBNdq__IWdihggpJ3H/view',
+    basel: 'https://drive.google.com/file/d/1N8SRVwnDz2v8YsOALtBwGugfzXAVD3MQ/view',
   },
 
   // Event highlight reels (YouTube / Vimeo URLs). While null, the "Watch
@@ -65,10 +64,11 @@ export const links = {
  * Headline statistics. One source of truth used across Home, Events and Partners.
  */
 export const stats = {
-  followers: { value: 5000, suffix: '+', label: 'Unique followers across the globe' }, // TODO confirm with latest LinkedIn/Circle numbers
-  connections: { value: 3000, suffix: '+', label: 'Connections made between members' }, // TODO confirm
-  hubs: { value: 3, suffix: '', label: 'Life Sciences hubs: Berlin, Frankfurt Rhein-Main, Basel–Zürich' },
-  sponsors: { value: 15, suffix: '+', label: 'Organizations have sponsored our events' },
+  reach: { value: 35000, suffix: '+', label: 'Professionals reached across the globe' }, // LSTN + founders' profiles combined
+  members: { value: 250, suffix: '+', label: 'Community members' },
+  activeMembers: { value: 200, suffix: '+', label: 'Active members on our Circle platform' },
+  events: { value: 50, suffix: '+', label: 'Events hosted' },
+  connections: { value: 3000, suffix: '+', label: 'Connections made through our events' },
 }
 
 /**
@@ -104,7 +104,6 @@ export const footer = {
   ],
   connect: [
     { label: 'Global Community / Circle', href: links.circle },
-    { label: 'Join our Newsletter', href: links.newsletter },
     { label: 'LinkedIn — Germany', href: links.linkedinGermany },
     { label: 'LinkedIn — Switzerland', href: links.linkedinSwitzerland },
   ],
@@ -132,7 +131,7 @@ export const seo = {
   '/events': {
     title: 'Events — Speed networking & expert roundtables | Life Sciences Tech Network',
     description:
-      'Small, focused evenings in Berlin, Frankfurt Rhein-Main and Basel–Zürich: matched 1:1 conversations, expert roundtables and real follow-ups.',
+      'Curated evenings in Berlin, Rhein-Main-Neckar and Basel–Zürich: matched 1:1 conversations, expert roundtables and real follow-ups.',
   },
   '/community': {
     title: 'Community — Your peers in Life Sciences and Tech | Life Sciences Tech Network',
@@ -147,7 +146,7 @@ export const seo = {
   '/partners': {
     title: 'Partners & Sponsors | Life Sciences Tech Network',
     description:
-      'Reach decision-makers across biotech, pharma, digital health, medtech and AI through events, roundtables and our community.',
+      'Gain exposure and lead the conversation with leaders, experts and innovators across pharma, biotech and health tech.',
   },
   '/contact': {
     title: 'Contact us | Life Sciences Tech Network',

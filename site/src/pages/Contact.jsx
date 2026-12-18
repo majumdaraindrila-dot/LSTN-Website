@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Mail, Newspaper, ArrowUpRight, MapPin } from 'lucide-react'
+import { Mail, Newspaper, ArrowUpRight } from 'lucide-react'
 import { contact as c } from '../content/pages'
 import { links, site } from '../content/site'
-import { cities } from '../content/shared'
 import PageHero from '../components/ui/PageHero'
 import Reveal from '../components/ui/Reveal'
 import Icon, { LinkedInIcon, CircleIcon } from '../components/ui/Icon'
@@ -28,7 +27,7 @@ export default function Contact() {
 
   const channels = [
     { icon: <CircleIcon />, label: 'Global community', value: 'Join us on Circle', href: links.circle },
-    { icon: <LinkedInIcon />, label: 'LinkedIn — Germany', value: 'Berlin & Frankfurt Rhein-Main', href: links.linkedinGermany },
+    { icon: <LinkedInIcon />, label: 'LinkedIn — Germany', value: 'Berlin & Rhein-Main-Neckar', href: links.linkedinGermany },
     { icon: <LinkedInIcon />, label: 'LinkedIn — Switzerland', value: 'Basel–Zürich', href: links.linkedinSwitzerland },
     { icon: <Newspaper aria-hidden="true" />, label: 'Newsletter', value: 'Event news by email', href: links.newsletter },
   ]
@@ -83,19 +82,6 @@ export default function Contact() {
                 ))}
               </ul>
 
-              <div className="contact-panel__block">
-                <h3>{c.next.title}</h3>
-                <ol className="contact-steps">
-                  {c.next.steps.map((s) => <li key={s}>{s}</li>)}
-                </ol>
-              </div>
-
-              <div className="contact-panel__block">
-                <h3>{c.hubsTitle}</h3>
-                <ul className="contact-hubs">
-                  {cities.map((city) => <li key={city.city}><MapPin aria-hidden="true" />{city.city}</li>)}
-                </ul>
-              </div>
             </Reveal>
           </div>
         </div>

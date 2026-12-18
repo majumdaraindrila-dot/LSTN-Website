@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Mail, Newspaper } from 'lucide-react'
+import { Mail, Newspaper, ArrowUpRight } from 'lucide-react'
 import Logo from '../ui/Logo'
 import { LinkedInIcon, CircleIcon } from '../ui/Icon'
 import { footer, links, site } from '../../content/site'
@@ -11,6 +11,17 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
+        <div className="newsletter-band">
+          <span className="newsletter-band__icon" aria-hidden="true"><Newspaper /></span>
+          <div className="newsletter-band__text">
+            <h2>The LSTN newsletter</h2>
+            <p>Event invites and community news from every hub, straight to your inbox.</p>
+          </div>
+          <a className="btn btn--primary" href={links.newsletter} {...ext}>
+            Subscribe <ArrowUpRight aria-hidden="true" />
+            <span className="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </div>
         <div className="footer-grid">
           <div className="footer-brand">
             <Link to="/" aria-label="LSTN home"><Logo title="LSTN" /></Link>
@@ -19,7 +30,6 @@ export default function Footer() {
               <a href={links.linkedinGermany} {...ext} aria-label="LinkedIn — Germany (opens in a new tab)" title="LinkedIn — Germany"><LinkedInIcon /><span className="footer-social__tag" aria-hidden="true">DE</span></a>
               <a href={links.linkedinSwitzerland} {...ext} aria-label="LinkedIn — Switzerland (opens in a new tab)" title="LinkedIn — Switzerland"><LinkedInIcon /><span className="footer-social__tag" aria-hidden="true">CH</span></a>
               <a href={links.circle} {...ext} aria-label="Our community on Circle (opens in a new tab)" title="Circle community"><CircleIcon /></a>
-              <a href={links.newsletter} {...ext} aria-label="Join our newsletter (opens in a new tab)" title="Newsletter"><Newspaper aria-hidden="true" /></a>
               <a href={`mailto:${site.email}`} aria-label={`Email ${site.email}`}><Mail aria-hidden="true" /></a>
             </div>
           </div>

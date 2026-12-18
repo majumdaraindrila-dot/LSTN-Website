@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { MapPin, ArrowRight, Building2, UserRound } from 'lucide-react'
+import { MapPin, ArrowRight, Building2, UserRound, Plus } from 'lucide-react'
 import { home as c } from '../content/pages'
 import { stats } from '../content/site'
 import { testimonials, networkOrganizations, pillars, verticals, cities } from '../content/shared'
@@ -57,6 +57,7 @@ export default function Home() {
           <div className="hero__content">
             <p className="eyebrow">{c.hero.eyebrow}</p>
             <h1><Highlight text={c.hero.title} word={c.hero.highlight} /></h1>
+            <p className="hero__headline">{c.hero.headline}</p>
             <p className="lead">{c.hero.text}</p>
             <Cta cta={c.hero.primary} />
           </div>
@@ -75,10 +76,11 @@ export default function Home() {
           <Reveal>
             <h2 id="proof-title" style={{ fontSize: 'var(--fs-2xl)', maxWidth: '22ch' }}>{c.proof.title}</h2>
           </Reveal>
-          <div className="stat-row mt-lg">
-            <StatCounter {...stats.followers} />
+          <div className="stat-row stat-row--4 mt-lg">
+            <StatCounter {...stats.reach} />
+            <StatCounter {...stats.members} />
+            <StatCounter {...stats.events} />
             <StatCounter {...stats.connections} />
-            <StatCounter {...stats.hubs} />
           </div>
         </div>
       </section>
@@ -191,6 +193,10 @@ export default function Home() {
                     <span><strong>{city.city}</strong><small>{city.country}</small></span>
                   </li>
                 ))}
+                <li className="region-list__more">
+                  <Plus aria-hidden="true" />
+                  <span><strong>More coming online soon</strong><small>New hubs on the way</small></span>
+                </li>
               </ul>
               <div className="mt-lg"><Cta cta={c.community.more} variant="link" /></div>
             </Reveal>

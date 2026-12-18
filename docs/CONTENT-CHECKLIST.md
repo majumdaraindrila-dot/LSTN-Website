@@ -2,6 +2,26 @@
 
 Every item below is a placeholder or an unconfirmed value in the current build. Search the code for `TODO` to find each one.
 
+## From the v2 review (Dec 2026)
+
+- [x] Hero: "Advance yourself. Advance health." with the headline "The leading networked community for Life Sciences and Tech, powering the future of health."
+- [x] Stats: 35,000+ professionals reached · 250+ members · 50+ events · 3,000+ connections (Community: 200+ active members). "15+ organizations" claim removed.
+- [x] Hubs: "Three hubs and growing" + "more coming online soon"; Rhein-Main renamed **Rhein-Main-Neckar**; new hub descriptions.
+- [x] 1:1 speed networking called out as the flagship; "small", "short", "cheaper" and event hours removed.
+- [x] Careers: companies email the team (info@); two-audience comparison; insider insights.
+- [x] Partners: decision-maker and audience-number claims removed; "Who you'll reach" donuts with new figures; regional deck links (Google Drive); hub images on region cards.
+- [x] Contact simplified; Contact in main navigation; newsletter band in the footer.
+- [x] About merged down to mission & vision, short story, founders and a 2027 roster (Belma included).
+- [ ] **Sponsorship decks:** make sure each Google Drive file is shared as "Anyone with the link can view".
+- [ ] **Audience mix:** Nicholas to confirm figures against the newest sponsorship deck.
+- [ ] **2027 roster:** real names, roles, hubs, headshots (Sasha) and LinkedIn links; Belma's full name and role.
+- [ ] **Testimonials:** Nicholas drafting (Visium, Codin's, Merck and others) for sign-off; plus a platform-focused quote for the Community page.
+- [ ] **Circle:** Nicholas to send new screenshots and Circle copy for the Community page.
+- [ ] **Imprint & Privacy Policy:** waiting for review of the Google Doc before adding.
+- [ ] **Grainy logos hidden:** Longevity Global, Efor, Plamper Consulting, Berlin Business Office USA — re-enable in `shared.js` with better files.
+- [ ] **Mailchimp:** landing page, welcome message and flow to be made global (done in Mailchimp, not on this site).
+- [ ] **"Why we exist" copy:** revisit (possible upskilling angle).
+
 ## From the v1 review (action items)
 
 - [x] **Hero photo:** active speed-networking shot from the Nov 2026 album. Event photos across all pages now come from that album (`public/images/photos/events/`, originals in `source-material/event-photos-nov-2026/`).

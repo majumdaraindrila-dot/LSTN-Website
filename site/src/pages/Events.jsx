@@ -6,7 +6,6 @@ import PageHero from '../components/ui/PageHero'
 import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
 import Icon from '../components/ui/Icon'
-import Placeholder from '../components/ui/Placeholder'
 import { TestimonialCarousel } from '../components/ui/Testimonials'
 import CtaBand from '../components/ui/CtaBand'
 
@@ -24,6 +23,7 @@ export default function Events() {
               <Reveal key={card.title} className="image-card" delay={i * 0.1}>
                 <img src={card.image} alt="" loading="lazy" />
                 <div className="image-card__body">
+                  {card.badge && <span className="flag-badge">{card.badge}</span>}
                   <h3>{card.title}</h3>
                   <p>{card.text}</p>
                 </div>
@@ -78,18 +78,23 @@ export default function Events() {
       <section className="section section--light" aria-labelledby="cities-title">
         <div className="container">
           <SectionHead eyebrow={c.cities.eyebrow} title={<span id="cities-title">{c.cities.title}</span>} text={c.cities.text} layout="split" />
-          <div className="grid grid--3">
+          <div className="grid grid--4 city-grid">
             {cities.map((city, i) => (
               <Reveal key={city.city} className="city-card" delay={i * 0.08}>
                 <div className="city-card__media">
                   {city.image ? <img src={city.image} alt="" loading="lazy" style={city.imagePosition ? { objectPosition: city.imagePosition } : undefined} /> : <img src="/images/textures/protein-wide.webp" alt="" loading="lazy" style={{ opacity: 0.5 }} />}
                 </div>
-                {!city.image && <div className="city-card__ph"><Placeholder label={`${city.city} photo`} /></div>}
                 <span className="city-card__country">{city.country}</span>
                 <h3>{city.city}</h3>
                 <p>{city.text}</p>
               </Reveal>
             ))}
+            <Reveal className="city-card city-card--soon" delay={0.24}>
+              <span className="city-card__plus" aria-hidden="true">+</span>
+              <span className="city-card__country">Coming soon</span>
+              <h3>{c.cities.comingSoon.title}</h3>
+              <p>{c.cities.comingSoon.text}</p>
+            </Reveal>
           </div>
         </div>
       </section>

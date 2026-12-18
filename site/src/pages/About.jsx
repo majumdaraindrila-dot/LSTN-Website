@@ -1,12 +1,11 @@
-import { Target, Telescope } from 'lucide-react'
+import { Target, Telescope, MapPin } from 'lucide-react'
 import { about as c } from '../content/pages'
-import { founders, team, pillars } from '../content/shared'
+import { founders, team } from '../content/shared'
 import PageHero from '../components/ui/PageHero'
 import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
-import Icon, { LinkedInIcon } from '../components/ui/Icon'
+import { LinkedInIcon } from '../components/ui/Icon'
 import CtaBand from '../components/ui/CtaBand'
-import EcosystemGraphic from '../components/graphics/EcosystemGraphic'
 
 const initials = (n) => n.split(' ').map((p) => p[0]).slice(0, 2).join('')
 
@@ -15,7 +14,7 @@ export default function About() {
     <>
       <PageHero variant="image" eyebrow={c.hero.eyebrow} title={c.hero.title} text={c.hero.text} image={c.hero.image} imagePosition={c.hero.imagePosition} />
 
-      {/* Mission & Vision */}
+      {/* Mission & vision — the heart of the page */}
       <section className="section section--light" aria-label="Mission and vision">
         <div className="container">
           <div className="grid grid--2">
@@ -30,51 +29,23 @@ export default function About() {
               <p>{c.vision.text}</p>
             </Reveal>
           </div>
-        </div>
-      </section>
 
-      {/* Why we started */}
-      <section className="section section--white section--flush-top" aria-labelledby="story-title" style={{ paddingTop: 'calc(var(--section-y) * .3)' }}>
-        <div className="container">
-          <div className="split">
+          {/* Why we started — short */}
+          <div className="split mt-xl">
             <Reveal className="media" style={{ aspectRatio: '4 / 3' }}>
               <img src={c.story.image} alt="Two professionals in a focused 1:1 conversation at one of our events" loading="lazy" />
             </Reveal>
             <Reveal delay={0.1}>
               <p className="eyebrow">{c.story.eyebrow}</p>
-              <h2 id="story-title">{c.story.title}</h2>
+              <h2 style={{ fontSize: 'var(--fs-2xl)' }}>{c.story.title}</h2>
               {c.story.text.map((t) => <p key={t} className="lead">{t}</p>)}
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Ecosystem model */}
-      <section id="ecosystem" className="section section--deep" aria-labelledby="eco-title">
-        <div className="container">
-          <SectionHead eyebrow={c.ecosystem.eyebrow} title={<span id="eco-title">{c.ecosystem.title}</span>} text={c.ecosystem.text} layout="center" />
-          <div className="container--narrow" style={{ marginInline: 'auto', padding: 0 }}>
-            <EcosystemGraphic />
-          </div>
-          <Reveal className="mt-xl center">
-            <h3 style={{ fontSize: 'var(--fs-2xl)', color: 'var(--lime-500)' }}>Community as infrastructure</h3>
-            <p className="lead" style={{ maxWidth: 620, marginInline: 'auto' }}>Six ways we help you — and the ecosystem — grow.</p>
-          </Reveal>
-          <div className="grid grid--3 mt-lg pillar-grid">
-            {pillars.map((p, i) => (
-              <Reveal key={p.title} className="card card--dark pillar" delay={(i % 3) * 0.08}>
-                <span className="pillar__num" aria-hidden="true" />
-                <span className="icon-badge"><Icon name={p.icon} /></span>
-                <h3>{p.title}</h3>
-                <p>{p.text}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Founders & team */}
-      <section className="section section--light" aria-labelledby="team-title">
+      <section className="section section--white" aria-labelledby="team-title">
         <div className="container">
           <SectionHead eyebrow={c.team.eyebrow} title={<span id="team-title">{c.team.title}</span>} text={c.team.text} layout="split" />
           <div className="grid grid--2">
@@ -97,27 +68,28 @@ export default function About() {
             ))}
           </div>
 
-          <Reveal className="mt-xl">
+          <Reveal className="mt-xl roster-head">
             <h3 className="logo-wall__title">{c.team.volunteersTitle}</h3>
+            {c.team.volunteersNote && <p className="roster-head__note">{c.team.volunteersNote}</p>}
           </Reveal>
-          {c.team.teamPhoto && (
-            <Reveal as="figure" className="team-photo">
-              <img src={c.team.teamPhoto} alt="Volunteers and team members smiling together at an event" loading="lazy" />
-              <figcaption>{c.team.teamPhotoCaption}</figcaption>
-            </Reveal>
-          )}
-          <div className="grid grid--4">
+          <Reveal as="ul" className="roster">
             {team.map((m, i) => (
-              <Reveal key={i} className="member" delay={i * 0.05}>
-                <div className={`member__avatar ${m.placeholder ? 'member__avatar--ph' : ''}`}>
-                  {m.image ? <img src={m.image} alt={`Portrait of ${m.name}`} loading="lazy" /> : m.placeholder ? 'PHOTO' : initials(m.name)}
-                </div>
-                <h3>{m.placeholder ? `[${m.name}]` : m.name}</h3>
-                <p>{m.role}</p>
-                {m.linkedin && <a className="link-arrow" style={{ fontSize: '.9rem', marginTop: '.4rem' }} href={m.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>}
-              </Reveal>
+              <li key={i} className={`roster__item ${m.placeholder ? 'is-placeholder' : ''}`}>
+                <span className="roster__avatar">
+                  {m.image ? <img src={m.image} alt="" loading="lazy" /> : initials(m.name)}
+                </span>
+                <span className="roster__text">
+                  <strong>{m.name}</strong>
+                  <small>{m.role}{m.hub && <> · <MapPin aria-hidden="true" />{m.hub}</>}</small>
+                </span>
+                {m.linkedin && (
+                  <a className="roster__in" href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} on LinkedIn (opens in a new tab)`}>
+                    <LinkedInIcon width={16} height={16} />
+                  </a>
+                )}
+              </li>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 

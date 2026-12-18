@@ -56,12 +56,20 @@ export const founders = [
   },
 ]
 
-/** Volunteers & ambassadors — add people here; leave image '' for initials. */
+/**
+ * 2027 Volunteers & Ambassadors roster (About page). Shown as a roster, not group photos.
+ * TODO: fill in real names, roles, hubs, headshots (Sasha's photos) and LinkedIn links.
+ * Leave image '' to show initials. Remove `placeholder: true` once a row is real.
+ */
 export const team = [
-  { name: 'Volunteer name', role: 'Ambassador — Berlin', image: '', linkedin: '', placeholder: true },
-  { name: 'Volunteer name', role: 'Ambassador — Frankfurt–Rhein-Main', image: '', linkedin: '', placeholder: true },
-  { name: 'Volunteer name', role: 'Ambassador — Basel', image: '', linkedin: '', placeholder: true },
-  { name: 'Volunteer name', role: 'Community Volunteer', image: '', linkedin: '', placeholder: true },
+  { name: 'Belma', role: 'Team', hub: '', image: '', linkedin: '', placeholder: true }, // TODO full name + role
+  { name: 'Ambassador', role: 'Ambassador', hub: 'Berlin', image: '', linkedin: '', placeholder: true },
+  { name: 'Ambassador', role: 'Ambassador', hub: 'Rhein-Main-Neckar', image: '', linkedin: '', placeholder: true },
+  { name: 'Ambassador', role: 'Ambassador', hub: 'Basel–Zürich', image: '', linkedin: '', placeholder: true },
+  { name: 'Volunteer', role: 'Volunteer', hub: 'Berlin', image: '', linkedin: '', placeholder: true },
+  { name: 'Volunteer', role: 'Volunteer', hub: 'Berlin', image: '', linkedin: '', placeholder: true },
+  { name: 'Volunteer', role: 'Volunteer', hub: 'Rhein-Main-Neckar', image: '', linkedin: '', placeholder: true },
+  { name: 'Volunteer', role: 'Volunteer', hub: 'Basel–Zürich', image: '', linkedin: '', placeholder: true },
 ]
 
 const org = (file, name) => ({ name, src: `/images/logos/organizations/${file}.png` })
@@ -103,22 +111,22 @@ export const pastSponsors = [
   sp('merantix-momentum', 'Merantix Momentum'),
   sp('eclinical', 'eClinical Solutions'),
   sp('testblu', 'testblu diagnostics'),
-  sp('longevity-global', 'Longevity Global'),
-  sp('efor', 'Efor'),
-  sp('plamper-consulting', 'Plamper Consulting'),
-  sp('berlin-business-office-usa', 'Berlin Business Office USA'),
+  // sp('longevity-global', 'Longevity Global'), // hidden: logo too grainy — re-enable with a better file
+  // sp('efor', 'Efor'), // hidden: logo too grainy — re-enable with a better file
+  // sp('plamper-consulting', 'Plamper Consulting'), // hidden: logo too grainy — re-enable with a better file
+  // sp('berlin-business-office-usa', 'Berlin Business Office USA'), // hidden: logo too grainy — re-enable with a better file
   sp('sciential', 'Sciential', true),
   sp('frontwell-solutions', 'FrontWell Solutions', true),
 ]
 
 /** Six pillars of "Community as Infrastructure". `icon` names map to components/ui/Icon.jsx; `to` makes the card a link. */
 export const pillars = [
-  { icon: 'events', title: 'Events & Networking', text: 'Get matched with the right people in person, and learn from experts at small roundtables.', to: '/events' },
+  { icon: 'events', title: 'Events & Networking', text: 'Get matched with the right people in person, and learn from experts at curated roundtables.', to: '/events' },
   { icon: 'platform', title: 'Online Community', text: 'One shared space across all hubs to ask questions, find mentors and keep relationships going.', to: '/community' },
   { icon: 'career', title: 'Career Advancement', text: 'Navigate your next career move — or, if you’re hiring, find specialist talent through people who know the field.', to: '/careers' },
   { icon: 'data', title: 'Data & Intelligence', text: 'Your participation helps us surface the people and opportunities most relevant to you.' },
   { icon: 'venture', title: 'Venture Building', text: 'Meet the co-founders, advisors and investors you need to start and scale a company.' },
-  { icon: 'cities', title: 'Multi-City Collaboration', text: 'Tap into peers across Berlin, Frankfurt Rhein-Main and Basel–Zürich, not just your own city.' },
+  { icon: 'cities', title: 'Multi-City Collaboration', text: 'Tap into peers across Berlin, Rhein-Main-Neckar and Basel–Zürich, not just your own city.' },
 ]
 
 export const verticals = ['Biotech', 'Pharma', 'Digital Health', 'MedTech', 'AI']
@@ -127,19 +135,19 @@ export const cities = [
   {
     city: 'Berlin',
     country: 'Germany',
-    text: 'Where it started — Germany’s startup capital, with a dense mix of biotech, digital health and research.',
+    text: 'Germany’s startup capital: early-stage biotech, digital health and AI/deep tech, plus Charité research.',
     image: '/images/photos/berlin.webp',
   },
   {
-    city: 'Frankfurt Rhein-Main',
+    city: 'Rhein-Main-Neckar',
     country: 'Germany',
-    text: 'One of Germany’s key pharma, biotech and innovation regions.',
+    text: 'Key pharma, biotech, industrial innovation and drug development — with physical AI and robotics.',
     image: '/images/photos/frankfurt.webp', // illustration — TODO swap for a real photo when available
   },
   {
     city: 'Basel–Zürich',
     country: 'Switzerland',
-    text: 'A global center of pharma and a fast-growing tech scene.',
+    text: 'A global pharma and biotech center with deep pockets of capital and deep tech.',
     image: '/images/photos/basel.webp', // illustration — TODO swap for a real photo when available
     imagePosition: '25% center',
   },

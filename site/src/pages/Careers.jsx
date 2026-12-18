@@ -29,16 +29,23 @@ export default function Careers() {
       <section className="section section--light" aria-labelledby="why-title">
         <div className="container">
           <SectionHead eyebrow={c.why.eyebrow} title={<span id="why-title">{c.why.title}</span>} text={c.why.text} layout="split" />
-          <Reveal className="compare">
-            <div className="compare__col compare__col--lstn">
-              <h3>Community-based recruitment</h3>
-              <ul>{c.why.community.map((t) => <li key={t}><Check aria-hidden="true" />{t}</li>)}</ul>
-            </div>
-            <div className="compare__col compare__col--muted">
-              <h3>Traditional recruitment</h3>
-              <ul>{c.why.traditional.map((t) => <li key={t}><Minus aria-hidden="true" />{t}</li>)}</ul>
-            </div>
-          </Reveal>
+          <div className="compare-duo">
+            {c.why.audiences.map((aud, i) => (
+              <Reveal key={aud.title} className="compare-card" delay={i * 0.1}>
+                <h3 className="compare-card__title">{aud.title}</h3>
+                <div className="compare-card__cols">
+                  <div className="compare-card__col compare-card__col--lstn">
+                    <span className="compare-card__label">With our community</span>
+                    <ul>{aud.community.map((t) => <li key={t}><Check aria-hidden="true" />{t}</li>)}</ul>
+                  </div>
+                  <div className="compare-card__col">
+                    <span className="compare-card__label">The usual way</span>
+                    <ul>{aud.traditional.map((t) => <li key={t}><Minus aria-hidden="true" />{t}</li>)}</ul>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
           <p className="compare__note">{c.why.note}</p>
         </div>
       </section>
