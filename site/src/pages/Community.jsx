@@ -64,7 +64,7 @@ export default function Community() {
 
       {/* Why a community — the tribe */}
       <section className="section section--light" aria-labelledby="tribe-title">
-        <Backdrop src="/images/photos/events/community-laughing.webp" tone="light" side="right" position="center top" />
+        <Backdrop src="/images/photos/events/community-laughing.webp" tone="light" side="right" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.tribe.eyebrow} title={<span id="tribe-title">{c.tribe.title}</span>} text={c.tribe.text} layout="split" />
           <Reveal as="ul" className="tribe">
@@ -84,7 +84,7 @@ export default function Community() {
 
       {/* Outcome — level up */}
       <section className="section section--deep" aria-labelledby="outcomes-title">
-        <Backdrop src="/images/photos/events/bd-group-booth.webp" tone="dark" side="left" position="center top" />
+        <Backdrop src="/images/photos/events/bd-group-booth.webp" tone="dark" side="left" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.outcomes.eyebrow} title={<span id="outcomes-title">{c.outcomes.title}</span>} text={c.outcomes.text} layout="split" />
           <div className="grid grid--2">

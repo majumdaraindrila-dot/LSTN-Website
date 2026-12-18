@@ -114,7 +114,7 @@ export default function Home() {
 
       {/* WHAT WE DO */}
       <section className="section section--light" aria-labelledby="wwd-title">
-        <Backdrop src="/images/photos/events/backdrop-conversation-group.webp" tone="light" position="center top" />
+        <Backdrop src="/images/photos/events/backdrop-conversation-group.webp" tone="light" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.whatWeDo.eyebrow} title={<span id="wwd-title">{c.whatWeDo.title}</span>} text={c.whatWeDo.text} layout="split" />
           <div className="grid grid--3 pillar-grid">
@@ -159,7 +159,7 @@ export default function Home() {
 
       {/* PROOF — testimonials */}
       <section className="section section--pink" aria-labelledby="outcomes-title">
-        <Backdrop src="/images/photos/events/bd-women-roundtable.webp" tone="light" side="left" position="center top" />
+        <Backdrop src="/images/photos/events/bd-women-roundtable.webp" tone="light" side="left" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.outcomes.eyebrow} title={<span id="outcomes-title">{c.outcomes.title}</span>} text={c.outcomes.text} layout="split" />
           <div className="grid grid--3">
@@ -172,7 +172,7 @@ export default function Home() {
 
       {/* THE NETWORK — one logo wall */}
       <section className="section section--white" aria-labelledby="network-title">
-        <Backdrop src="/images/photos/events/bd-room-wide.webp" tone="light" side="right" position="center top" />
+        <Backdrop src="/images/photos/events/bd-room-wide.webp" tone="light" side="right" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.network.eyebrow} title={<span id="network-title">{c.network.title}</span>} layout="split" text={c.network.text}>
             <ul className="cluster" style={{ listStyle: 'none', padding: 0, margin: '1rem 0 0' }}>
@@ -212,7 +212,7 @@ export default function Home() {
 
       {/* CAREERS — two audiences */}
       <section className="section section--light" aria-labelledby="careers-title">
-        <Backdrop src="/images/photos/events/mentor-conversation.webp" tone="light" side="left" position="center top" />
+        <Backdrop src="/images/photos/events/mentor-conversation.webp" tone="light" side="left" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.careers.eyebrow} title={<span id="careers-title">{c.careers.title}</span>} layout="split">
             <Cta cta={c.careers.more} variant="link" />
@@ -234,7 +234,7 @@ export default function Home() {
 
       {/* PARTNERS */}
       <section className="section section--dark" aria-labelledby="partners-title" style={{ overflow: 'hidden' }}>
-        <Backdrop src="/images/photos/events/bd-big-table.webp" tone="dark" side="right" position="center top" />
+        <Backdrop src="/images/photos/events/bd-big-table.webp" tone="dark" side="right" position="center 35%" />
         <div className="container">
           <Reveal className="partners-teaser">
             <div>

@@ -47,7 +47,7 @@ export default function About() {
 
       {/* Founders & team */}
       <section className="section section--white" aria-labelledby="team-title">
-        <Backdrop src="/images/photos/events/bd-roundtable-lights.webp" tone="light" side="right" position="center top" />
+        <Backdrop src="/images/photos/events/bd-roundtable-lights.webp" tone="light" side="right" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.team.eyebrow} title={<span id="team-title">{c.team.title}</span>} text={c.team.text} layout="split" />
           <div className="grid grid--2">

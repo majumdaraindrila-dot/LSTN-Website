@@ -36,7 +36,7 @@ export default function Events() {
 
       {/* Outcome */}
       <section className="section section--deep" aria-labelledby="outcomes-title">
-        <Backdrop src="/images/photos/events/backdrop-roundtable-night.webp" tone="dark" side="left" position="center top" />
+        <Backdrop src="/images/photos/events/backdrop-roundtable-night.webp" tone="dark" side="left" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.outcomes.eyebrow} title={<span id="outcomes-title">{c.outcomes.title}</span>} text={c.outcomes.text} layout="center" />
           <div className="grid grid--3">
@@ -56,7 +56,7 @@ export default function Events() {
 
       {/* Roundtable topics */}
       <section className="section section--white" aria-labelledby="topics-title">
-        <Backdrop src="/images/photos/events/roundtable-discussion.webp" tone="light" side="right" position="center top" />
+        <Backdrop src="/images/photos/events/roundtable-discussion.webp" tone="light" side="right" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.topics.eyebrow} title={<span id="topics-title">{c.topics.title}</span>} text={c.topics.text} layout="split" />
           <Reveal as="ul" className="topic-grid">
@@ -132,7 +132,7 @@ export default function Events() {
 
       {/* Proof: testimonials */}
       <section className="section section--pink" aria-labelledby="testimonials-title">
-        <Backdrop src="/images/photos/events/bd-tables-chatting.webp" tone="light" side="left" position="center top" />
+        <Backdrop src="/images/photos/events/bd-tables-chatting.webp" tone="light" side="left" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.testimonials.eyebrow} title={<span id="testimonials-title">{c.testimonials.title}</span>} />
           <Reveal><TestimonialCarousel items={[testimonials.dennis, testimonials.julian, testimonials.rizgar, testimonials.paulina]} /></Reveal>

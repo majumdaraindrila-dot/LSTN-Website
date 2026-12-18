@@ -1094,3 +1094,11 @@ section:has(> .backdrop) > .container { position: relative; z-index: 1; }
 }
 .backdrop--light.backdrop--full img { opacity: 0.14; }
 .backdrop--dark.backdrop--full img { opacity: 0.2; }
+/* All backdrops are full-section now: keep them faint so nothing is obscured */
+.backdrop--full.backdrop--light img { opacity: 0.13; }
+.backdrop--full.backdrop--dark img { opacity: 0.17; }
+/* a gentle centre veil keeps the middle of the section (where text sits) calmest */
+.backdrop--full::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+.backdrop--full.backdrop--light::after { background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(252, 248, 253, 0.35), transparent 75%); }
+.backdrop--full.backdrop--dark::after { background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(31, 16, 48, 0.35), transparent 75%); }
+@media (max-width: 760px) { .backdrop--full.backdrop--light img { opacity: 0.1; } .backdrop--full.backdrop--dark img { opacity: 0.14; } }
