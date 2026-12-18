@@ -4,6 +4,7 @@ import { founders, team } from '../content/shared'
 import PageHero from '../components/ui/PageHero'
 import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
+import Backdrop from '../components/ui/Backdrop'
 import { LinkedInIcon } from '../components/ui/Icon'
 import CtaBand from '../components/ui/CtaBand'
 
@@ -46,6 +47,7 @@ export default function About() {
 
       {/* Founders & team */}
       <section className="section section--white" aria-labelledby="team-title">
+        <Backdrop src="/images/photos/events/bd-roundtable-lights.webp" tone="light" side="right" position="center top" />
         <div className="container">
           <SectionHead eyebrow={c.team.eyebrow} title={<span id="team-title">{c.team.title}</span>} text={c.team.text} layout="split" />
           <div className="grid grid--2">

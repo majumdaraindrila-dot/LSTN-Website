@@ -3,6 +3,7 @@ import { careers as c } from '../content/pages'
 import PageHero from '../components/ui/PageHero'
 import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
+import Backdrop from '../components/ui/Backdrop'
 import Cta from '../components/ui/Cta'
 import Icon from '../components/ui/Icon'
 
@@ -27,6 +28,7 @@ export default function Careers() {
 
       {/* Why — community-based recruitment on the LEFT */}
       <section className="section section--light" aria-labelledby="why-title">
+        <Backdrop src="/images/photos/events/bd-table-laptop.webp" tone="light" side="right" position="center top" />
         <div className="container">
           <SectionHead eyebrow={c.why.eyebrow} title={<span id="why-title">{c.why.title}</span>} text={c.why.text} layout="split" />
           <div className="compare-duo">
@@ -86,6 +88,7 @@ export default function Careers() {
 
       {/* Career community */}
       <section className="section section--deep" aria-labelledby="res-title">
+        <Backdrop src="/images/photos/events/circle-community-talk.webp" tone="dark" side="left" position="center top" />
         <div className="container">
           <SectionHead eyebrow={c.resources.eyebrow} title={<span id="res-title">{c.resources.title}</span>} text={c.resources.text} layout="center" />
           <div className="grid grid--3">

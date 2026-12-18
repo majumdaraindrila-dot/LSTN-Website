@@ -158,6 +158,7 @@ export default function Home() {
 
       {/* PROOF — testimonials */}
       <section className="section section--pink" aria-labelledby="outcomes-title">
+        <Backdrop src="/images/photos/events/bd-women-roundtable.webp" tone="light" side="left" position="center top" />
         <div className="container">
           <SectionHead eyebrow={c.outcomes.eyebrow} title={<span id="outcomes-title">{c.outcomes.title}</span>} text={c.outcomes.text} layout="split" />
           <div className="grid grid--3">
@@ -170,6 +171,7 @@ export default function Home() {
 
       {/* THE NETWORK — one logo wall */}
       <section className="section section--white" aria-labelledby="network-title">
+        <Backdrop src="/images/photos/events/bd-room-wide.webp" tone="light" side="right" position="center top" />
         <div className="container">
           <SectionHead eyebrow={c.network.eyebrow} title={<span id="network-title">{c.network.title}</span>} layout="split" text={c.network.text}>
             <ul className="cluster" style={{ listStyle: 'none', padding: 0, margin: '1rem 0 0' }}>
@@ -209,6 +211,7 @@ export default function Home() {
 
       {/* CAREERS — two audiences */}
       <section className="section section--light" aria-labelledby="careers-title">
+        <Backdrop src="/images/photos/events/mentor-conversation.webp" tone="light" side="left" position="center top" />
         <div className="container">
           <SectionHead eyebrow={c.careers.eyebrow} title={<span id="careers-title">{c.careers.title}</span>} layout="split">
             <Cta cta={c.careers.more} variant="link" />
@@ -230,7 +233,7 @@ export default function Home() {
 
       {/* PARTNERS */}
       <section className="section section--dark" aria-labelledby="partners-title" style={{ overflow: 'hidden' }}>
-        <img src="/images/textures/protein-ring.webp" alt="" aria-hidden="true" loading="lazy" style={{ position: 'absolute', right: '-12%', top: '4%', width: 'min(640px, 55%)', opacity: 0.12, zIndex: -1, pointerEvents: 'none' }} />
+        <Backdrop src="/images/photos/events/bd-big-table.webp" tone="dark" side="right" position="center top" />
         <div className="container">
           <Reveal className="partners-teaser">
             <div>

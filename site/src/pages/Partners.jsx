@@ -23,6 +23,7 @@ export default function Partners() {
 
       {/* Who you'll reach */}
       <section className="section section--deep" aria-labelledby="aud-title">
+        <Backdrop src="/images/photos/events/bd-bar-conversations.webp" tone="dark" side="left" position="center top" />
         <div className="container">
           <SectionHead eyebrow={c.audience.eyebrow} title={<span id="aud-title">{c.audience.title}</span>} text={c.audience.text} layout="split" />
           <Reveal>
@@ -86,6 +87,7 @@ export default function Partners() {
 
       {/* Proof: companies + stories */}
       <section className="section section--white" aria-labelledby="sponsors-title">
+        <Backdrop src="/images/photos/events/peer-conversation.webp" tone="light" side="right" position="center top" />
         <div className="container">
           <SectionHead eyebrow={c.sponsors.eyebrow} title={<span id="sponsors-title">{c.sponsors.title}</span>} />
           <Reveal><LogoWall logos={pastSponsors} /></Reveal>
@@ -93,6 +95,7 @@ export default function Partners() {
       </section>
 
       <section className="section section--dark" aria-labelledby="stories-title">
+        <Backdrop src="/images/photos/events/open-networking.webp" tone="dark" side="left" position="center top" />
         <div className="container">
           <SectionHead eyebrow={c.stories.eyebrow} title={<span id="stories-title">{c.stories.title}</span>} />
           <Reveal><TestimonialCarousel items={[testimonials.rizgar, testimonials.paulina]} label="Partner success stories" /></Reveal>
