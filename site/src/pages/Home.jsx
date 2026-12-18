@@ -8,6 +8,7 @@ import Reveal from '../components/ui/Reveal'
 import SectionHead from '../components/ui/SectionHead'
 import StatCounter from '../components/ui/StatCounter'
 import Icon from '../components/ui/Icon'
+import Backdrop from '../components/ui/Backdrop'
 import { LogoWall } from '../components/ui/LogoWall'
 import { QuoteCard } from '../components/ui/Testimonials'
 import CtaBand from '../components/ui/CtaBand'
@@ -112,6 +113,7 @@ export default function Home() {
 
       {/* WHAT WE DO */}
       <section className="section section--light" aria-labelledby="wwd-title">
+        <Backdrop src="/images/photos/events/backdrop-conversation-group.webp" tone="light" position="center top" />
         <div className="container">
           <SectionHead eyebrow={c.whatWeDo.eyebrow} title={<span id="wwd-title">{c.whatWeDo.title}</span>} text={c.whatWeDo.text} layout="split" />
           <div className="grid grid--3 pillar-grid">

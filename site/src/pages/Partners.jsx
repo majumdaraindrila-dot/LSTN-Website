@@ -6,6 +6,7 @@ import PageHero from '../components/ui/PageHero'
 import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
 import Icon from '../components/ui/Icon'
+import Backdrop from '../components/ui/Backdrop'
 import { LogoWall } from '../components/ui/LogoWall'
 import { TestimonialCarousel } from '../components/ui/Testimonials'
 import CtaBand from '../components/ui/CtaBand'
@@ -33,6 +34,7 @@ export default function Partners() {
 
       {/* What you get */}
       <section className="section section--light" aria-labelledby="ben-title">
+        <Backdrop src="/images/photos/events/backdrop-table-discussion.webp" tone="light" position="center top" />
         <div className="container">
           <SectionHead eyebrow={c.benefits.eyebrow} title={<span id="ben-title">{c.benefits.title}</span>} text={c.benefits.text} layout="split" />
           <div className="grid grid--4">

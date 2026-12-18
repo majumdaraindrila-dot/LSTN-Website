@@ -6,6 +6,7 @@ import PageHero from '../components/ui/PageHero'
 import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
 import Icon from '../components/ui/Icon'
+import Backdrop from '../components/ui/Backdrop'
 import { TestimonialCarousel } from '../components/ui/Testimonials'
 import CtaBand from '../components/ui/CtaBand'
 
@@ -35,6 +36,7 @@ export default function Events() {
 
       {/* Outcome */}
       <section className="section section--deep" aria-labelledby="outcomes-title">
+        <Backdrop src="/images/photos/events/backdrop-roundtable-night.webp" tone="dark" side="left" position="center top" />
         <div className="container">
           <SectionHead eyebrow={c.outcomes.eyebrow} title={<span id="outcomes-title">{c.outcomes.title}</span>} text={c.outcomes.text} layout="center" />
           <div className="grid grid--3">
