@@ -105,6 +105,7 @@ export default function Careers() {
 
       {/* Final: one CTA per audience */}
       <section className="section section--light section--tight" aria-labelledby="final-title">
+        <Backdrop src="/images/photos/events/speed-networking-focus.webp" tone="light" side="full" position="center 40%" />
         <div className="container">
           <Reveal><h2 id="final-title" className="center" style={{ maxWidth: '20ch', marginInline: 'auto', marginBottom: '2.5rem', fontSize: 'var(--fs-2xl)' }}>{c.finalCta.title}</h2></Reveal>
           <div className="dual-cta">

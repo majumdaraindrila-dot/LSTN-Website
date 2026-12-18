@@ -73,6 +73,7 @@ export default function Home() {
 
       {/* PROOF — connection-based numbers */}
       <section id="proof" className="section section--white section--tight" aria-labelledby="proof-title">
+        <Backdrop src="/images/photos/events/speed-networking-table.webp" tone="light" side="full" position="center 40%" />
         <div className="container">
           <Reveal>
             <h2 id="proof-title" style={{ fontSize: 'var(--fs-2xl)', maxWidth: '22ch' }}>{c.proof.title}</h2>

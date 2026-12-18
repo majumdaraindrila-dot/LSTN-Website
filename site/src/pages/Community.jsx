@@ -134,6 +134,7 @@ export default function Community() {
 
       {/* Proof */}
       <section className="section section--pink section--tight" aria-label="Proof">
+        <Backdrop src="/images/photos/events/table-conversations.webp" tone="light" side="full" position="center 40%" />
         <div className="container">
           <div className="split">
             <div className="stat-row stat-row--stack">
