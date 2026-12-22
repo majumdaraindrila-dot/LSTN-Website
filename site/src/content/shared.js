@@ -148,8 +148,8 @@ export const cities = [
     city: 'Basel–Zürich',
     country: 'Switzerland',
     text: 'A global pharma and biotech center with deep pockets of capital and deep tech.',
-    image: '/images/photos/basel.webp', // illustration — TODO swap for a real photo when available
-    imagePosition: '25% center',
+    image: '/images/photos/basel.webp', // Rhine in Basel (Wikimedia Commons)
+    credit: { text: 'Photo: Norbert Aepli, CC BY 4.0', href: 'https://commons.wikimedia.org/wiki/File:2015-10-04_Basel_0204.JPG' },
   },
 ]
 

@@ -91,6 +91,7 @@ export default function Events() {
                 <span className="city-card__country">{city.country}</span>
                 <h3>{city.city}</h3>
                 <p>{city.text}</p>
+                {city.credit && <a className="photo-credit" href={city.credit.href} target="_blank" rel="noopener noreferrer">{city.credit.text}</a>}
               </Reveal>
             ))}
             <Reveal className="city-card city-card--soon" delay={0.24}>

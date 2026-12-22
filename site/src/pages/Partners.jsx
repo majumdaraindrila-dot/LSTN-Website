@@ -68,6 +68,7 @@ export default function Partners() {
                   <div className="region-card2__media">
                     <img src={img.image} alt="" loading="lazy" style={img.imagePosition ? { objectPosition: img.imagePosition } : undefined} />
                     <span className="city-card__country">{r.country}</span>
+                    {img.credit && <a className="photo-credit photo-credit--corner" href={img.credit.href} target="_blank" rel="noopener noreferrer">{img.credit.text}</a>}
                   </div>
                   <div className="region-card2__body">
                     <h3>{r.title}</h3>
