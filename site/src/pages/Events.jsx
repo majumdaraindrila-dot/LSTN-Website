@@ -79,6 +79,7 @@ export default function Events() {
 
       {/* Where we meet */}
       <section className="section section--light" aria-labelledby="cities-title">
+        <Backdrop src="/images/photos/events/bd-room-tables.webp" tone="light" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.cities.eyebrow} title={<span id="cities-title">{c.cities.title}</span>} text={c.cities.text} layout="split" />
           <div className="grid grid--4 city-grid">

@@ -56,6 +56,7 @@ export default function Partners() {
 
       {/* Regions + decks */}
       <section className="section section--pink" aria-labelledby="spons-title">
+        <Backdrop src="/images/photos/events/bd-pairs-room.webp" tone="light" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.sponsorship.eyebrow} title={<span id="spons-title">{c.sponsorship.title}</span>} text={c.sponsorship.text} layout="split" />
           <div className="grid grid--3">

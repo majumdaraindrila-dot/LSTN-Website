@@ -5,6 +5,7 @@ import { contact as c } from '../content/pages'
 import { links, site } from '../content/site'
 import PageHero from '../components/ui/PageHero'
 import Reveal from '../components/ui/Reveal'
+import Backdrop from '../components/ui/Backdrop'
 import Icon, { LinkedInIcon, CircleIcon } from '../components/ui/Icon'
 import ContactForm from '../components/sections/ContactForm'
 
@@ -37,6 +38,7 @@ export default function Contact() {
       <PageHero variant="image" {...c.hero} />
 
       <section id="contact-form" className="section section--light" aria-label="Contact form and details">
+        <Backdrop src="/images/photos/events/bd-speaker-stage.webp" tone="light" position="center 35%" />
         <div className="container">
           <div className="contact-v2">
             {/* Left: topic picker + form */}

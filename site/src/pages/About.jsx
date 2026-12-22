@@ -17,6 +17,7 @@ export default function About() {
 
       {/* Mission & vision — the heart of the page */}
       <section className="section section--light" aria-label="Mission and vision">
+        <Backdrop src="/images/photos/events/bd-one-to-one-talks.webp" tone="light" position="center 35%" />
         <div className="container">
           <div className="grid grid--2">
             <Reveal className="mv-panel mv-panel--dark">

@@ -103,6 +103,7 @@ export default function Community() {
 
       {/* Where we meet */}
       <section className="section section--white" aria-labelledby="hubs-title">
+        <Backdrop src="/images/photos/events/bd-crowd-listening.webp" tone="light" position="center 35%" />
         <div className="container">
           <div className="split">
             <Reveal className="globe-wrap"><NetworkGlobe /></Reveal>
