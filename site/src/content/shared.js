@@ -142,14 +142,15 @@ export const cities = [
     city: 'Rhein-Main-Neckar',
     country: 'Germany',
     text: 'Key pharma, biotech, industrial innovation and drug development — with physical AI and robotics.',
-    image: '/images/photos/frankfurt.webp', // illustration — TODO swap for a real photo when available
+    image: '/images/photos/frankfurt.webp', // Frankfurt skyline (Wikimedia Commons)
+    credit: { text: 'Photo: Nicolas Scheuer, CC BY-SA 2.5 (color-edited)', href: 'https://commons.wikimedia.org/wiki/File:Skyline_Frankfurt_am_Main.jpg' },
   },
   {
     city: 'Basel–Zürich',
     country: 'Switzerland',
     text: 'A global pharma and biotech center with deep pockets of capital and deep tech.',
     image: '/images/photos/basel.webp', // Rhine in Basel (Wikimedia Commons)
-    credit: { text: 'Photo: Norbert Aepli, CC BY 4.0', href: 'https://commons.wikimedia.org/wiki/File:2015-10-04_Basel_0204.JPG' },
+    credit: { text: 'Photo: Norbert Aepli, CC BY 4.0 (color-edited)', href: 'https://commons.wikimedia.org/wiki/File:2015-10-04_Basel_0204.JPG' },
   },
 ]
 
