@@ -23,7 +23,7 @@ export const home = {
     eyebrow: 'Home',
     title: 'Advance yourself. Advance health.', // main tagline (kept in review)
     highlight: 'Advance health.', // shown in lime
-    headline: 'A leading network of Life Sciences and Tech professionals, powering the future of health.',
+    headline: 'A leading network for Life Sciences and Tech, powering the future of health.',
     text: 'Meet the right people, learn what’s next and grow your career or company.',
     primary: JOIN,
     image: '/images/photos/events/speed-networking-pairs.webp',
