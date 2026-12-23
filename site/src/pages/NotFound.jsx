@@ -7,7 +7,7 @@ export default function NotFound() {
       <ConnectionLines className="hero__lines" variant="dense" />
       <div className="container">
         <p className="eyebrow">404</p>
-        <h1>This connection doesn’t exist — yet.</h1>
+        <h1>This connection doesn’t exist. Yet.</h1>
         <p className="lead">The page you’re looking for may have moved. Let’s get you back on track.</p>
         <div className="cluster">
           <Cta cta={{ label: 'Back to home', to: '/' }} />

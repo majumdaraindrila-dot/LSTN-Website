@@ -27,8 +27,8 @@ export default function Footer() {
             <Link to="/" aria-label="LSTN home"><Logo title="LSTN" /></Link>
             <p>{site.tagline}</p>
             <div className="footer-social">
-              <a href={links.linkedinGermany} {...ext} aria-label="LinkedIn — Germany (opens in a new tab)" title="LinkedIn — Germany"><LinkedInIcon /><span className="footer-social__tag" aria-hidden="true">DE</span></a>
-              <a href={links.linkedinSwitzerland} {...ext} aria-label="LinkedIn — Switzerland (opens in a new tab)" title="LinkedIn — Switzerland"><LinkedInIcon /><span className="footer-social__tag" aria-hidden="true">CH</span></a>
+              <a href={links.linkedinGermany} {...ext} aria-label="LinkedIn Germany (opens in a new tab)" title="LinkedIn Germany"><LinkedInIcon /><span className="footer-social__tag" aria-hidden="true">DE</span></a>
+              <a href={links.linkedinSwitzerland} {...ext} aria-label="LinkedIn Switzerland (opens in a new tab)" title="LinkedIn Switzerland"><LinkedInIcon /><span className="footer-social__tag" aria-hidden="true">CH</span></a>
               <a href={links.circle} {...ext} aria-label="Our community on Circle (opens in a new tab)" title="Circle community"><CircleIcon /></a>
               <a href={`mailto:${site.email}`} aria-label={`Email ${site.email}`}><Mail aria-hidden="true" /></a>
             </div>

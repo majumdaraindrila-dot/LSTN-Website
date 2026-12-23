@@ -150,7 +150,7 @@ export default function Community() {
       </section>
 
       {/* One CTA */}
-      <CtaBand title={c.finalCta.title} text={c.finalCta.text} primary={c.finalCta.primary} />
+      <CtaBand title={c.finalCta.title} text={c.finalCta.text} primary={c.finalCta.primary} backdrop="/images/photos/events/bd-cta-community.webp" />
     </>
   )
 }

@@ -29,7 +29,7 @@ export function Privacy() {
             <h2>2. Hosting</h2>
             <p>[Hosting provider name and address, e.g. Blacknight Internet Solutions Ltd., Ireland. Describe server log files (IP address, date/time, pages requested) and retention period.]</p>
             <h2>3. Contact form</h2>
-            <p>When you use our contact form we process the data you provide (name, email address, organization, enquiry type, message) to respond to your enquiry (Art. 6(1)(b) and (f) GDPR). [Describe how the message is delivered — e.g. by email via our hosting provider — and how long it is stored.]</p>
+            <p>When you use our contact form we process the data you provide (name, email address, organization, enquiry type, message) to respond to your enquiry (Art. 6(1)(b) and (f) GDPR). [Describe how the message is delivered (e.g. by email via our hosting provider) and how long it is stored.]</p>
             <h2>4. External links and embedded services</h2>
             <p>Our website links to external platforms such as Circle, LinkedIn and Linktree. These services are only contacted when you click a link. [Add details for any embedded video or other third-party service used.]</p>
             <h2 id="cookies">5. Cookies &amp; analytics</h2>

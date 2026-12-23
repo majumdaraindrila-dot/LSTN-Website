@@ -1,4 +1,4 @@
-import { Check, Minus } from 'lucide-react'
+import { Check, Minus, UserRound, Building2, FlaskConical, Cpu, HeartPulse, Sparkles } from 'lucide-react'
 import { careers as c } from '../content/pages'
 import PageHero from '../components/ui/PageHero'
 import SectionHead from '../components/ui/SectionHead'
@@ -17,6 +17,39 @@ function Benefits({ items }) {
         </li>
       ))}
     </ul>
+  )
+}
+
+/* Visual for the "Hiring?" card: a mini shortlist with match scores */
+function ShortlistVisual() {
+  const rows = [['Senior Data Scientist', 96], ['Clinical Ops Lead', 91], ['ML Engineer, Biotech', 88]]
+  return (
+    <div className="cta-visual cta-visual--shortlist" aria-hidden="true">
+      <span className="cta-visual__tag"><Sparkles /> Your shortlist</span>
+      {rows.map(([role, pct], i) => (
+        <div key={role} className="shortlist-row" style={{ '--i': i }}>
+          <span className="shortlist-row__avatar"><UserRound /></span>
+          <span className="shortlist-row__role">{role}</span>
+          <span className="shortlist-row__match">{pct}% match</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/* Visual for the "Looking?" card: you at the centre, matched to companies */
+function MatchVisual() {
+  const nodes = [[Building2, 14, 22], [FlaskConical, 86, 20], [Cpu, 12, 80], [HeartPulse, 88, 78]]
+  return (
+    <div className="cta-visual cta-visual--match" aria-hidden="true">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        {nodes.map(([, x, y], i) => <line key={i} x1="50" y1="50" x2={x} y2={y} style={{ '--i': i }} />)}
+      </svg>
+      <span className="match-node match-node--you"><UserRound /><b>You</b></span>
+      {nodes.map(([Ic, x, y], i) => (
+        <span key={i} className="match-node" style={{ left: `${x}%`, top: `${y}%`, '--i': i }}><Ic /></span>
+      ))}
+    </div>
   )
 }
 
@@ -54,6 +87,7 @@ export default function Careers() {
 
       {/* Outcome for companies (prioritized) */}
       <section className="section section--white" aria-labelledby="co-title">
+        <Backdrop src="/images/photos/events/bd-hiring-table.webp" tone="light" position="center 35%" />
         <div className="container">
           <div className="split">
             <Reveal className="media" style={{ aspectRatio: '4 / 5' }}>
@@ -71,6 +105,7 @@ export default function Careers() {
 
       {/* Outcome for professionals */}
       <section className="section section--pink" aria-labelledby="pro-title">
+        <Backdrop src="/images/photos/events/bd-booth-talks.webp" tone="light" position="center 35%" />
         <div className="container">
           <div className="split split--reverse">
             <Reveal className="media" style={{ aspectRatio: '4 / 5' }}>
@@ -110,11 +145,13 @@ export default function Careers() {
           <Reveal><h2 id="final-title" className="center" style={{ maxWidth: '20ch', marginInline: 'auto', marginBottom: '2.5rem', fontSize: 'var(--fs-2xl)' }}>{c.finalCta.title}</h2></Reveal>
           <div className="dual-cta">
             <Reveal className="dual-cta__panel dual-cta__panel--dark">
+              <ShortlistVisual />
               <h3>{c.finalCta.companies.title}</h3>
               <p>{c.finalCta.companies.text}</p>
               <Cta cta={c.finalCta.companies.cta} variant="primary" />
             </Reveal>
             <Reveal className="dual-cta__panel dual-cta__panel--lime" delay={0.1}>
+              <MatchVisual />
               <h3>{c.finalCta.professionals.title}</h3>
               <p>{c.finalCta.professionals.text}</p>
               <Cta cta={c.finalCta.professionals.cta} variant="dark" />

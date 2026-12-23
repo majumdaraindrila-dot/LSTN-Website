@@ -96,7 +96,7 @@ export default function About() {
         </div>
       </section>
 
-      <CtaBand title={c.finalCta.title} text={c.finalCta.text} primary={c.finalCta.primary} />
+      <CtaBand title={c.finalCta.title} text={c.finalCta.text} primary={c.finalCta.primary} backdrop="/images/photos/events/bd-cta-about.webp" />
     </>
   )
 }

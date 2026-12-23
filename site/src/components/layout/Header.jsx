@@ -44,7 +44,7 @@ export default function Header() {
     <>
       <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${open ? 'menu-open' : ''}`}>
         <div className="container site-header__inner">
-          <Link to="/" className="brand" aria-label={`${site.name} — home`}>
+          <Link to="/" className="brand" aria-label={`${site.name}, home`}>
             <Logo title="" aria-hidden="true" />
             <span className="brand__text">Life Sciences Tech Network</span>
           </Link>

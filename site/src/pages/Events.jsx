@@ -17,6 +17,7 @@ export default function Events() {
       <PageHero variant="image" {...c.hero} />
 
       <section className="section section--light" aria-labelledby="formats-title">
+        <Backdrop src="/images/photos/events/bd-format-table.webp" tone="light" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.formats.eyebrow} title={<span id="formats-title">{c.formats.title}</span>} text={c.formats.text} layout="split" />
           <div className="grid grid--2">
@@ -142,7 +143,7 @@ export default function Events() {
       </section>
 
       {/* One CTA */}
-      <CtaBand title={c.finalCta.title} text={c.finalCta.text} primary={c.finalCta.primary} />
+      <CtaBand title={c.finalCta.title} text={c.finalCta.text} primary={c.finalCta.primary} backdrop="/images/photos/events/bd-cta-events.webp" />
     </>
   )
 }

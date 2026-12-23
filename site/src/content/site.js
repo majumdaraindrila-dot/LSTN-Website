@@ -104,8 +104,8 @@ export const footer = {
   ],
   connect: [
     { label: 'Global Community / Circle', href: links.circle },
-    { label: 'LinkedIn — Germany', href: links.linkedinGermany },
-    { label: 'LinkedIn — Switzerland', href: links.linkedinSwitzerland },
+    { label: 'LinkedIn Germany', href: links.linkedinGermany },
+    { label: 'LinkedIn Switzerland', href: links.linkedinSwitzerland },
   ],
   legal: [
     { label: 'Privacy Policy', to: '/privacy' },
@@ -119,27 +119,27 @@ export const footer = {
  */
 export const seo = {
   '/': {
-    title: 'Life Sciences Tech Network — Advance yourself. Advance health.',
+    title: 'Life Sciences Tech Network | Advance yourself. Advance health.',
     description:
       'A peer-to-peer community for founders, scientists, operators and investors in Life Sciences and Tech. Meet the right people, learn what’s next and grow your career or company.',
   },
   '/about': {
-    title: 'About us — Life Sciences Tech Network',
+    title: 'About us | Life Sciences Tech Network',
     description:
       'Why we exist, our mission and vision, our community model and the people behind the network.',
   },
   '/events': {
-    title: 'Events — Speed networking & expert roundtables | Life Sciences Tech Network',
+    title: 'Events: Speed networking & expert roundtables | Life Sciences Tech Network',
     description:
       'Curated evenings in Berlin, Rhein-Main-Neckar and Basel–Zürich: matched 1:1 conversations, expert roundtables and real follow-ups.',
   },
   '/community': {
-    title: 'Community — Your peers in Life Sciences and Tech | Life Sciences Tech Network',
+    title: 'Community: Your peers in Life Sciences and Tech | Life Sciences Tech Network',
     description:
-      'Find mentors, get answers, upskill for the age of AI and build a lasting network — online and in person.',
+      'Find mentors, get answers, upskill for the age of AI and build a lasting network, online and in person.',
   },
   '/careers': {
-    title: 'Careers — Hire faster. Get hired smarter. | Life Sciences Tech Network',
+    title: 'Careers: Hire faster. Get hired smarter. | Life Sciences Tech Network',
     description:
       'Community-based recruitment for Life Sciences and Tech: specialist talent for companies, trusted opportunities for professionals.',
   },

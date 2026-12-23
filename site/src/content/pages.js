@@ -36,7 +36,7 @@ export const home = {
   why: {
     eyebrow: 'Why we exist',
     title: 'From silos to convergence.',
-    text: 'Chronic diseases share the same underlying pathways, yet the people tackling them work in silos. We bring science, technology, data and capital together — so you can grow, and health can move faster.',
+    text: 'Chronic diseases share the same underlying pathways, yet the people tackling them work in silos. We bring science, technology, data and capital together, so you can grow, and health can move faster.',
     infraTitle: 'Community as infrastructure.',
     infraText: 'You grow by being connected. When you grow, so does the future of health.',
     image: '/images/photos/events/table-conversation-lively.webp',
@@ -45,16 +45,16 @@ export const home = {
   whatWeDo: {
     eyebrow: 'What we do',
     title: 'One network. Six ways to grow.',
-    text: 'Online and in person, everything we build helps you advance today — and moves health forward tomorrow.',
+    text: 'Online and in person, everything we build helps you advance today and moves health forward tomorrow.',
   },
   events: {
     eyebrow: 'Events',
     title: 'Skip the noise. Meet the right people.',
     text: [
-      'Make new connections in a curated, friendly environment — matched to you, not left to chance.',
+      'Make new connections in a curated, friendly environment, matched to you, not left to chance.',
     ],
     format: [
-      { title: '1:1 speed networking — our flagship', text: 'We match you with the people you should meet. No cold approaching.' },
+      { title: '1:1 speed networking: our flagship', text: 'We match you with the people you should meet. No cold approaching.' },
       { title: 'Expert-led roundtables', text: 'Practical insight on AI, regulation, clinical and go-to-market from people doing the work.' },
       { title: 'Open networking', text: 'Keep the conversations going that matter most to you.' },
     ],
@@ -75,7 +75,7 @@ export const home = {
   community: {
     eyebrow: 'Community',
     title: 'Three hubs and growing.',
-    text: 'Meet in person in your hub and stay connected online between events — with mentors, peers and answers when you need them.',
+    text: 'Meet in person in your hub and stay connected online between events, with mentors, peers and answers when you need them.',
     more: { label: 'Why a community', to: '/community' },
   },
   careers: {
@@ -108,7 +108,7 @@ export const about = {
   },
   mission: {
     title: 'Our mission',
-    text: 'To connect you with the people, knowledge and opportunities you need to grow — and, together, to break down the silos holding health back.',
+    text: 'To connect you with the people, knowledge and opportunities you need to grow and, together, to break down the silos holding health back.',
   },
   vision: {
     title: 'Our vision',
@@ -125,9 +125,9 @@ export const about = {
   team: {
     eyebrow: 'Founders & team',
     title: 'The people behind the network.',
-    text: 'Built by Life Sciences leaders and builders — and powered by volunteers and ambassadors in every hub.',
+    text: 'Built by Life Sciences leaders and builders, and powered by volunteers and ambassadors in every hub.',
     volunteersTitle: '2027 Volunteers & Ambassadors',
-    volunteersNote: 'Roster to be confirmed — professional headshots in progress.', // TODO remove when roster is final
+    volunteersNote: 'Roster to be confirmed. Professional headshots in progress.', // TODO remove when roster is final
   },
   finalCta: {
     title: 'The future of health is built together.',
@@ -149,7 +149,7 @@ export const events = {
     title: 'Our flagship: 1:1 speed networking.',
     text: 'Targeted introductions, practical insight and time to keep talking.',
     cards: [
-      { title: '1:1 speed networking', badge: 'Flagship', text: 'Conversations with people we’ve matched to you — so every introduction is worth your time.', image: '/images/photos/events/speed-networking-rows.webp' },
+      { title: '1:1 speed networking', badge: 'Flagship', text: 'Conversations with people we’ve matched to you, so every introduction is worth your time.', image: '/images/photos/events/speed-networking-rows.webp' },
       { title: 'Expert roundtables', text: 'Focused group discussions led by practitioners, where you can ask the questions you can’t ask on stage.', image: '/images/photos/events/expert-roundtable.webp' },
     ],
   },
@@ -158,7 +158,7 @@ export const events = {
     title: 'Every connection counts.',
     text: 'You come for what happens next.',
     items: [
-      { icon: 'connections', title: 'The right contacts', text: 'Partners, investors, mentors or your next hire — chosen for relevance, not luck.' },
+      { icon: 'connections', title: 'The right contacts', text: 'Partners, investors, mentors or your next hire, chosen for relevance, not luck.' },
       { icon: 'knowledge', title: 'An edge on what’s next', text: 'Insight on AI, regulation and market shifts from the people shaping them.' },
       { icon: 'opportunities', title: 'Concrete follow-ups', text: 'Pilots, projects and contracts have started at our tables.' },
     ],
@@ -174,12 +174,12 @@ export const events = {
     eyebrow: 'Where we meet',
     title: 'Three hubs and growing.',
     text: 'Local connections with cross-border reach.',
-    comingSoon: { title: 'More coming online soon', text: 'New hubs are on the way. Join the network to hear first — or to help start one in your city.' },
+    comingSoon: { title: 'More coming online soon', text: 'New hubs are on the way. Join the network to hear first, or help start one in your city.' },
   },
   highlights: {
     eyebrow: 'Highlights',
     title: 'See it for yourself.',
-    text: 'From AI in Life Sciences to startup nights — a look inside the room.',
+    text: 'From AI in Life Sciences to startup nights: a look inside the room.',
     items: [
       { topic: 'Life Sciences Startups', image: '/images/photos/events/life-sciences-startups-screen.webp', video: 'lifeSciencesStartups' },
       { topic: 'AI × Life Sciences', image: '/images/photos/events/roundtable-insights.webp', video: 'aiInLifeSciences' },
@@ -202,7 +202,7 @@ export const community = {
   hero: {
     eyebrow: 'Community',
     title: 'Your virtual home in Life Sciences and Tech.',
-    text: 'One place across every hub to ask, share, learn and be found — online 24/7, and in person at our events.',
+    text: 'One place across every hub to ask, share, learn and be found. Online 24/7, and in person at our events.',
     image: '/images/photos/events/host-lstn-banner.webp',
   },
   platform: {
@@ -242,23 +242,23 @@ export const community = {
     text: 'Founders become better founders. Business development (BD) people get more shots on goal. Scientists find their way into industry.',
     items: [
       { icon: 'growth', title: 'Upskill for the age of AI', text: 'Stay current on LLMs, agentic tools, validation and the rules reshaping regulated work.' },
-      { icon: 'mentor', title: 'Find a mentor — or become one', text: 'Learn from people a few steps ahead, or give back to the next generation.' },
+      { icon: 'mentor', title: 'Find a mentor, or become one', text: 'Learn from people a few steps ahead, or give back to the next generation.' },
       { icon: 'connections', title: 'Build a network that lasts', text: 'Relationships across companies, hubs and disciplines that compound over your career.' },
-      { icon: 'knowledge', title: 'Get your questions answered', text: 'Regulation, fundraising, hiring or AI — answered by people who’ve been there.' },
+      { icon: 'knowledge', title: 'Get your questions answered', text: 'Regulation, fundraising, hiring or AI, answered by people who’ve been there.' },
     ],
   },
   hubs: {
     eyebrow: 'Where we meet',
     title: 'Three hubs and growing.',
-    text: 'Meet locally, connect globally — with members across Germany, Switzerland and beyond.',
+    text: 'Meet locally, connect globally, with members across Germany, Switzerland and beyond.',
   },
   proof: {
     // TODO: replace with a platform-focused member quote (with permission)
-    quotePlaceholder: 'Platform-focused member quote — to be supplied',
+    quotePlaceholder: 'Platform-focused member quote, to be supplied',
   },
   finalCta: {
     title: 'Ready to get started?',
-    text: 'Find your people, get support and grow — starting today.',
+    text: 'Find your people, get support and grow, starting today.',
     primary: JOIN,
   },
 }
@@ -267,7 +267,7 @@ export const careers = {
   hero: {
     eyebrow: 'Careers',
     title: 'Hire faster. Get hired smarter.',
-    text: 'Recruitment that leverages the community — built on relationships, not keyword searches.',
+    text: 'Recruitment that leverages the community, built on relationships, not keyword searches.',
     image: '/images/photos/events/speed-networking-room.webp',
   },
   why: {
@@ -302,8 +302,8 @@ export const careers = {
   professionals: {
     eyebrow: 'For professionals',
     title: 'Opportunities you won’t find elsewhere.',
-    text: 'Get matched with roles through companies we know and trust — with insider insight to help you choose well.',
-    image: '/images/photos/events/two-people-table-talk.webp',
+    text: 'Get matched with roles through companies we know and trust, with insider insight to help you choose well.',
+    image: '/images/photos/events/careers-professionals.webp',
     benefits: [
       { icon: 'trusted', title: 'Trusted company network', text: 'Direct access to hiring managers at companies we’ve worked with.' },
       { icon: 'insight', title: 'Insider insight', text: 'Know what a company is really like before you apply.' },
@@ -331,7 +331,7 @@ export const partners = {
   hero: {
     eyebrow: 'Partners & sponsors',
     title: 'Get seen. Get known. Lead the conversation.',
-    text: 'Meet leaders, experts and innovators across Life Sciences and Tech — and build your brand where it matters.',
+    text: 'Meet leaders, experts and innovators across Life Sciences and Tech, and build your brand where it matters.',
     image: '/images/photos/events/speed-networking-rows.webp',
   },
   audience: {
@@ -351,7 +351,7 @@ export const partners = {
     title: 'Exposure, visibility and thought leadership.',
     text: 'Every partnership is shaped around what you want to achieve.',
     items: [
-      { icon: 'visibility', title: 'Brand visibility', text: 'Be seen before, during and after each event — online and offline.' },
+      { icon: 'visibility', title: 'Brand visibility', text: 'Be seen before, during and after each event, online and offline.' },
       { icon: 'leadership', title: 'Thought leadership', text: 'Host an expert-led roundtable on the topic you want to own.' },
       { icon: 'match', title: 'Meet the right people', text: 'Connect with leaders, experts and innovators in your field.' },
       { icon: 'bizdev', title: 'New opportunities', text: 'Conversations that open doors to collaborations and projects.' },
@@ -411,7 +411,7 @@ export const contact = {
       { value: 'events', label: 'Events' },
       { value: 'careers', label: 'Careers & Recruitment' },
     ],
-    success: 'Thank you — your message has been sent. We’ll get back to you soon.',
+    success: 'Thank you! Your message has been sent. We’ll get back to you soon.',
     error: 'Sorry, something went wrong sending your message. Please try again or email us directly.',
   },
   social: {

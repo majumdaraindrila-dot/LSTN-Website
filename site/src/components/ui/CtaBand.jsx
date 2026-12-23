@@ -1,11 +1,13 @@
 import Cta from './Cta'
 import Reveal from './Reveal'
+import Backdrop from './Backdrop'
 import ConnectionLines from '../graphics/ConnectionLines'
 
 /** Full-width purple/lime call-to-action panel used at the end of each page. */
-export default function CtaBand({ title, text, primary, secondary, center = true, art = '/images/textures/protein-cluster.webp' }) {
+export default function CtaBand({ title, text, primary, secondary, center = true, art = '/images/textures/protein-cluster.webp', backdrop }) {
   return (
     <section className="section section--light section--tight" aria-label="Call to action">
+      {backdrop && <Backdrop src={backdrop} tone="light" position="center 35%" />}
       <div className="container">
         <Reveal className={`cta-band ${center ? 'cta-band--center' : ''}`}>
           <ConnectionLines className="hero__lines" variant="band" />

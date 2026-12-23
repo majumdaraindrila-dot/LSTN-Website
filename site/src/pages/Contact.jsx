@@ -28,8 +28,8 @@ export default function Contact() {
 
   const channels = [
     { icon: <CircleIcon />, label: 'Global community', value: 'Join us on Circle', href: links.circle },
-    { icon: <LinkedInIcon />, label: 'LinkedIn — Germany', value: 'Berlin & Rhein-Main-Neckar', href: links.linkedinGermany },
-    { icon: <LinkedInIcon />, label: 'LinkedIn — Switzerland', value: 'Basel–Zürich', href: links.linkedinSwitzerland },
+    { icon: <LinkedInIcon />, label: 'LinkedIn Germany', value: 'Berlin & Rhein-Main-Neckar', href: links.linkedinGermany },
+    { icon: <LinkedInIcon />, label: 'LinkedIn Switzerland', value: 'Basel–Zürich', href: links.linkedinSwitzerland },
     { icon: <Newspaper aria-hidden="true" />, label: 'Newsletter', value: 'Event news by email', href: links.newsletter },
   ]
 

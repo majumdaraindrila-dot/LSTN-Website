@@ -123,7 +123,7 @@ export const pastSponsors = [
 export const pillars = [
   { icon: 'events', title: 'Events & Networking', text: 'Get matched with the right people in person, and learn from experts at curated roundtables.', to: '/events' },
   { icon: 'platform', title: 'Online Community', text: 'One shared space across all hubs to ask questions, find mentors and keep relationships going.', to: '/community' },
-  { icon: 'career', title: 'Career Advancement', text: 'Navigate your next career move — or, if you’re hiring, find specialist talent through people who know the field.', to: '/careers' },
+  { icon: 'career', title: 'Career Advancement', text: 'Navigate your next career move or, if you’re hiring, find specialist talent through people who know the field.', to: '/careers' },
   { icon: 'data', title: 'Data & Intelligence', text: 'Your participation helps us surface the people and opportunities most relevant to you.' },
   { icon: 'venture', title: 'Venture Building', text: 'Meet the co-founders, advisors and investors you need to start and scale a company.' },
   { icon: 'cities', title: 'Multi-City Collaboration', text: 'Tap into peers across Berlin, Rhein-Main-Neckar and Basel–Zürich, not just your own city.' },
@@ -141,7 +141,7 @@ export const cities = [
   {
     city: 'Rhein-Main-Neckar',
     country: 'Germany',
-    text: 'Key pharma, biotech, industrial innovation and drug development — with physical AI and robotics.',
+    text: 'Key pharma, biotech, industrial innovation and drug development, with physical AI and robotics.',
     image: '/images/photos/frankfurt.webp', // Frankfurt skyline (Wikimedia Commons)
     credit: { text: 'Photo: Nicolas Scheuer, CC BY-SA 2.5 (color-edited)', href: 'https://commons.wikimedia.org/wiki/File:Skyline_Frankfurt_am_Main.jpg' },
   },

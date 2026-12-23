@@ -250,7 +250,7 @@ export default function Home() {
       </section>
 
       {/* ONE CTA */}
-      <CtaBand title={c.finalCta.title} text={c.finalCta.text} primary={c.finalCta.primary} />
+      <CtaBand title={c.finalCta.title} text={c.finalCta.text} primary={c.finalCta.primary} backdrop="/images/photos/events/bd-cta-home.webp" />
     </>
   )
 }
