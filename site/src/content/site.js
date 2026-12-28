@@ -51,13 +51,6 @@ export const links = {
     frankfurt: 'https://drive.google.com/file/d/1oN4MegrurlwKxoIBNdq__IWdihggpJ3H/view',
     basel: 'https://drive.google.com/file/d/1N8SRVwnDz2v8YsOALtBwGugfzXAVD3MQ/view',
   },
-
-  // Event highlight reels (YouTube / Vimeo URLs). While null, the "Watch
-  // highlights" button is shown as "Coming soon".
-  highlightVideos: {
-    aiInLifeSciences: null, // TODO add highlight reel URL
-    lifeSciencesStartups: null, // TODO add highlight reel URL
-  },
 }
 
 /**

@@ -197,17 +197,6 @@ export const events = {
     text: 'Local connections with cross-border reach.',
     comingSoon: { title: 'More coming online soon', text: 'New hubs are on the way. Join the network to hear first, or help start one in your city.' },
   },
-  highlights: {
-    eyebrow: 'Highlights',
-    title: 'See it for yourself.',
-    text: 'From AI in Life Sciences to startup nights: a look inside the room.',
-    items: [
-      { topic: 'Life Sciences Startups', image: '/images/photos/events/life-sciences-startups-screen.webp', video: 'lifeSciencesStartups' },
-      { topic: 'AI × Life Sciences', image: '/images/photos/events/roundtable-insights.webp', video: 'aiInLifeSciences' },
-      { topic: 'Expert roundtables', image: '/images/photos/events/roundtable-circle.webp' },
-      { topic: '1:1 speed networking', image: '/images/photos/events/pairs-networking-room.webp' },
-    ],
-  },
   testimonials: {
     eyebrow: 'Testimonials',
     title: 'What happened next.',

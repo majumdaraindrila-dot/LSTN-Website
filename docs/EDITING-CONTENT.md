@@ -56,7 +56,6 @@ Put MP4 files (H.264, muted, ideally under 8 MB, 1080p) in `site/public/videos/`
 
 - Home hero: `home.hero.video = '/videos/hero.mp4'` in `pages.js`
 - Events hero: `events.hero.video = '/videos/events-hero.mp4'`
-- Highlight reels (YouTube or Vimeo links): `links.highlightVideos` in `site.js`
 
 The hero image is used as the poster and as the fallback.
 

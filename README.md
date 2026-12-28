@@ -97,7 +97,7 @@ Every page follows the same structure: **what it is → why you should care → 
 |---|---|---|
 | `/` | Home: hero, connection stats, why we exist (ecosystem graphic), six ways to grow, events, testimonials, logo wall, regions, careers, partners | Join the Network → Circle |
 | `/about` | Mission & vision, why we started, ecosystem model (`#ecosystem`), founders & team | Join the Network |
-| `/events` | Formats, outcomes, 12 roundtable topics, three Life Sciences hubs, highlights, testimonials. **No event calendar**, by design | Join the Network |
+| `/events` | Formats, outcomes, 12 roundtable topics, three Life Sciences hubs, testimonials. **No event calendar**, by design | Join the Network |
 | `/community` | Why a community, what you get (mentorship, answers, AI upskilling, network), hubs, proof, Circle platform | Join the Network |
 | `/careers` | Community-based vs traditional recruitment, companies first, then professionals, career community. **No job board**, by design | Find talent → contact · Get matched → talent form / Circle |
 | `/partners` | Audience (stats + donut charts), benefits, regional decks, past sponsors, success stories | Become a Partner → contact |

@@ -1,6 +1,4 @@
-import { Play } from 'lucide-react'
 import { events as c } from '../content/pages'
-import { links } from '../content/site'
 import { testimonials, cities, roundtableTopics, pastRoundtableHosts } from '../content/shared'
 import PageHero from '../components/ui/PageHero'
 import SectionHead from '../components/ui/SectionHead'
@@ -90,35 +88,6 @@ export default function Events() {
             <p>{c.cities.comingSoon.text}</p>
           </Reveal>
           <CityCredits />
-        </div>
-      </section>
-
-      {/* Proof: highlights */}
-      <section className="section section--dark" aria-labelledby="highlights-title">
-        <Backdrop src="/images/photos/events/speed-networking-room.webp" tone="dark" position="center 60%" />
-        <div className="container">
-          <SectionHead eyebrow={c.highlights.eyebrow} title={<span id="highlights-title">{c.highlights.title}</span>} text={c.highlights.text} layout="split" />
-          <div className="gallery">
-            {c.highlights.items.map((item, i) => {
-              const videoUrl = item.video ? links.highlightVideos[item.video] : null
-              return (
-                <Reveal key={item.topic} className="gallery__item" delay={i * 0.06}>
-                  <img src={item.image} alt="" loading="lazy" />
-                  <span className="tag">{item.topic}</span>
-                  <div>
-                    <h3>{item.topic}</h3>
-                    {item.video && (videoUrl ? (
-                      <a className="btn btn--primary btn--sm" href={videoUrl} target="_blank" rel="noopener noreferrer">
-                        <Play aria-hidden="true" /> Watch highlights<span className="visually-hidden">: {item.topic} (opens in a new tab)</span>
-                      </a>
-                    ) : (
-                      <span className="btn btn--secondary btn--sm" aria-disabled="true"><Play aria-hidden="true" /> Highlight reel coming soon</span>
-                    ))}
-                  </div>
-                </Reveal>
-              )
-            })}
-          </div>
         </div>
       </section>
 

@@ -30,7 +30,6 @@ Every item below is a placeholder or an unconfirmed value in the current build. 
 - [ ] **Testimonials:** collect new ones and get written permission. The current four from the 2026 deck are placeholders.
 - [ ] **Roundtable topics:** confirm the draft list of 12 (`roundtableTopics` in `shared.js`).
 - [x] **Roundtable hosts:** NVIDIA, Nebius, Visium, Bayer, CDD Vault, Co.Lab. The last two are from the Life Sciences Startups event slide; confirm.
-- [ ] **Highlight reels:** add YouTube/Vimeo URLs (`links.highlightVideos` in `site.js`).
 - [x] **Careers buttons:** Find talent → Circle Dealmakers, Get matched → Circle Offering
 - [ ] **External review:** one or two paid website experts review v2 before the final draft.
 
