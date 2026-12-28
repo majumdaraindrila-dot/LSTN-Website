@@ -1,4 +1,4 @@
-import { Target, Telescope, MapPin } from 'lucide-react'
+import { MapPin } from 'lucide-react'
 import { about as c } from '../content/pages'
 import { founders, chapterLeads, volunteers, ambassadors } from '../content/shared'
 import PageHero from '../components/ui/PageHero'
@@ -6,6 +6,7 @@ import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
 import Backdrop from '../components/ui/Backdrop'
 import { LinkedInIcon } from '../components/ui/Icon'
+import ScrollText from '../components/ui/ScrollText'
 import CtaBand from '../components/ui/CtaBand'
 
 const initials = (n) => { const w = n.replace(/-/g, ' ').split(' ').filter(Boolean); return (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase() }
@@ -54,24 +55,25 @@ export default function About() {
       <PageHero variant="image" eyebrow={c.hero.eyebrow} title={c.hero.title} text={c.hero.text} image={c.hero.image} imagePosition={c.hero.imagePosition} />
 
       {/* Mission & vision — the heart of the page */}
-      <section className="section section--light" aria-label="Mission and vision">
+      <section className="section section--deep mission" aria-label="Mission and vision">
+        <img className="mission__art" src="/images/textures/protein-coil.webp" alt="" aria-hidden="true" loading="lazy" />
+        <div className="container">
+          <div className="mission__part">
+            <h2>{c.mission.title}</h2>
+            <ScrollText>{c.mission.text}</ScrollText>
+          </div>
+          <div className="mission__part mission__part--right">
+            <h2>{c.vision.title}</h2>
+            <ScrollText>{c.vision.text}</ScrollText>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--light" aria-label="Why we started">
         <Backdrop src="/images/photos/events/bd-one-to-one-talks.webp" tone="light" position="center 35%" />
         <div className="container">
-          <div className="grid grid--2">
-            <Reveal className="mv-panel mv-panel--dark">
-              <span className="icon-badge icon-badge--lg"><Target aria-hidden="true" strokeWidth={1.6} /></span>
-              <h2>{c.mission.title}</h2>
-              <p>{c.mission.text}</p>
-            </Reveal>
-            <Reveal className="mv-panel mv-panel--pink" delay={0.1}>
-              <span className="icon-badge icon-badge--lg"><Telescope aria-hidden="true" strokeWidth={1.6} /></span>
-              <h2>{c.vision.title}</h2>
-              <p>{c.vision.text}</p>
-            </Reveal>
-          </div>
-
           {/* Why we started — short */}
-          <div className="split mt-xl">
+          <div className="split">
             <Reveal className="media" style={{ aspectRatio: '4 / 3' }}>
               <img src={c.story.image} alt="Two professionals in a focused 1:1 conversation at one of our events" loading="lazy" />
             </Reveal>
@@ -89,7 +91,7 @@ export default function About() {
         <Backdrop src="/images/photos/events/bd-roundtable-lights.webp" tone="light" side="right" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.team.eyebrow} title={<span id="team-title">{c.team.title}</span>} text={c.team.text} layout="split" />
-          <div className="grid grid--2">
+          <div className="founders">
             {founders.map((f, i) => (
               <Reveal key={f.name} className="person" delay={i * 0.1}>
                 <div className="person__photo"><img src={f.image} alt={`Portrait of ${f.name}`} loading="lazy" /></div>
@@ -98,7 +100,7 @@ export default function About() {
                   <p className="person__role">{f.role}</p>
                   <p>{f.bio}</p>
                   {f.linkedin ? (
-                    <a className="link-arrow" href={f.linkedin} target="_blank" rel="noopener noreferrer">
+                    <a className="btn btn--more btn--sm" href={f.linkedin} target="_blank" rel="noopener noreferrer">
                       <LinkedInIcon width={16} height={16} /> LinkedIn profile<span className="visually-hidden"> of {f.name} (opens in a new tab)</span>
                     </a>
                   ) : (

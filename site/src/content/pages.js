@@ -20,11 +20,11 @@ const JOIN = { label: 'Join the Network', href: 'circle' }
 
 export const home = {
   hero: {
-    eyebrow: 'Home',
     title: 'Advance yourself. Advance health.', // main tagline (kept in review)
     highlight: 'Advance health.', // shown in lime
     headline: 'A leading network for Life Sciences and Tech, powering the future of health.',
     text: 'Meet the right people, learn what’s next and grow your career or company.',
+    phrases: ['Meet the right people.', 'Learn what’s next.', 'Grow your career.', 'Grow your company.'], // shown one at a time
     primary: JOIN,
     image: '/images/photos/events/speed-networking-pairs.webp',
     imagePosition: 'center 40%',
@@ -273,6 +273,14 @@ export const community = {
     title: 'Three hubs and growing.',
     text: 'Meet locally, connect globally, with members across Germany, Switzerland and beyond.',
   },
+  photos: [ // 3D photo stack next to the numbers
+    { src: '/images/photos/events/roundtable-talk-room.webp', alt: 'A full room of members listening to speakers' },
+    { src: '/images/photos/events/community-laughing.webp', alt: 'Members sharing a laugh' },
+    { src: '/images/photos/events/table-conversation-lively.webp', alt: 'A lively roundtable conversation' },
+    { src: '/images/photos/events/speed-networking-rows.webp', alt: 'Rows of members in 1:1 speed networking' },
+    { src: '/images/photos/events/team-berlin-2026.webp', alt: 'Our Berlin volunteer team in LSTN shirts' },
+    { src: '/images/photos/events/two-people-table-talk.webp', alt: 'Two members talking across a table' },
+  ],
   proof: {
     // TODO: replace with a platform-focused member quote (with permission)
     quotePlaceholder: 'Platform-focused member quote, to be supplied',
@@ -372,10 +380,10 @@ export const partners = {
     title: 'Exposure, visibility and thought leadership.',
     text: 'Every partnership is shaped around what you want to achieve.',
     items: [
-      { icon: 'visibility', title: 'Brand visibility', text: 'Be seen before, during and after each event, online and offline.' },
-      { icon: 'leadership', title: 'Thought leadership', text: 'Host an expert-led roundtable on the topic you want to own.' },
-      { icon: 'match', title: 'Meet the right people', text: 'Connect with leaders, experts and innovators in your field.' },
-      { icon: 'bizdev', title: 'New opportunities', text: 'Conversations that open doors to collaborations and projects.' },
+      { icon: 'visibility', title: 'Brand visibility', image: '/images/photos/events/host-lstn-banner.webp', text: 'Be seen before, during and after each event, online and offline.' },
+      { icon: 'leadership', title: 'Thought leadership', image: '/images/photos/events/roundtable-insights.webp', text: 'Host an expert-led roundtable on the topic you want to own.' },
+      { icon: 'match', title: 'Meet the right people', image: '/images/photos/events/speed-networking-pairs.webp', text: 'Connect with leaders, experts and innovators in your field.' },
+      { icon: 'bizdev', title: 'New opportunities', image: '/images/photos/events/business-handshake.webp', text: 'Conversations that open doors to collaborations and projects.' },
     ],
     journey: 'Start as a sponsor. If we’re a good fit, we take you on the journey with us as a long-term partner.',
   },
@@ -416,10 +424,10 @@ export const contact = {
     title: 'How can we help?',
     text: 'Pick a topic so your message reaches the right person.',
     cards: [
-      { icon: 'mail', title: 'General', text: 'Anything else on your mind.', topic: 'general' },
-      { icon: 'bizdev', title: 'Partnerships', text: 'Sponsorship and partnerships.', topic: 'partnerships' },
-      { icon: 'connections', title: 'Community', text: 'Hubs, membership, volunteering.', topic: 'community' },
-      { icon: 'events', title: 'Careers & Events', text: 'Hiring, or event questions.', topic: 'careers' },
+      { icon: 'mail', title: 'General', image: '/images/photos/events/two-people-table-talk.webp', text: 'Anything else on your mind.', topic: 'general' },
+      { icon: 'bizdev', title: 'Partnerships', image: '/images/photos/events/business-handshake.webp', text: 'Sponsorship and partnerships.', topic: 'partnerships' },
+      { icon: 'connections', title: 'Community', image: '/images/photos/events/community-laughing.webp', text: 'Hubs, membership, volunteering.', topic: 'community' },
+      { icon: 'events', title: 'Careers & Events', image: '/images/photos/events/mentor-conversation.webp', text: 'Hiring, or event questions.', topic: 'careers' },
     ],
   },
   form: {

@@ -1,15 +1,17 @@
-import { MapPin, Plus, Zap, Search, Hand, Briefcase, Megaphone, MessagesSquare, Users, Repeat, BadgeCheck, Heart, Sparkles } from 'lucide-react'
+import { Zap, Search, Hand, Briefcase, Megaphone, MessagesSquare, Users, Repeat, BadgeCheck, Heart, Sparkles } from 'lucide-react'
 import { community as c } from '../content/pages'
 import { stats, links } from '../content/site'
-import { cities } from '../content/shared'
 import PageHero from '../components/ui/PageHero'
 import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
 import Backdrop from '../components/ui/Backdrop'
-import Icon, { LinkedInIcon } from '../components/ui/Icon'
+import { LinkedInIcon } from '../components/ui/Icon'
 import Placeholder from '../components/ui/Placeholder'
 import StatCounter from '../components/ui/StatCounter'
 import CtaBand from '../components/ui/CtaBand'
+import Points from '../components/ui/Points'
+import HubLine from '../components/ui/HubLine'
+import PhotoStack from '../components/graphics/PhotoStack'
 import NetworkGlobe from '../components/graphics/NetworkGlobe'
 
 const PLATFORM_ICONS = { zap: Zap, search: Search, hand: Hand, briefcase: Briefcase, megaphone: Megaphone, forum: MessagesSquare }
@@ -88,17 +90,7 @@ export default function Community() {
         <Backdrop src="/images/photos/events/bd-group-booth.webp" tone="dark" side="left" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.outcomes.eyebrow} title={<span id="outcomes-title">{c.outcomes.title}</span>} text={c.outcomes.text} layout="split" />
-          <div className="grid grid--2">
-            {c.outcomes.items.map((o, i) => (
-              <Reveal key={o.title} className="card card--dark outcome-card" delay={(i % 2) * 0.08}>
-                <span className="icon-badge icon-badge--lg"><Icon name={o.icon} /></span>
-                <div>
-                  <h3>{o.title}</h3>
-                  <p>{o.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Points items={c.outcomes.items} layout="rows" />
         </div>
       </section>
 
@@ -112,18 +104,7 @@ export default function Community() {
               <p className="eyebrow">{c.hubs.eyebrow}</p>
               <h2 id="hubs-title">{c.hubs.title}</h2>
               <p className="lead">{c.hubs.text}</p>
-              <ul className="region-list region-list--light">
-                {cities.map((city) => (
-                  <li key={city.city}>
-                    <MapPin aria-hidden="true" />
-                    <span><strong>{city.city}</strong><small>{city.country}</small></span>
-                  </li>
-                ))}
-                <li className="region-list__more">
-                  <Plus aria-hidden="true" />
-                  <span><strong>More coming online soon</strong><small>New hubs on the way</small></span>
-                </li>
-              </ul>
+              <HubLine />
               <div className="follow-row">
                 <span className="follow-row__label">Follow your hub</span>
                 <a href={links.linkedinGermany} target="_blank" rel="noopener noreferrer" className="follow-chip"><LinkedInIcon /> Germany<span className="visually-hidden"> on LinkedIn (opens in a new tab)</span></a>
@@ -135,19 +116,15 @@ export default function Community() {
       </section>
 
       {/* Proof */}
-      <section className="section section--pink section--tight" aria-label="Proof">
+      <section className="section section--pink" aria-label="Proof">
         <Backdrop src="/images/photos/events/table-conversations.webp" tone="light" side="full" position="center 40%" />
         <div className="container">
-          <div className="split">
+          <div className="split proof-split">
             <div className="stat-row stat-row--stack">
               <StatCounter {...stats.activeMembers} />
               <StatCounter {...stats.events} />
             </div>
-            <Reveal>
-              <figure className="media proof-photo">
-                <img src="/images/photos/events/roundtable-talk-room.webp" alt="A full room of members at round tables listening to speakers at one of our events" loading="lazy" />
-              </figure>
-            </Reveal>
+            <PhotoStack photos={c.photos} />
           </div>
         </div>
       </section>

@@ -1,17 +1,17 @@
-import { Link } from 'react-router-dom'
-import { MapPin, ArrowRight, Building2, UserRound, Plus } from 'lucide-react'
 import { home as c } from '../content/pages'
 import { stats } from '../content/site'
-import { testimonials, networkOrganizations, pillars, verticals, cities } from '../content/shared'
+import { testimonials, networkOrganizations, pillars, verticals } from '../content/shared'
 import Cta from '../components/ui/Cta'
 import Reveal from '../components/ui/Reveal'
 import SectionHead from '../components/ui/SectionHead'
 import StatCounter from '../components/ui/StatCounter'
-import Icon from '../components/ui/Icon'
 import Backdrop from '../components/ui/Backdrop'
-import { LogoWall } from '../components/ui/LogoWall'
+import { LogoMarquee } from '../components/ui/LogoWall'
 import { QuoteCard } from '../components/ui/Testimonials'
 import CtaBand from '../components/ui/CtaBand'
+import Showcase from '../components/ui/Showcase'
+import HubLine from '../components/ui/HubLine'
+import PhraseRotator from '../components/ui/PhraseRotator'
 import ConnectionLines from '../components/graphics/ConnectionLines'
 import EcosystemGraphic from '../components/graphics/EcosystemGraphic'
 import ConvergenceScene from '../components/graphics/ConvergenceScene'
@@ -23,24 +23,6 @@ function Highlight({ text, word }) {
   if (!word || !text.includes(word)) return text
   const [a, ...b] = text.split(word)
   return <>{a}<em>{word}</em>{b.join(word)}</>
-}
-
-/** Card that links to a page when `to` is set (navigation, not a CTA button). */
-function PillarCard({ p, delay }) {
-  const inner = (
-    <>
-      <span className="pillar__num" aria-hidden="true" />
-      <span className="icon-badge"><Icon name={p.icon} /></span>
-      <h3>{p.title}</h3>
-      <p>{p.text}</p>
-      {p.to && <ArrowRight className="card__arrow" aria-hidden="true" />}
-    </>
-  )
-  return (
-    <Reveal className="pillar-cell" delay={delay}>
-      {p.to ? <Link to={p.to} className="card card--hover card--link pillar">{inner}</Link> : <div className="card pillar">{inner}</div>}
-    </Reveal>
-  )
 }
 
 export default function Home() {
@@ -58,15 +40,14 @@ export default function Home() {
         <ConnectionLines className="hero__lines" animated />
         <div className="container">
           <div className="hero__content">
-            <p className="eyebrow">{c.hero.eyebrow}</p>
             <h1><Highlight text={c.hero.title} word={c.hero.highlight} /></h1>
             <p className="hero__headline">{c.hero.headline}</p>
-            <p className="lead">{c.hero.text}</p>
-            <Cta cta={c.hero.primary} />
+            <PhraseRotator phrases={c.hero.phrases} full={c.hero.text} />
+            <Cta cta={c.hero.primary} size="xl" />
           </div>
           <div className="hero__foot">
             <ul className="hero__tags" aria-label="Sectors">
-              {verticals.map((v) => <li key={v} className="tag">{v}</li>)}
+              {verticals.map((v) => <li key={v}>{v}</li>)}
             </ul>
             <a href="#proof" className="scroll-cue"><span aria-hidden="true" />Scroll</a>
           </div>
@@ -74,13 +55,11 @@ export default function Home() {
       </header>
 
       {/* PROOF — connection-based numbers */}
-      <section id="proof" className="section section--white section--tight" aria-labelledby="proof-title">
-        <Backdrop src="/images/photos/events/speed-networking-table.webp" tone="light" side="full" position="center 40%" />
+      <section id="proof" className="section section--pink metro" aria-labelledby="proof-title">
+        <div className="metro__map" aria-hidden="true"><img src="/images/textures/metro-map.webp" alt="" /></div>
         <div className="container">
-          <Reveal>
-            <h2 id="proof-title" style={{ fontSize: 'var(--fs-2xl)', maxWidth: '22ch' }}>{c.proof.title}</h2>
-          </Reveal>
-          <div className="stat-row stat-row--4 mt-lg">
+          <SectionHead title={<span id="proof-title">{c.proof.title}</span>} />
+          <div className="stat-row stat-row--4 stat-row--stops">
             <StatCounter {...stats.reach} />
             <StatCounter {...stats.members} />
             <StatCounter {...stats.events} />
@@ -114,9 +93,7 @@ export default function Home() {
         <Backdrop src="/images/photos/events/backdrop-conversation-group.webp" tone="light" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.whatWeDo.eyebrow} title={<span id="wwd-title">{c.whatWeDo.title}</span>} text={c.whatWeDo.text} layout="split" />
-          <div className="grid grid--3 pillar-grid">
-            {pillars.map((p, i) => <PillarCard key={p.title} p={p} delay={(i % 3) * 0.08} />)}
-          </div>
+          <Showcase items={pillars} />
         </div>
       </section>
 
@@ -144,7 +121,7 @@ export default function Home() {
         <Backdrop src="/images/photos/events/bd-women-roundtable.webp" tone="light" side="left" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.outcomes.eyebrow} title={<span id="outcomes-title">{c.outcomes.title}</span>} text={c.outcomes.text} layout="split" />
-          <div className="grid grid--3">
+          <div className="quote-trio">
             {[testimonials.dennis, testimonials.julian, testimonials.rizgar].map((t, i) => (
               <Reveal key={t.name} delay={i * 0.08}><QuoteCard t={t} /></Reveal>
             ))}
@@ -161,8 +138,10 @@ export default function Home() {
               {verticals.map((v) => <li key={v} className="tag">{v}</li>)}
             </ul>
           </SectionHead>
-          <Reveal><LogoWall title={c.network.orgsTitle} logos={networkOrganizations} /></Reveal>
+          <h3 className="logo-wall__title">{c.network.orgsTitle}</h3>
         </div>
+        <LogoMarquee logos={networkOrganizations.slice(0, 9)} />
+        <LogoMarquee logos={networkOrganizations.slice(9)} reverse label="More organizations in our network" />
       </section>
 
       {/* COMMUNITY — three regions, no separate CTAs */}
@@ -174,18 +153,7 @@ export default function Home() {
               <p className="eyebrow">{c.community.eyebrow}</p>
               <h2 id="community-title">{c.community.title}</h2>
               <p className="lead">{c.community.text}</p>
-              <ul className="region-list">
-                {cities.map((city) => (
-                  <li key={city.city}>
-                    <MapPin aria-hidden="true" />
-                    <span><strong>{city.city}</strong><small>{city.country}</small></span>
-                  </li>
-                ))}
-                <li className="region-list__more">
-                  <Plus aria-hidden="true" />
-                  <span><strong>More coming online soon</strong><small>New hubs on the way</small></span>
-                </li>
-              </ul>
+              <HubLine />
               <div className="mt-lg"><Cta cta={c.community.more} variant="link" /></div>
             </Reveal>
             <Reveal delay={0.1}><NetworkGlobe /></Reveal>
@@ -194,26 +162,19 @@ export default function Home() {
       </section>
 
       {/* CAREERS — two audiences */}
-      <section className="section section--light" aria-labelledby="careers-title">
-        <Backdrop src="/images/photos/events/mentor-conversation.webp" tone="light" side="left" position="center 35%" />
+      <section className="section section--light section--flush" aria-labelledby="careers-title">
         <div className="container">
           <SectionHead eyebrow={c.careers.eyebrow} title={<span id="careers-title">{c.careers.title}</span>} layout="split">
             <Cta cta={c.careers.more} variant="link" />
           </SectionHead>
-          <div className="grid grid--2">
-            <Reveal className="audience-card audience-card--dark">
-              <div className="audience-card__photo"><img src={c.careers.companies.image} alt="" loading="lazy" /></div>
-              <span className="icon-badge"><Building2 aria-hidden="true" strokeWidth={1.6} /></span>
-              <h3>{c.careers.companies.title}</h3>
-              <p>{c.careers.companies.text}</p>
-            </Reveal>
-            <Reveal className="audience-card" delay={0.1}>
-              <div className="audience-card__photo"><img src={c.careers.talent.image} alt="" loading="lazy" /></div>
-              <span className="icon-badge"><UserRound aria-hidden="true" strokeWidth={1.6} /></span>
-              <h3>{c.careers.talent.title}</h3>
-              <p>{c.careers.talent.text}</p>
-            </Reveal>
-          </div>
+        </div>
+        <div className="diptych">
+          {[c.careers.companies, c.careers.talent].map((a) => (
+            <article key={a.title}>
+              <img src={a.image} alt="" loading="lazy" />
+              <Reveal><h3>{a.title}</h3><p>{a.text}</p></Reveal>
+            </article>
+          ))}
         </div>
       </section>
 

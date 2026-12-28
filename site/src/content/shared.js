@@ -13,6 +13,7 @@ export const testimonials = {
     quote:
       'I generated real opportunities beyond networking, including two startup engagements, a pilot project, and a follow-on contract now in progress.',
     name: 'Dennis K.',
+    company: { name: 'Temedica' }, // TODO add logo file
     role: 'Consultant, Temedica', // Home brief lists "Angel Investor and Consultant" — TODO confirm preferred title
     image: '/images/testimonials/dennis-k.webp',
   },
@@ -20,6 +21,7 @@ export const testimonials = {
     quote:
       'LSTN created the connection that sparked a new market access project for data- and AI-driven health tech companies.',
     name: 'Julian B.',
+    company: { name: 'idalab', src: '/images/logos/organizations/idalab.png' },
     role: 'Associate Principal, Idalab',
     image: '/images/testimonials/julian-b.webp',
   },
@@ -27,6 +29,7 @@ export const testimonials = {
     quote:
       'We co-organized a roundtable that deepened our ties to Berlin’s life sciences community, connected us with qualified prospects, engaged current clients, and strengthened our market position.',
     name: 'Rizgar S.',
+    company: { name: 'Sciential', src: '/images/logos/sponsors/sciential.png', mono: true },
     role: 'Founder, Sciential',
     image: '/images/testimonials/rizgar-s.webp',
   },
@@ -34,6 +37,7 @@ export const testimonials = {
     quote:
       'One event led to a platform feature, a follow-up meeting, market analysis, and a project proposal with a CEO in the AI-for-CRO and pharma space.',
     name: 'Paulina G.',
+    company: { name: 'lifesciences.digital' }, // TODO add logo file
     role: 'Founder, lifesciences.digital',
     image: '/images/testimonials/paulina-g.webp',
   },
@@ -148,12 +152,12 @@ export const pastSponsors = [
 
 /** Six pillars of "Community as Infrastructure". `icon` names map to components/ui/Icon.jsx; `to` makes the card a link. */
 export const pillars = [
-  { icon: 'events', title: 'Events & Networking', text: 'Get matched with the right people in person, and learn from experts at curated roundtables.', to: '/events' },
-  { icon: 'platform', title: 'Online Community', text: 'One shared space across all hubs to ask questions, find mentors and keep relationships going.', to: '/community' },
-  { icon: 'career', title: 'Career Advancement', text: 'Navigate your next career move or, if you’re hiring, find specialist talent through people who know the field.', to: '/careers' },
-  { icon: 'data', title: 'Data & Intelligence', text: 'Your participation helps us surface the people and opportunities most relevant to you.' },
-  { icon: 'venture', title: 'Venture Building', text: 'Meet the co-founders, advisors and investors you need to start and scale a company.' },
-  { icon: 'cities', title: 'Multi-City Collaboration', text: 'Tap into peers across Berlin, Rhein-Main-Neckar and Basel–Zürich, not just your own city.' },
+  { icon: 'events', title: 'Events & Networking', image: '/images/photos/events/speed-networking-pairs.webp', text: 'Get matched with the right people in person, and learn from experts at curated roundtables.', to: '/events' },
+  { icon: 'platform', title: 'Online Community', image: '/images/photos/events/community-laughing.webp', text: 'One shared space across all hubs to ask questions, find mentors and keep relationships going.', to: '/community' },
+  { icon: 'career', title: 'Career Advancement', image: '/images/photos/events/careers-conversation.webp', text: 'Navigate your next career move or, if you’re hiring, find specialist talent through people who know the field.', to: '/careers' },
+  { icon: 'data', title: 'Data & Intelligence', image: '/images/photos/events/roundtable-insights.webp', text: 'Your participation helps us surface the people and opportunities most relevant to you.' },
+  { icon: 'venture', title: 'Venture Building', image: '/images/photos/events/roundtable-company-table.webp', text: 'Meet the co-founders, advisors and investors you need to start and scale a company.' },
+  { icon: 'cities', title: 'Multi-City Collaboration', image: '/images/photos/events/open-networking.webp', text: 'Tap into peers across Berlin, Rhein-Main-Neckar and Basel–Zürich, not just your own city.' },
 ]
 
 export const verticals = ['Biotech', 'Pharma', 'Digital Health', 'MedTech', 'AI']
@@ -201,4 +205,11 @@ export const roundtableTopics = [
 ]
 
 /** Companies whose experts have led roundtables (CDD Vault and Co.Lab from the Life Sciences Startups event slide). */
-export const pastRoundtableHosts = ['NVIDIA', 'Nebius', 'Visium', 'Bayer', 'CDD Vault', 'Co.Lab']
+export const pastRoundtableHosts = [
+  { name: 'NVIDIA', src: '/images/logos/organizations/nvidia.png' },
+  { name: 'Nebius', src: '/images/logos/organizations/nebius.svg' },
+  { name: 'Visium' }, // TODO add logo file (src), shown as text until then
+  { name: 'Bayer', src: '/images/logos/organizations/bayer.png' },
+  { name: 'CDD Vault', src: '/images/logos/sponsors/cdd-vault.png' },
+  { name: 'Co.Lab' }, // TODO add logo file (src), shown as text until then
+]

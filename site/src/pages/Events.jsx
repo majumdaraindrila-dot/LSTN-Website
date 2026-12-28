@@ -5,7 +5,9 @@ import { testimonials, cities, roundtableTopics, pastRoundtableHosts } from '../
 import PageHero from '../components/ui/PageHero'
 import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
-import Icon from '../components/ui/Icon'
+import Points from '../components/ui/Points'
+import TopicFlow from '../components/ui/TopicFlow'
+import CompanyMark from '../components/ui/CompanyMark'
 import Backdrop from '../components/ui/Backdrop'
 import { TestimonialCarousel } from '../components/ui/Testimonials'
 import CtaBand from '../components/ui/CtaBand'
@@ -20,11 +22,11 @@ export default function Events() {
         <Backdrop src="/images/photos/events/bd-format-table.webp" tone="light" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.formats.eyebrow} title={<span id="formats-title">{c.formats.title}</span>} text={c.formats.text} layout="split" />
-          <div className="grid grid--2">
-            {c.formats.cards.map((card, i) => (
-              <Reveal key={card.title} className="image-card" delay={i * 0.1}>
-                <img src={card.image} alt="" loading="lazy" />
-                <div className="image-card__body">
+          <div className="features">
+            {c.formats.cards.map((card) => (
+              <Reveal key={card.title} className="feature">
+                <div className="feature__media"><img src={card.image} alt="" loading="lazy" /></div>
+                <div className="feature__text">
                   {card.badge && <span className="flag-badge">{card.badge}</span>}
                   <h3>{card.title}</h3>
                   <p>{card.text}</p>
@@ -40,15 +42,7 @@ export default function Events() {
         <Backdrop src="/images/photos/events/backdrop-roundtable-night.webp" tone="dark" side="left" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.outcomes.eyebrow} title={<span id="outcomes-title">{c.outcomes.title}</span>} text={c.outcomes.text} layout="center" />
-          <div className="grid grid--3">
-            {c.outcomes.items.map((o, i) => (
-              <Reveal key={o.title} className="card card--dark" delay={i * 0.08}>
-                <span className="icon-badge icon-badge--lg"><Icon name={o.icon} /></span>
-                <h3>{o.title}</h3>
-                <p>{o.text}</p>
-              </Reveal>
-            ))}
-          </div>
+          <Points items={c.outcomes.items} />
           <Reveal as="ul" className="format-line" aria-label="Event format">
             {c.outcomes.formatLine.map((f) => <li key={f}>{f}</li>)}
           </Reveal>
@@ -60,19 +54,13 @@ export default function Events() {
         <Backdrop src="/images/photos/events/roundtable-discussion.webp" tone="light" side="right" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.topics.eyebrow} title={<span id="topics-title">{c.topics.title}</span>} text={c.topics.text} layout="split" />
-          <Reveal as="ul" className="topic-grid">
-            {roundtableTopics.map((t, i) => (
-              <li key={t.topic} className="topic">
-                <span className="topic__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <Icon name={t.icon} className="topic__icon" />
-                <span>{t.topic}</span>
-              </li>
-            ))}
-          </Reveal>
-          <Reveal className="hosts mt-lg">
+        </div>
+        <TopicFlow topics={roundtableTopics} />
+        <div className="container">
+          <Reveal className="hosts">
             <h3 className="logo-wall__title">{c.topics.pastHostsTitle}</h3>
-            <ul className="hosts__list">
-              {pastRoundtableHosts.map((h, i) => <li key={i} className={h.startsWith('[') ? 'is-placeholder' : ''}>{h}</li>)}
+            <ul className="hosts__logos">
+              {pastRoundtableHosts.map((h) => <li key={h.name}><CompanyMark company={h} /></li>)}
             </ul>
           </Reveal>
         </div>
@@ -83,25 +71,23 @@ export default function Events() {
         <Backdrop src="/images/photos/events/bd-room-tables.webp" tone="light" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.cities.eyebrow} title={<span id="cities-title">{c.cities.title}</span>} text={c.cities.text} layout="split" />
-          <div className="grid grid--4 city-grid">
-            {cities.map((city, i) => (
-              <Reveal key={city.city} className="city-card" delay={i * 0.08}>
-                <div className="city-card__media">
-                  {city.image ? <img src={city.image} alt="" loading="lazy" style={city.imagePosition ? { objectPosition: city.imagePosition } : undefined} /> : <img src="/images/textures/protein-wide.webp" alt="" loading="lazy" style={{ opacity: 0.5 }} />}
+          <Reveal className="skyline">
+            {cities.map((city) => (
+              <article key={city.city}>
+                <img src={city.image} alt="" loading="lazy" style={city.imagePosition ? { objectPosition: city.imagePosition } : undefined} />
+                <div>
+                  <h3>{city.city}</h3>
+                  <span className="skyline__country">{city.country}</span>
+                  <p>{city.text}</p>
+                  {city.credit && <a className="photo-credit" href={city.credit.href} target="_blank" rel="noopener noreferrer">{city.credit.text}</a>}
                 </div>
-                <span className="city-card__country">{city.country}</span>
-                <h3>{city.city}</h3>
-                <p>{city.text}</p>
-                {city.credit && <a className="photo-credit" href={city.credit.href} target="_blank" rel="noopener noreferrer">{city.credit.text}</a>}
-              </Reveal>
+              </article>
             ))}
-            <Reveal className="city-card city-card--soon" delay={0.24}>
-              <span className="city-card__plus" aria-hidden="true">+</span>
-              <span className="city-card__country">Coming soon</span>
-              <h3>{c.cities.comingSoon.title}</h3>
-              <p>{c.cities.comingSoon.text}</p>
-            </Reveal>
-          </div>
+          </Reveal>
+          <Reveal className="next-stop">
+            <h3>{c.cities.comingSoon.title}</h3>
+            <p>{c.cities.comingSoon.text}</p>
+          </Reveal>
         </div>
       </section>
 

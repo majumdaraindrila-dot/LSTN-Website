@@ -8,8 +8,7 @@
  */
 
 const TILT_SELECTOR = [
-  '.card', '.region-card2', '.tribe__item', '.city-card', '.image-card', '.donut2',
-  '.compare-card', '.person', '.topic', '.audience-card', '.eco__panel', '.mv-panel', '.quote-card',
+  '.show__stage', '.feature__media', '.person__photo', '.gallery__item',
 ].join(',')
 const MAX_TILT = 6 // degrees
 
@@ -52,6 +51,14 @@ export function initMotion() {
   onScroll()
 
   if (reduce || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+
+  // Home hero: photo and lines shift slightly with the mouse
+  document.addEventListener('pointermove', (e) => {
+    const hero = e.target.closest?.('.hero, .page-hero--image')
+    if (!hero) return
+    hero.style.setProperty('--mx', (e.clientX / window.innerWidth - 0.5).toFixed(3))
+    hero.style.setProperty('--my', (e.clientY / window.innerHeight - 0.5).toFixed(3))
+  }, { passive: true })
 
   // 2. 3D tilt via event delegation (works for elements added later, e.g. after navigation)
   let active = null

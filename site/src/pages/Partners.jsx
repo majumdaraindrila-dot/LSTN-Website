@@ -5,7 +5,7 @@ import { testimonials, pastSponsors, cities } from '../content/shared'
 import PageHero from '../components/ui/PageHero'
 import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
-import Icon from '../components/ui/Icon'
+import Showcase from '../components/ui/Showcase'
 import Backdrop from '../components/ui/Backdrop'
 import { LogoWall } from '../components/ui/LogoWall'
 import { TestimonialCarousel } from '../components/ui/Testimonials'
@@ -38,15 +38,7 @@ export default function Partners() {
         <Backdrop src="/images/photos/events/backdrop-table-discussion.webp" tone="light" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.benefits.eyebrow} title={<span id="ben-title">{c.benefits.title}</span>} text={c.benefits.text} layout="split" />
-          <div className="grid grid--4">
-            {c.benefits.items.map((b, i) => (
-              <Reveal key={b.title} className="card card--hover" delay={i * 0.06}>
-                <span className="icon-badge icon-badge--lg"><Icon name={b.icon} /></span>
-                <h3>{b.title}</h3>
-                <p>{b.text}</p>
-              </Reveal>
-            ))}
-          </div>
+          <Showcase items={c.benefits.items} flip />
           <Reveal className="journey-note">
             <span className="journey-note__icon" aria-hidden="true"><Compass /></span>
             <p>{c.benefits.journey}</p>
@@ -59,31 +51,28 @@ export default function Partners() {
         <Backdrop src="/images/photos/events/bd-pairs-room.webp" tone="light" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.sponsorship.eyebrow} title={<span id="spons-title">{c.sponsorship.title}</span>} text={c.sponsorship.text} layout="split" />
-          <div className="grid grid--3">
-            {c.sponsorship.regions.map((r, i) => {
+          <ul className="hub-rows">
+            {c.sponsorship.regions.map((r) => {
               const deck = links.sponsorshipDecks[r.key]
               const img = REGION_IMAGES[r.key]
               return (
-                <Reveal key={r.key} className="region-card2" delay={i * 0.08}>
-                  <div className="region-card2__media">
-                    <img src={img.image} alt="" loading="lazy" style={img.imagePosition ? { objectPosition: img.imagePosition } : undefined} />
-                    <span className="city-card__country">{r.country}</span>
+                <Reveal as="li" key={r.key}>
+                  <div className="hub-rows__media">
+                    <img src={img.image} alt="" loading="lazy" />
                     {img.credit && <a className="photo-credit photo-credit--corner" href={img.credit.href} target="_blank" rel="noopener noreferrer">{img.credit.text}</a>}
                   </div>
-                  <div className="region-card2__body">
-                    <h3>{r.title}</h3>
-                    <p>{r.text}</p>
-                    {deck && (
-                      <a className="btn btn--dark btn--sm" href={deck} target="_blank" rel="noopener noreferrer">
-                        {r.deckLabel} <ArrowUpRight aria-hidden="true" />
-                        <span className="visually-hidden"> (opens in a new tab)</span>
-                      </a>
-                    )}
-                  </div>
+                  <div className="hub-rows__name"><h3>{r.title}</h3><span>{r.country}</span></div>
+                  <p>{r.text}</p>
+                  {deck && (
+                    <a className="btn btn--more" href={deck} target="_blank" rel="noopener noreferrer">
+                      {r.deckLabel} <ArrowUpRight aria-hidden="true" />
+                      <span className="visually-hidden"> (opens in a new tab)</span>
+                    </a>
+                  )}
                 </Reveal>
               )
             })}
-          </div>
+          </ul>
         </div>
       </section>
 

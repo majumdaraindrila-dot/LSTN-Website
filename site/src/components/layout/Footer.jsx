@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Mail, Newspaper, ArrowUpRight } from 'lucide-react'
+import { Mail, ArrowUpRight } from 'lucide-react'
 import Logo from '../ui/Logo'
 import { LinkedInIcon, CircleIcon } from '../ui/Icon'
 import { footer, links, site } from '../../content/site'
@@ -10,14 +10,14 @@ export default function Footer() {
   const year = new Date().getFullYear()
   return (
     <footer className="site-footer">
+      <img className="footer-art" src="/images/textures/protein-color.webp" alt="" aria-hidden="true" loading="lazy" />
       <div className="container">
         <div className="newsletter-band">
-          <span className="newsletter-band__icon" aria-hidden="true"><Newspaper /></span>
           <div className="newsletter-band__text">
             <h2>The LSTN newsletter</h2>
             <p>Event invites and community news from every hub, straight to your inbox.</p>
           </div>
-          <a className="btn btn--primary" href={links.newsletter} {...ext}>
+          <a className="btn btn--arrow btn--primary btn--xl" href={links.newsletter} {...ext}>
             Subscribe <ArrowUpRight aria-hidden="true" />
             <span className="visually-hidden"> (opens in a new tab)</span>
           </a>

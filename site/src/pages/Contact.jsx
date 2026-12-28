@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Mail, Newspaper, ArrowUpRight } from 'lucide-react'
+import { Mail, Newspaper, ArrowUpRight, Check } from 'lucide-react'
 import { contact as c } from '../content/pages'
 import { links, site } from '../content/site'
 import PageHero from '../components/ui/PageHero'
 import Reveal from '../components/ui/Reveal'
 import Backdrop from '../components/ui/Backdrop'
-import Icon, { LinkedInIcon, CircleIcon } from '../components/ui/Icon'
+import { LinkedInIcon, CircleIcon } from '../components/ui/Icon'
 import ContactForm from '../components/sections/ContactForm'
 
 const TOPICS = ['general', 'partnerships', 'community', 'events', 'careers']
@@ -40,21 +40,22 @@ export default function Contact() {
       <section id="contact-form" className="section section--light" aria-label="Contact form and details">
         <Backdrop src="/images/photos/events/roundtable-women.webp" tone="light" position="center 35%" />
         <div className="container">
+          <Reveal className="ask" role="group" aria-labelledby="types-title">
+            <h2 id="types-title">{c.types.title}</h2>
+            <p className="lead">{c.types.text}</p>
+            <div className="ask__panels">
+              {c.types.cards.map((card) => (
+                <button key={card.topic} type="button" aria-pressed={topic === card.topic} onClick={() => pick(card.topic)}>
+                  <img src={card.image} alt="" loading="lazy" />
+                  <span className="ask__label"><strong>{card.title}</strong><small>{card.text}</small></span>
+                  <span className="ask__check" aria-hidden="true"><Check /></span>
+                </button>
+              ))}
+            </div>
+          </Reveal>
           <div className="contact-v2">
-            {/* Left: topic picker + form */}
+            {/* Left: form */}
             <div>
-              <Reveal className="topic-picker" role="group" aria-labelledby="types-title">
-                <h2 id="types-title" className="topic-picker__title">{c.types.title}</h2>
-                <p className="topic-picker__text">{c.types.text}</p>
-                <div className="topic-picker__chips">
-                  {c.types.cards.map((card) => (
-                    <button key={card.topic} type="button" className="topic-chip" aria-pressed={topic === card.topic} onClick={() => pick(card.topic)}>
-                      <Icon name={card.icon} />
-                      <span><strong>{card.title}</strong><small>{card.text}</small></span>
-                    </button>
-                  ))}
-                </div>
-              </Reveal>
               <Reveal delay={0.05}>
                 <ContactForm topic={topic} onTopicChange={setTopic} />
               </Reveal>
@@ -63,7 +64,6 @@ export default function Contact() {
             {/* Right: direct contact panel */}
             <div>
             <Reveal as="aside" className="contact-panel" delay={0.1} aria-labelledby="social-title">
-              <img className="contact-panel__art" src="/images/textures/protein-cluster.webp" alt="" aria-hidden="true" loading="lazy" />
               <h2 id="social-title">{c.social.title}</h2>
               <p className="contact-panel__text">{c.social.text}</p>
 

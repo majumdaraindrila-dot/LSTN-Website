@@ -5,6 +5,7 @@ import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
 import Backdrop from '../components/ui/Backdrop'
 import Cta from '../components/ui/Cta'
+import Points from '../components/ui/Points'
 import Icon from '../components/ui/Icon'
 
 function Benefits({ items }) {
@@ -20,17 +21,17 @@ function Benefits({ items }) {
   )
 }
 
-/* Visual for the "Hiring?" card: a mini shortlist with match scores */
+/* Visual for the "Hiring?" card: a mini shortlist (illustration) */
 function ShortlistVisual() {
-  const rows = [['Senior Data Scientist', 96], ['Clinical Ops Lead', 91], ['ML Engineer, Biotech', 88]]
+  const rows = ['Senior Data Scientist', 'Clinical Ops Lead', 'ML Engineer, Biotech']
   return (
     <div className="cta-visual cta-visual--shortlist" aria-hidden="true">
       <span className="cta-visual__tag"><Sparkles /> Your shortlist</span>
-      {rows.map(([role, pct], i) => (
+      {rows.map((role, i) => (
         <div key={role} className="shortlist-row" style={{ '--i': i }}>
           <span className="shortlist-row__avatar"><UserRound /></span>
           <span className="shortlist-row__role">{role}</span>
-          <span className="shortlist-row__match">{pct}% match</span>
+          <span className="shortlist-row__match"><Check /> Introduced</span>
         </div>
       ))}
     </div>
@@ -126,23 +127,16 @@ export default function Careers() {
         <Backdrop src="/images/photos/events/circle-community-talk.webp" tone="dark" side="left" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.resources.eyebrow} title={<span id="res-title">{c.resources.title}</span>} text={c.resources.text} layout="center" />
-          <div className="grid grid--3">
-            {c.resources.items.map((r, i) => (
-              <Reveal key={r.title} className="card card--dark center" delay={i * 0.08} style={{ alignItems: 'center' }}>
-                <span className="icon-badge icon-badge--lg"><Icon name={r.icon} /></span>
-                <h3>{r.title}</h3>
-                <p>{r.text}</p>
-              </Reveal>
-            ))}
-          </div>
+          <Points items={c.resources.items} />
         </div>
       </section>
 
       {/* Final: one CTA per audience */}
-      <section className="section section--light section--tight" aria-labelledby="final-title">
+      <section className="section section--light section--flush" aria-labelledby="final-title">
         <Backdrop src="/images/photos/events/speed-networking-focus.webp" tone="light" side="full" position="center 40%" />
         <div className="container">
           <Reveal><h2 id="final-title" className="center" style={{ maxWidth: '20ch', marginInline: 'auto', marginBottom: '2.5rem', fontSize: 'var(--fs-2xl)' }}>{c.finalCta.title}</h2></Reveal>
+        </div>
           <div className="dual-cta">
             <Reveal className="dual-cta__panel dual-cta__panel--dark">
               <ShortlistVisual />
@@ -157,7 +151,6 @@ export default function Careers() {
               <Cta cta={c.finalCta.professionals.cta} variant="dark" />
             </Reveal>
           </div>
-        </div>
       </section>
     </>
   )

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
+import CompanyMark from './CompanyMark'
 
 export function QuoteCard({ t }) {
   return (
@@ -11,6 +12,7 @@ export function QuoteCard({ t }) {
           <strong>{t.name}</strong>
           <span>{t.role}</span>
         </div>
+        <CompanyMark company={t.company} />
       </figcaption>
     </figure>
   )
@@ -71,6 +73,7 @@ export function TestimonialCarousel({ items, label = 'Testimonials' }) {
                   <figcaption className="carousel__author" style={{ display: 'block' }}>
                     <strong>{t.name}</strong>
                     <span>{t.role}</span>
+                    <CompanyMark company={t.company} />
                   </figcaption>
                 </div>
               </figure>

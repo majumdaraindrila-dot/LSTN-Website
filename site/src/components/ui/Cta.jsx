@@ -17,7 +17,7 @@ export function resolveHref(href) {
 export default function Cta({ cta, variant = 'primary', size, className = '', icon = true, children, ...rest }) {
   if (!cta) return null
   const label = children ?? cta.label
-  const cls = variant === 'link' ? `link-arrow ${className}` : `btn btn--${variant} ${size ? `btn--${size}` : ''} ${className}`
+  const cls = variant === 'link' ? `btn btn--more ${className}` : `btn btn--arrow btn--${variant} ${size ? `btn--${size}` : ''} ${className}`
   if (cta.to) {
     return (
       <Link to={cta.to} className={cls.trim()} {...rest}>
