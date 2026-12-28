@@ -74,10 +74,17 @@ export default function Community() {
             {c.tribe.pillars.map((p, i) => {
               const I = TRIBE_ICONS[i]
               return (
-                <li key={p.title} className="tribe__item">
-                  <span className="tribe__icon" aria-hidden="true"><I /></span>
-                  <h3>{p.title}</h3>
-                  <p>{p.text}</p>
+                <li key={p.title} className="orb" style={{ '--i': i }}>
+                  <div className="orb__pop">
+                    <div className="orb__float">
+                      <span className="orb__ball" aria-hidden="true" />
+                      <div className="orb__text">
+                        <span className="orb__icon" aria-hidden="true"><I /></span>
+                        <h3>{p.title}</h3>
+                        <p>{p.text}</p>
+                      </div>
+                    </div>
+                  </div>
                 </li>
               )
             })}

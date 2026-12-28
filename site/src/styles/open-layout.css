@@ -333,23 +333,43 @@
   .next-stop { grid-template-columns: 1fr; }
 }
 
-/* ---------- Community: tribe as linked circles ---------- */
-.tribe { grid-template-columns: repeat(5, 1fr); gap: 0; margin-inline: -1.5rem; }
-.tribe__item, .tribe__item:nth-child(odd) { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; aspect-ratio: 1; margin-inline: -4%; padding: 2.2rem; border: 0; border-radius: 50%; mix-blend-mode: multiply; background: #ecdcf7; color: var(--aubergine-700); }
-.tribe__item:nth-child(even) { background: #dcfbab; transform: translateY(3.5rem); }
-.tribe__item:nth-child(3) { background: #ffd3fb; }
-.tribe__item:hover { box-shadow: none; }
-.tribe__item p, .tribe__item:nth-child(odd) p { color: var(--aubergine-700); font-size: 0.94rem; line-height: 1.4; }
-.tribe__icon, .tribe__item:nth-child(odd) .tribe__icon { background: none; color: var(--aubergine-700); width: auto; height: auto; margin-bottom: 0.5rem; }
-.tribe__icon svg { width: 34px; height: 34px; stroke-width: 1.6; }
-.tribe { padding-bottom: 3.5rem; }
-.js .reveal .tribe > li, .js .tribe.reveal > li { opacity: 1; }
+/* ---------- Community: the tribe as 3D spheres, bonded, popping out one by one ---------- */
+.tribe { grid-template-columns: repeat(5, 1fr); gap: 0; margin-inline: -1.5rem; padding: 1rem 0 7rem; }
+.js .tribe.reveal > li { opacity: 1; transform: none; }
+.orb { position: relative; perspective: 900px; aspect-ratio: 1; padding: 3.2%; --c1: #f7edff; --c2: #d3bee4; --c3: #a883c6; }
+.orb:nth-child(even) { top: 5.5rem; --c1: #efffd5; --c2: #c7ff6d; --c3: #8fdc12; }
+.orb:nth-child(3) { --c1: #fff2fe; --c2: #ffc4fa; --c3: #ec7be2; }
+.orb:not(:last-child)::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; width: 106%; height: 24px; margin-top: -12px; transform-origin: 0 50%; transform: rotate(18.5deg); background: linear-gradient(180deg, #d3bee4 12%, var(--aubergine-600) 45%, var(--aubergine-900)); }
+.orb:nth-child(even):not(:last-child)::before { transform: rotate(-18.5deg); }
+.tribe { position: relative; isolation: isolate; }
+.orb__pop, .orb__float { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.js .orb__pop { opacity: 0; }
+.js .is-visible .orb__pop { animation: orb-in 1.2s cubic-bezier(0.2, 1.3, 0.4, 1) calc(var(--i) * 0.16s) both, orb-wave 9s ease-in-out calc(2.2s + var(--i) * 1.8s) infinite; }
+@keyframes orb-in { from { opacity: 0; transform: translateZ(-1400px) rotateY(-50deg); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes orb-wave { 0%, 24%, 100% { transform: none; } 12% { transform: translateZ(120px); } }
+.orb__float { animation: orb-bob 4.6s ease-in-out calc(var(--i) * -1.1s) infinite alternate; transition: transform 0.5s var(--ease); }
+@keyframes orb-bob { from { translate: 0 -6px; } to { translate: 0 7px; } }
+.orb__float.is-tilting { box-shadow: none; }
+.orb__float.is-tilting::before { display: none; }
+.orb__ball { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 38% 30%, var(--c1) 0 18%, var(--c2) 62%, var(--c3) 92%); box-shadow: inset -12px -18px 34px rgba(50, 27, 69, 0.34), inset 8px 10px 18px rgba(255, 255, 255, 0.85), 0 40px 46px -18px rgba(22, 11, 32, 0.55), 0 14px 18px -8px rgba(22, 11, 32, 0.3); transition: scale 0.6s var(--ease); }
+.orb__ball::before { content: ''; position: absolute; left: 17%; top: 5%; width: 44%; height: 20%; border-radius: 50%; rotate: -20deg; background: radial-gradient(ellipse, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 70%); }
+.orb__ball::after { content: ''; position: absolute; right: 13%; bottom: 7%; width: 40%; height: 15%; border-radius: 50%; rotate: -32deg; background: radial-gradient(ellipse, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 70%); }
+.orb:hover .orb__ball { scale: 1.07; }
+.orb__text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 13%; text-align: center; color: var(--aubergine-900); transform: translateZ(36px); }
+.orb__text h3 { margin: 0.55rem 0 0.25rem; font-size: 1.3rem; color: inherit; }
+.orb__text p { margin: 0; font-size: 0.92rem; line-height: 1.35; color: inherit; }
+.orb__icon { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #8c5fd0, var(--aubergine-700) 58%, var(--aubergine-900)); color: var(--lime-500); box-shadow: inset 2px 3px 5px rgba(255, 255, 255, 0.45), 0 9px 12px -3px rgba(22, 11, 32, 0.55); transform: translateZ(30px); }
+.orb__icon svg { width: 27px; height: 27px; }
 @media (max-width: 1100px) {
-  .tribe { display: flex; flex-direction: column; margin: 0; padding: 0; }
-  .tribe__item, .tribe__item:nth-child(odd) { width: min(74%, 300px); margin: -1.4rem 0 0; transform: none; }
-  .tribe__item:nth-child(even) { align-self: flex-end; margin-top: -5.5rem; transform: none; }
-  .tribe__item:nth-child(odd):not(:first-child) { margin-top: -5.5rem; }
+  .tribe { display: flex; flex-direction: column; max-width: 410px; margin-inline: auto; padding: 0 0 1.5rem; }
+  .orb, .orb:nth-child(even) { top: 0; width: 66%; padding: 0; }
+  .orb + .orb { margin-top: -5%; }
+  .orb:nth-child(even) { align-self: flex-end; }
+  .orb:not(:last-child)::before { transform: rotate(60.9deg); }
+  .orb:nth-child(even):not(:last-child)::before { transform: rotate(119.1deg); }
+  .orb__text { padding: 0 11%; }
 }
+@media (prefers-reduced-motion: reduce) { .js .orb__pop, .js .is-visible .orb__pop { opacity: 1; animation: none; } .orb__float { animation: none; } }
 
 /* ---------- 3D photo stack ---------- */
 .proof-split .stat__value { font-size: clamp(4.5rem, 2rem + 9vw, 9.5rem); }
@@ -488,7 +508,6 @@ section:has(> .backdrop--light) { --ink-soft: #3c2a52; }
   .js .hubline.reveal li::before, .js .hubline.reveal li > * { transform: none; opacity: 1; }
   .js .points--line:not(.is-visible)::before { transform: none; }
 }
-@media (max-width: 1100px) { .tribe { max-width: 440px; margin-inline: auto; } }
 @media (max-width: 1024px) { .eco__arrow { margin-block: 1.75rem; } }
 @media (min-width: 761px) and (max-width: 1100px) { .newsletter-band { max-width: 380px; } }
 
