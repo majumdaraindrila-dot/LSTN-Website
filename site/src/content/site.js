@@ -96,7 +96,7 @@ export const footer = {
     { label: 'Contact', to: '/contact' },
   ],
   connect: [
-    { label: 'Global Community / Circle', href: links.circle },
+    { label: 'Global Community', href: links.circle },
     { label: 'LinkedIn Germany', href: links.linkedinGermany },
     { label: 'LinkedIn Switzerland', href: links.linkedinSwitzerland },
   ],
