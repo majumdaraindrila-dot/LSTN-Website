@@ -46,9 +46,11 @@ export default function Contact() {
             <div className="ask__panels">
               {c.types.cards.map((card) => (
                 <button key={card.topic} type="button" aria-pressed={topic === card.topic} onClick={() => pick(card.topic)}>
-                  <img src={card.image} alt="" loading="lazy" />
+                  <span className="ask__photo">
+                    <img src={card.image} alt="" loading="lazy" />
+                    <span className="ask__check" aria-hidden="true"><Check /></span>
+                  </span>
                   <span className="ask__label"><strong>{card.title}</strong><small>{card.text}</small></span>
-                  <span className="ask__check" aria-hidden="true"><Check /></span>
                 </button>
               ))}
             </div>
@@ -84,9 +86,6 @@ export default function Contact() {
                   </li>
                 ))}
               </ul>
-            </Reveal>
-            <Reveal className="media contact-photo" delay={0.15}>
-              <img src="/images/photos/events/community-laughing.webp" alt="Members sharing a laugh at one of our events" loading="lazy" />
             </Reveal>
             </div>
           </div>

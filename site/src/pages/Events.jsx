@@ -9,6 +9,7 @@ import Points from '../components/ui/Points'
 import TopicFlow from '../components/ui/TopicFlow'
 import CompanyMark from '../components/ui/CompanyMark'
 import Backdrop from '../components/ui/Backdrop'
+import CityCredits from '../components/ui/CityCredits'
 import { TestimonialCarousel } from '../components/ui/Testimonials'
 import CtaBand from '../components/ui/CtaBand'
 
@@ -79,7 +80,6 @@ export default function Events() {
                   <h3>{city.city}</h3>
                   <span className="skyline__country">{city.country}</span>
                   <p>{city.text}</p>
-                  {city.credit && <a className="photo-credit" href={city.credit.href} target="_blank" rel="noopener noreferrer">{city.credit.text}</a>}
                 </div>
               </article>
             ))}
@@ -88,6 +88,7 @@ export default function Events() {
             <h3>{c.cities.comingSoon.title}</h3>
             <p>{c.cities.comingSoon.text}</p>
           </Reveal>
+          <CityCredits />
         </div>
       </section>
 

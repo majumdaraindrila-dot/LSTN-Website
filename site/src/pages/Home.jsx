@@ -7,7 +7,7 @@ import SectionHead from '../components/ui/SectionHead'
 import StatCounter from '../components/ui/StatCounter'
 import Backdrop from '../components/ui/Backdrop'
 import { LogoMarquee } from '../components/ui/LogoWall'
-import { QuoteCard } from '../components/ui/Testimonials'
+import { TestimonialCarousel } from '../components/ui/Testimonials'
 import CtaBand from '../components/ui/CtaBand'
 import Showcase from '../components/ui/Showcase'
 import HubLine from '../components/ui/HubLine'
@@ -121,11 +121,7 @@ export default function Home() {
         <Backdrop src="/images/photos/events/bd-women-roundtable.webp" tone="light" side="left" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.outcomes.eyebrow} title={<span id="outcomes-title">{c.outcomes.title}</span>} text={c.outcomes.text} layout="split" />
-          <div className="quote-trio">
-            {[testimonials.dennis, testimonials.julian, testimonials.rizgar].map((t, i) => (
-              <Reveal key={t.name} delay={i * 0.08}><QuoteCard t={t} /></Reveal>
-            ))}
-          </div>
+          <Reveal><TestimonialCarousel items={[testimonials.dennis, testimonials.julian, testimonials.rizgar]} label="Member outcomes" /></Reveal>
         </div>
       </section>
 

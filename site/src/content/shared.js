@@ -150,14 +150,15 @@ export const pastSponsors = [
   sp('frontwell-solutions', 'FrontWell Solutions', true),
 ]
 
-/** Six pillars of "Community as Infrastructure". `icon` names map to components/ui/Icon.jsx; `to` makes the card a link. */
+/** Six pillars of "Community as Infrastructure". `icon` names map to components/ui/Icon.jsx; `to` makes the card a link.
+ * Each has a photo (`image`) or an animated visual (`art`: orbit, protein, transit, match). */
 export const pillars = [
   { icon: 'events', title: 'Events & Networking', image: '/images/photos/events/speed-networking-pairs.webp', text: 'Get matched with the right people in person, and learn from experts at curated roundtables.', to: '/events' },
-  { icon: 'platform', title: 'Online Community', image: '/images/photos/events/community-laughing.webp', text: 'One shared space across all hubs to ask questions, find mentors and keep relationships going.', to: '/community' },
+  { icon: 'platform', title: 'Online Community', art: 'orbit', text: 'One shared space across all hubs to ask questions, find mentors and keep relationships going.', to: '/community' },
   { icon: 'career', title: 'Career Advancement', image: '/images/photos/events/careers-conversation.webp', text: 'Navigate your next career move or, if you’re hiring, find specialist talent through people who know the field.', to: '/careers' },
-  { icon: 'data', title: 'Data & Intelligence', image: '/images/photos/events/roundtable-insights.webp', text: 'Your participation helps us surface the people and opportunities most relevant to you.' },
+  { icon: 'data', title: 'Data & Intelligence', art: 'protein', text: 'Your participation helps us surface the people and opportunities most relevant to you.' },
   { icon: 'venture', title: 'Venture Building', image: '/images/photos/events/roundtable-company-table.webp', text: 'Meet the co-founders, advisors and investors you need to start and scale a company.' },
-  { icon: 'cities', title: 'Multi-City Collaboration', image: '/images/photos/events/open-networking.webp', text: 'Tap into peers across Berlin, Rhein-Main-Neckar and Basel–Zürich, not just your own city.' },
+  { icon: 'cities', title: 'Multi-City Collaboration', art: 'transit', text: 'Tap into peers across Berlin, Rhein-Main-Neckar and Basel–Zürich, not just your own city.' },
 ]
 
 export const verticals = ['Biotech', 'Pharma', 'Digital Health', 'MedTech', 'AI']
@@ -174,14 +175,14 @@ export const cities = [
     country: 'Germany',
     text: 'Key pharma, biotech, industrial innovation and drug development, with physical AI and robotics.',
     image: '/images/photos/frankfurt.webp', // Frankfurt skyline (Wikimedia Commons)
-    credit: { text: 'Photo: Nicolas Scheuer, CC BY-SA 2.5 (color-edited)', href: 'https://commons.wikimedia.org/wiki/File:Skyline_Frankfurt_am_Main.jpg' },
+    credit: { text: 'Nicolas Scheuer (CC BY-SA 2.5)', href: 'https://commons.wikimedia.org/wiki/File:Skyline_Frankfurt_am_Main.jpg' },
   },
   {
     city: 'Basel–Zürich',
     country: 'Switzerland',
     text: 'A global pharma and biotech center with deep pockets of capital and deep tech.',
     image: '/images/photos/basel.webp', // Rhine in Basel (Wikimedia Commons)
-    credit: { text: 'Photo: Norbert Aepli, CC BY 4.0 (color-edited)', href: 'https://commons.wikimedia.org/wiki/File:2015-10-04_Basel_0204.JPG' },
+    credit: { text: 'Norbert Aepli (CC BY 4.0)', href: 'https://commons.wikimedia.org/wiki/File:2015-10-04_Basel_0204.JPG' },
   },
 ]
 

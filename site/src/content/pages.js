@@ -382,10 +382,11 @@ export const partners = {
     items: [
       { icon: 'visibility', title: 'Brand visibility', image: '/images/photos/events/host-lstn-banner.webp', text: 'Be seen before, during and after each event, online and offline.' },
       { icon: 'leadership', title: 'Thought leadership', image: '/images/photos/events/roundtable-insights.webp', text: 'Host an expert-led roundtable on the topic you want to own.' },
-      { icon: 'match', title: 'Meet the right people', image: '/images/photos/events/speed-networking-pairs.webp', text: 'Connect with leaders, experts and innovators in your field.' },
+      { icon: 'match', title: 'Meet the right people', art: 'match', text: 'Connect with leaders, experts and innovators in your field.' },
       { icon: 'bizdev', title: 'New opportunities', image: '/images/photos/events/business-handshake.webp', text: 'Conversations that open doors to collaborations and projects.' },
     ],
-    journey: 'Start as a sponsor. If we’re a good fit, we take you on the journey with us as a long-term partner.',
+    // One sentence in three steps, shown as stops on a line
+    journey: ['Start as a sponsor.', 'If we’re a good fit,', 'we take you on the journey with us as a long-term partner.'],
   },
   sponsorship: {
     eyebrow: 'Sponsorship by region',
@@ -424,10 +425,10 @@ export const contact = {
     title: 'How can we help?',
     text: 'Pick a topic so your message reaches the right person.',
     cards: [
-      { icon: 'mail', title: 'General', image: '/images/photos/events/two-people-table-talk.webp', text: 'Anything else on your mind.', topic: 'general' },
-      { icon: 'bizdev', title: 'Partnerships', image: '/images/photos/events/business-handshake.webp', text: 'Sponsorship and partnerships.', topic: 'partnerships' },
-      { icon: 'connections', title: 'Community', image: '/images/photos/events/community-laughing.webp', text: 'Hubs, membership, volunteering.', topic: 'community' },
-      { icon: 'events', title: 'Careers & Events', image: '/images/photos/events/mentor-conversation.webp', text: 'Hiring, or event questions.', topic: 'careers' },
+      { icon: 'mail', title: 'General', image: '/images/photos/topics/general.webp', text: 'Anything else on your mind.', topic: 'general' },
+      { icon: 'bizdev', title: 'Partnerships', image: '/images/photos/topics/partnerships.webp', text: 'Sponsorship and partnerships.', topic: 'partnerships' },
+      { icon: 'connections', title: 'Community', image: '/images/photos/topics/community.webp', text: 'Hubs, membership, volunteering.', topic: 'community' },
+      { icon: 'events', title: 'Careers & Events', image: '/images/photos/topics/careers.webp', text: 'Hiring, or event questions.', topic: 'careers' },
     ],
   },
   form: {

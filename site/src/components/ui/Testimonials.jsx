@@ -2,23 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import CompanyMark from './CompanyMark'
 
-export function QuoteCard({ t }) {
-  return (
-    <figure className="quote-card" style={{ margin: 0 }}>
-      <blockquote>{t.quote}</blockquote>
-      <figcaption>
-        {t.image && <img src={t.image} alt="" loading="lazy" width="52" height="52" />}
-        <div>
-          <strong>{t.name}</strong>
-          <span>{t.role}</span>
-        </div>
-        <CompanyMark company={t.company} />
-      </figcaption>
-    </figure>
-  )
-}
-
-/** Accessible testimonial carousel: arrow buttons, dots, keyboard arrows, swipe. No autoplay. */
+/** Accessible testimonial carousel: arrow buttons, faces to click, keyboard arrows, swipe. No autoplay. */
 export function TestimonialCarousel({ items, label = 'Testimonials' }) {
   const [index, setIndex] = useState(0)
   const count = items.length
@@ -82,9 +66,11 @@ export function TestimonialCarousel({ items, label = 'Testimonials' }) {
         </div>
       </div>
       <div className="carousel__controls">
-        <div className="carousel__dots">
+        <div className="carousel__faces">
           {items.map((t, i) => (
-            <button key={t.name} type="button" className="carousel__dot" aria-label={`Show testimonial from ${t.name}`} aria-current={i === index} onClick={() => go(i)} />
+            <button key={t.name} type="button" className="carousel__face" aria-label={`Show testimonial from ${t.name}`} aria-current={i === index} onClick={() => go(i)}>
+              <img src={t.image} alt="" loading="lazy" />
+            </button>
           ))}
         </div>
         <div className="carousel__arrows">

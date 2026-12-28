@@ -1,4 +1,4 @@
-import { ArrowUpRight, Compass } from 'lucide-react'
+import { ArrowUpRight, Handshake, Rocket, Sprout } from 'lucide-react'
 import { partners as c } from '../content/pages'
 import { links } from '../content/site'
 import { testimonials, pastSponsors, cities } from '../content/shared'
@@ -8,12 +8,15 @@ import Reveal from '../components/ui/Reveal'
 import Showcase from '../components/ui/Showcase'
 import Backdrop from '../components/ui/Backdrop'
 import { LogoWall } from '../components/ui/LogoWall'
+import CityCredits from '../components/ui/CityCredits'
 import { TestimonialCarousel } from '../components/ui/Testimonials'
 import CtaBand from '../components/ui/CtaBand'
 import CompositionChart from '../components/graphics/CompositionChart'
 
 // Region cards reuse the hub images from the Events page
 const REGION_IMAGES = { berlin: cities[0], frankfurt: cities[1], basel: cities[2] }
+
+const JOURNEY_ICONS = [Sprout, Handshake, Rocket]
 
 export default function Partners() {
   return (
@@ -39,9 +42,11 @@ export default function Partners() {
         <div className="container">
           <SectionHead eyebrow={c.benefits.eyebrow} title={<span id="ben-title">{c.benefits.title}</span>} text={c.benefits.text} layout="split" />
           <Showcase items={c.benefits.items} flip />
-          <Reveal className="journey-note">
-            <span className="journey-note__icon" aria-hidden="true"><Compass /></span>
-            <p>{c.benefits.journey}</p>
+          <Reveal as="p" className="journey">
+            {c.benefits.journey.map((step, i) => {
+              const Icon = JOURNEY_ICONS[i]
+              return <span key={step} className="journey__step"><i aria-hidden="true"><Icon /></i>{step} </span>
+            })}
           </Reveal>
         </div>
       </section>
@@ -59,7 +64,6 @@ export default function Partners() {
                 <Reveal as="li" key={r.key}>
                   <div className="hub-rows__media">
                     <img src={img.image} alt="" loading="lazy" />
-                    {img.credit && <a className="photo-credit photo-credit--corner" href={img.credit.href} target="_blank" rel="noopener noreferrer">{img.credit.text}</a>}
                   </div>
                   <div className="hub-rows__name"><h3>{r.title}</h3><span>{r.country}</span></div>
                   <p>{r.text}</p>
@@ -73,6 +77,7 @@ export default function Partners() {
               )
             })}
           </ul>
+          <CityCredits />
         </div>
       </section>
 

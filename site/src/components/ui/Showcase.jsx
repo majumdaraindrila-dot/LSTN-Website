@@ -2,20 +2,21 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Plus } from 'lucide-react'
 import Reveal from './Reveal'
+import StageArt from '../graphics/StageArt'
 
 /**
- * Large interactive list beside one changing photo.
- * Hover, focus or tap a row to open it. items: [{ title, text, image, to? }]
+ * Large interactive list beside one changing photo or animated visual.
+ * Hover, focus or tap a row to open it. items: [{ title, text, image | art, to? }]
  */
 export default function Showcase({ items, flip = false }) {
   const [active, setActive] = useState(0)
   return (
     <Reveal className={`show ${flip ? 'show--flip' : ''}`}>
       <div className="show__stage" aria-hidden="true">
-        {items.map((it, i) => (
-          <img key={it.title} src={it.image} alt="" loading="lazy" className={i === active ? 'is-active' : ''} />
+        {items.map((it, i) => (it.art
+          ? <StageArt key={it.title} kind={it.art} className={i === active ? 'is-active' : ''} />
+          : <img key={it.title} src={it.image} alt="" loading="lazy" className={i === active ? 'is-active' : ''} />
         ))}
-        <span className="show__count">{String(active + 1).padStart(2, '0')}<i>/{String(items.length).padStart(2, '0')}</i></span>
       </div>
       <ul className="show__list">
         {items.map((it, i) => (
@@ -27,7 +28,9 @@ export default function Showcase({ items, flip = false }) {
             </h3>
             <div className="show__body">
               <div>
-                <img className="show__inline" src={it.image} alt="" loading="lazy" />
+                {it.art
+                  ? <StageArt kind={it.art} className="show__inline" />
+                  : <img className="show__inline" src={it.image} alt="" loading="lazy" />}
                 <p>{it.text}</p>
                 {it.to && <Link to={it.to} className="btn btn--more btn--sm">{it.cta || 'Explore'}<span className="visually-hidden">: {it.title}</span> <ArrowRight aria-hidden="true" /></Link>}
               </div>

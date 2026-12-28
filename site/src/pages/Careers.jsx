@@ -65,20 +65,19 @@ export default function Careers() {
         <Backdrop src="/images/photos/events/bd-table-laptop.webp" tone="light" side="right" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.why.eyebrow} title={<span id="why-title">{c.why.title}</span>} text={c.why.text} layout="split" />
-          <div className="compare-duo">
+          <div className="versus">
             {c.why.audiences.map((aud, i) => (
-              <Reveal key={aud.title} className="compare-card" delay={i * 0.1}>
-                <h3 className="compare-card__title">{aud.title}</h3>
-                <div className="compare-card__cols">
-                  <div className="compare-card__col compare-card__col--lstn">
-                    <span className="compare-card__label">With our community</span>
-                    <ul>{aud.community.map((t) => <li key={t}><Check aria-hidden="true" />{t}</li>)}</ul>
-                  </div>
-                  <div className="compare-card__col">
-                    <span className="compare-card__label">The usual way</span>
-                    <ul>{aud.traditional.map((t) => <li key={t}><Minus aria-hidden="true" />{t}</li>)}</ul>
-                  </div>
-                </div>
+              <Reveal key={aud.title} className="versus__card" delay={i * 0.1}>
+                <h3>{aud.title}</h3>
+                <ul>
+                  {aud.community.map((t, n) => (
+                    <li key={t}>
+                      <span className="versus__old"><Minus aria-hidden="true" /><span className="visually-hidden">The usual way: </span>{aud.traditional[n]}</span>
+                      <strong><Check aria-hidden="true" /><span className="visually-hidden">With our community: </span>{t}</strong>
+                    </li>
+                  ))}
+                </ul>
+                <p className="versus__key" aria-hidden="true"><span><Minus />The usual way</span><span><Check />With our community</span></p>
               </Reveal>
             ))}
           </div>
