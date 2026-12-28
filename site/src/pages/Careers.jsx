@@ -1,7 +1,8 @@
-import { Check, Minus, UserRound, Building2, FlaskConical, Cpu, HeartPulse, Sparkles } from 'lucide-react'
+import { Check, Minus, UserRound, Building2, FlaskConical, Cpu, HeartPulse } from 'lucide-react'
 import { careers as c } from '../content/pages'
 import PageHero from '../components/ui/PageHero'
 import SectionHead from '../components/ui/SectionHead'
+import Icon3D from '../components/ui/Icon3D'
 import Frame3D from '../components/ui/Frame3D'
 import Reveal from '../components/ui/Reveal'
 import Backdrop from '../components/ui/Backdrop'
@@ -11,9 +12,9 @@ import Icon from '../components/ui/Icon'
 
 function Benefits({ items }) {
   return (
-    <ul className="benefit-list mt-lg">
-      {items.map((b) => (
-        <li key={b.title}>
+    <ul className="benefit-list benefit-list--3d mt-lg">
+      {items.map((b, i) => (
+        <li key={b.title} style={{ '--i': i }}>
           <span className="icon-badge"><Icon name={b.icon} /></span>
           <div><h3>{b.title}</h3><p>{b.text}</p></div>
         </li>
@@ -22,35 +23,34 @@ function Benefits({ items }) {
   )
 }
 
-/* Visual for the "Hiring?" card: a mini shortlist (illustration) */
+/* Visual for the "Hiring?" panel: shortlist cards floating in 3D (illustration) */
 function ShortlistVisual() {
   const rows = ['Senior Data Scientist', 'Clinical Ops Lead', 'ML Engineer, Biotech']
   return (
-    <div className="cta-visual cta-visual--shortlist" aria-hidden="true">
-      <span className="cta-visual__tag"><Sparkles /> Your shortlist</span>
-      {rows.map((role, i) => (
-        <div key={role} className="shortlist-row" style={{ '--i': i }}>
-          <span className="shortlist-row__avatar"><UserRound /></span>
-          <span className="shortlist-row__role">{role}</span>
-          <span className="shortlist-row__match"><Check /> Introduced</span>
-        </div>
-      ))}
+    <div className="deal" aria-hidden="true">
+      <div className="deal__stack">
+        {rows.map((role, i) => (
+          <div key={role} className="deal__card" style={{ '--i': i }}>
+            <span className="deal__face"><UserRound /></span>
+            <b>{role}</b>
+            <span className="deal__ok"><Check /> Introduced</span>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
 
-/* Visual for the "Looking?" card: you at the centre, matched to companies */
+/* Visual for the "Looking?" panel: companies circling around you in 3D */
 function MatchVisual() {
-  const nodes = [[Building2, 14, 22], [FlaskConical, 86, 20], [Cpu, 12, 80], [HeartPulse, 88, 78]]
   return (
-    <div className="cta-visual cta-visual--match" aria-hidden="true">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-        {nodes.map(([, x, y], i) => <line key={i} x1="50" y1="50" x2={x} y2={y} style={{ '--i': i }} />)}
-      </svg>
-      <span className="match-node match-node--you"><UserRound /><b>You</b></span>
-      {nodes.map(([Ic, x, y], i) => (
-        <span key={i} className="match-node" style={{ left: `${x}%`, top: `${y}%`, '--i': i }}><Ic /></span>
-      ))}
+    <div className="orbit3" aria-hidden="true">
+      <div className="orbit3__ring">
+        {[Building2, FlaskConical, Cpu, HeartPulse].map((Ic, i) => (
+          <span key={i} className="orbit3__arm" style={{ '--a': `${i * 90}deg` }}><span className="orbit3__node"><Ic /></span></span>
+        ))}
+      </div>
+      <span className="orbit3__you"><UserRound /><b>You</b></span>
     </div>
   )
 }
@@ -68,7 +68,9 @@ export default function Careers() {
           <SectionHead eyebrow={c.why.eyebrow} title={<span id="why-title">{c.why.title}</span>} text={c.why.text} layout="split" />
           <div className="versus">
             {c.why.audiences.map((aud, i) => (
-              <Reveal key={aud.title} className="versus__card" delay={i * 0.1}>
+              <Reveal key={aud.title} className="versus__wrap" delay={i * 0.1}>
+                <div className={`versus__card ${i === 0 ? 'versus__card--dark' : ''}`}>
+                <span className="versus__icon"><Icon3D name={i === 0 ? 'search' : 'briefcase'} /></span>
                 <h3>{aud.title}</h3>
                 <ul>
                   {aud.community.map((t, n) => (
@@ -79,6 +81,7 @@ export default function Careers() {
                   ))}
                 </ul>
                 <p className="versus__key" aria-hidden="true"><span><Minus />The usual way</span><span><Check />With our community</span></p>
+                </div>
               </Reveal>
             ))}
           </div>
@@ -127,7 +130,7 @@ export default function Careers() {
         <Backdrop src="/images/photos/events/circle-community-talk.webp" tone="dark" side="left" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.resources.eyebrow} title={<span id="res-title">{c.resources.title}</span>} text={c.resources.text} layout="center" />
-          <Points items={c.resources.items} />
+          <div className="points-3d"><Points items={c.resources.items} /></div>
         </div>
       </section>
 

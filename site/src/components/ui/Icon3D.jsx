@@ -1,4 +1,4 @@
-/** Extruded, slowly turning 3D icons (pure SVG + CSS). name: 'chat' | 'puzzle' | 'people' | 'calendar' */
+/** Extruded, slowly turning 3D icons (pure SVG + CSS). name: 'chat' | 'puzzle' | 'people' | 'calendar' | 'search' | 'briefcase' */
 const LAYERS = 14
 
 const LIME = ['#96f200', '#5d9a00']
@@ -35,6 +35,20 @@ const ICONS = {
         {[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} className={i === 4 ? 'i3d__day' : ''} x={21 + (i % 3) * 21} y={i < 3 ? 47 : 66} width="15" height="13" rx="3.5" fill={i === 4 ? '#96f200' : '#d3bee4'} />)}
       </g>
     ),
+  },
+  search: {
+    parts: [
+      { d: 'M66.5 60.5L92 86a5.5 5.5 0 0 1-7.8 7.8L58.7 68.3Z', c: PINK },
+      { d: 'M6 40a34 34 0 1 1 68 0a34 34 0 1 1-68 0ZM16 40a24 24 0 1 0 48 0a24 24 0 1 0-48 0Z', c: LIME },
+      { d: 'M33 33a7 7 0 1 1 14 0a7 7 0 1 1-14 0ZM27 54a13 13 0 0 1 26 0Z', c: LAVENDER },
+    ],
+  },
+  briefcase: {
+    parts: [
+      { d: 'M34 30V20a9 9 0 0 1 9-9H57a9 9 0 0 1 9 9V30H58V21a2 2 0 0 0-2-2H44a2 2 0 0 0-2 2V30Z', c: PINK },
+      { d: 'M16 28H84a9 9 0 0 1 9 9V78a9 9 0 0 1-9 9H16a9 9 0 0 1-9-9V37a9 9 0 0 1 9-9Z', c: LIME },
+    ],
+    face: <g><path d="M7 52C32 63 68 63 93 52" fill="none" stroke="#321b45" strokeWidth="4" /><rect x="43" y="52" width="14" height="14" rx="4" fill="#321b45" /></g>,
   },
 }
 
