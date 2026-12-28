@@ -91,8 +91,10 @@ export const home = {
   careers: {
     eyebrow: 'Careers',
     title: 'Hire faster. Get hired smarter.',
-    companies: { title: 'For companies', text: 'Find hard-to-find talent through people who understand your field, at a fraction of agency fees.' },
-    talent: { title: 'For professionals', text: 'Get insider insight and access to a trusted network of companies and roles you won’t find on job boards.' },
+    companies: {
+      image: '/images/photos/events/roundtable-company-table.webp', title: 'For companies', text: 'Find hard-to-find talent through people who understand your field, at a fraction of agency fees.' },
+    talent: {
+      image: '/images/photos/events/two-people-table-talk.webp', title: 'For professionals', text: 'Get insider insight and access to a trusted network of companies and roles you won’t find on job boards.' },
     more: { label: 'Explore careers', to: '/careers' },
   },
   partners: {
@@ -322,7 +324,7 @@ export const careers = {
     eyebrow: 'For professionals',
     title: 'Opportunities you won’t find elsewhere.',
     text: 'Get matched with roles through companies we know and trust, with insider insight to help you choose well.',
-    image: '/images/photos/events/careers-professionals.webp',
+    image: '/images/photos/events/careers-conversation.webp',
     benefits: [
       { icon: 'trusted', title: 'Trusted company network', text: 'Direct access to hiring managers at companies we’ve worked with.' },
       { icon: 'insight', title: 'Insider insight', text: 'Know what a company is really like before you apply.' },

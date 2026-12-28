@@ -108,8 +108,8 @@ export default function Careers() {
         <Backdrop src="/images/photos/events/bd-booth-talks.webp" tone="light" position="center 35%" />
         <div className="container">
           <div className="split split--reverse">
-            <Reveal className="media" style={{ aspectRatio: '4 / 5' }}>
-              <img src={c.professionals.image} alt="Two professionals in conversation" loading="lazy" />
+            <Reveal className="media" style={{ aspectRatio: '16 / 15' }}>
+              <img src={c.professionals.image} alt="Two professionals talking across a table at one of our events" loading="lazy" />
             </Reveal>
             <Reveal delay={0.1}>
               <p className="eyebrow">{c.professionals.eyebrow}</p>

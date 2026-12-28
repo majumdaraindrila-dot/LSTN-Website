@@ -92,28 +92,20 @@ export default function Home() {
       {/* 3D: silos → helix → network, driven by scroll */}
       <ConvergenceScene content={c.convergence} />
 
-      {/* WHY WE EXIST */}
-      <section className="section section--deep" aria-labelledby="why-title" style={{ overflow: 'hidden' }}>
-        <img src="/images/textures/protein-strand.webp" alt="" aria-hidden="true" loading="lazy" style={{ position: 'absolute', right: '-10%', top: '-4%', width: 'min(900px, 80%)', opacity: 0.14, zIndex: -1, pointerEvents: 'none' }} />
+      {/* WHY WE EXIST — intro, silos → convergence, then the people who make it work */}
+      <section className="section section--deep" aria-labelledby="why-title">
+        <Backdrop src="/images/photos/events/roundtable-group.webp" tone="dark" position="center 55%" />
         <div className="container">
-          <div className="split split--top">
-            <Reveal className="sticky-col">
-              <p className="eyebrow">{c.why.eyebrow}</p>
-              <h2 id="why-title">{c.why.title}</h2>
-              <p className="lead">{c.why.text}</p>
-              <div className="mt-lg" style={{ paddingTop: '1.75rem', borderTop: '1px solid var(--line-on-dark)' }}>
-                <h3 style={{ color: 'var(--lime-500)', fontSize: 'var(--fs-2xl)' }}>{c.why.infraTitle}</h3>
-                <p className="lead">{c.why.infraText}</p>
-              </div>
-              {c.why.image && (
-                <figure className="why-photo">
-                  <img src={c.why.image} alt="Members deep in conversation around a roundtable" loading="lazy" />
-                  <figcaption><span className="why-photo__dot" aria-hidden="true" />{c.why.imageCaption}</figcaption>
-                </figure>
-              )}
-            </Reveal>
-            <EcosystemGraphic />
-          </div>
+          <SectionHead eyebrow={c.why.eyebrow} title={<span id="why-title">{c.why.title}</span>} text={c.why.text} layout="split" />
+          <EcosystemGraphic />
+          <Reveal className="infra">
+            <img src={c.why.image} alt="Members deep in conversation around a roundtable" loading="lazy" />
+            <div className="infra__text">
+              <h3>{c.why.infraTitle}</h3>
+              <p>{c.why.infraText}</p>
+              <span className="infra__caption"><span className="why-photo__dot" aria-hidden="true" />{c.why.imageCaption}</span>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -128,34 +120,23 @@ export default function Home() {
         </div>
       </section>
 
-      {/* EVENTS — outcome first */}
+      {/* EVENTS — headline, photos, then the details */}
       <section className="section section--dark" aria-labelledby="events-title" style={{ overflow: 'hidden' }}>
         <div className="container">
-          <div className="split split--top">
-            <div>
-              <Reveal>
-                <p className="eyebrow">{c.events.eyebrow}</p>
-                <h2 id="events-title">{c.events.title}</h2>
-                {c.events.text.map((t) => <p key={t} className="lead">{t}</p>)}
-              </Reveal>
-            </div>
-              <Reveal delay={0.1}>
-                <ul className="feature-list">
-                  {c.events.format.map((f) => (
-                    <li key={f.title}>
-                      <span className="feature-list__dot feature-list__dot--lime" aria-hidden="true" />
-                      <div>
-                        <h3 className="feature-list__title">{f.title}</h3>
-                        <p>{f.text}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-lg"><Cta cta={c.events.more} variant="link" /></div>
-              </Reveal>
-          </div>
+          <SectionHead eyebrow={c.events.eyebrow} title={<span id="events-title">{c.events.title}</span>} text={c.events.text[0]} layout="split" />
         </div>
         <PhotoTunnel label={c.events.tunnelLabel} />
+        <div className="container">
+          <ul className="format-grid">
+            {c.events.format.map((f, i) => (
+              <Reveal as="li" key={f.title} delay={i * 0.08}>
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+              </Reveal>
+            ))}
+          </ul>
+          <Cta cta={c.events.more} variant="link" />
+        </div>
       </section>
 
       {/* PROOF — testimonials */}
@@ -186,6 +167,7 @@ export default function Home() {
 
       {/* COMMUNITY — three regions, no separate CTAs */}
       <section className="section section--deep" aria-labelledby="community-title">
+        <Backdrop src="/images/photos/events/open-networking.webp" tone="dark" position="center 60%" />
         <div className="container">
           <div className="split">
             <Reveal>
@@ -220,11 +202,13 @@ export default function Home() {
           </SectionHead>
           <div className="grid grid--2">
             <Reveal className="audience-card audience-card--dark">
+              <div className="audience-card__photo"><img src={c.careers.companies.image} alt="" loading="lazy" /></div>
               <span className="icon-badge"><Building2 aria-hidden="true" strokeWidth={1.6} /></span>
               <h3>{c.careers.companies.title}</h3>
               <p>{c.careers.companies.text}</p>
             </Reveal>
             <Reveal className="audience-card" delay={0.1}>
+              <div className="audience-card__photo"><img src={c.careers.talent.image} alt="" loading="lazy" /></div>
               <span className="icon-badge"><UserRound aria-hidden="true" strokeWidth={1.6} /></span>
               <h3>{c.careers.talent.title}</h3>
               <p>{c.careers.talent.text}</p>
@@ -251,7 +235,7 @@ export default function Home() {
       </section>
 
       {/* ONE CTA */}
-      <CtaBand title={c.finalCta.title} text={c.finalCta.text} primary={c.finalCta.primary} backdrop="/images/photos/events/bd-cta-home.webp" />
+      <CtaBand title={c.finalCta.title} text={c.finalCta.text} primary={c.finalCta.primary} backdrop="/images/photos/events/bd-cta-home.webp" photo="/images/photos/events/speed-networking-room.webp" />
     </>
   )
 }

@@ -1,4 +1,4 @@
-import { HeartPulse, Brain, Dna, Pill, MonitorSmartphone, UsersRound, BrainCircuit, RefreshCcw, ArrowLeftRight, Infinity as InfinityIcon } from 'lucide-react'
+import { HeartPulse, Brain, Dna, Pill, MonitorSmartphone, UsersRound, BrainCircuit, RefreshCcw, ArrowLeftRight, ArrowRight, Infinity as InfinityIcon } from 'lucide-react'
 import Reveal from '../ui/Reveal'
 
 function CellIcon(props) {
@@ -50,7 +50,7 @@ export default function EcosystemGraphic() {
       </Reveal>
 
       <div className="eco__arrow" aria-hidden="true">
-        <svg viewBox="0 0 24 60" fill="none"><path d="M12 0v52m0 0-8-8m8 8 8-8" stroke="currentColor" strokeWidth="2" strokeDasharray="4 5" /></svg>
+        <ArrowRight />
       </div>
 
       <Reveal className="eco__panel eco__panel--glow" delay={0.1}>

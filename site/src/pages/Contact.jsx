@@ -38,7 +38,7 @@ export default function Contact() {
       <PageHero variant="image" {...c.hero} />
 
       <section id="contact-form" className="section section--light" aria-label="Contact form and details">
-        <Backdrop src="/images/photos/events/bd-speaker-stage.webp" tone="light" position="center 35%" />
+        <Backdrop src="/images/photos/events/roundtable-women.webp" tone="light" position="center 35%" />
         <div className="container">
           <div className="contact-v2">
             {/* Left: topic picker + form */}
@@ -61,6 +61,7 @@ export default function Contact() {
             </div>
 
             {/* Right: direct contact panel */}
+            <div>
             <Reveal as="aside" className="contact-panel" delay={0.1} aria-labelledby="social-title">
               <img className="contact-panel__art" src="/images/textures/protein-cluster.webp" alt="" aria-hidden="true" loading="lazy" />
               <h2 id="social-title">{c.social.title}</h2>
@@ -83,8 +84,11 @@ export default function Contact() {
                   </li>
                 ))}
               </ul>
-
             </Reveal>
+            <Reveal className="media contact-photo" delay={0.15}>
+              <img src="/images/photos/events/community-laughing.webp" alt="Members sharing a laugh at one of our events" loading="lazy" />
+            </Reveal>
+            </div>
           </div>
         </div>
       </section>

@@ -23,6 +23,7 @@ export default function Community() {
 
       {/* Platform — moved up: the virtual home, 24/7 */}
       <section className="section section--dark" aria-labelledby="platform-title" style={{ overflow: 'hidden' }}>
+        <Backdrop src="/images/photos/events/roundtable-company-table.webp" tone="dark" position="center 60%" />
         <div className="container">
           <SectionHead eyebrow={c.platform.eyebrow} title={<span id="platform-title">{c.platform.title}</span>} text={c.platform.text} layout="split" />
           <div className="platform">
@@ -152,7 +153,7 @@ export default function Community() {
       </section>
 
       {/* One CTA */}
-      <CtaBand title={c.finalCta.title} text={c.finalCta.text} primary={c.finalCta.primary} backdrop="/images/photos/events/bd-cta-community.webp" />
+      <CtaBand title={c.finalCta.title} text={c.finalCta.text} primary={c.finalCta.primary} backdrop="/images/photos/events/bd-cta-community.webp" photo="/images/photos/events/pairs-networking-room.webp" />
     </>
   )
 }

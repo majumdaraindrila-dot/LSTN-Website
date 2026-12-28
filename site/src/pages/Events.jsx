@@ -107,6 +107,7 @@ export default function Events() {
 
       {/* Proof: highlights */}
       <section className="section section--dark" aria-labelledby="highlights-title">
+        <Backdrop src="/images/photos/events/speed-networking-room.webp" tone="dark" position="center 60%" />
         <div className="container">
           <SectionHead eyebrow={c.highlights.eyebrow} title={<span id="highlights-title">{c.highlights.title}</span>} text={c.highlights.text} layout="split" />
           <div className="gallery">
@@ -143,7 +144,7 @@ export default function Events() {
       </section>
 
       {/* One CTA */}
-      <CtaBand title={c.finalCta.title} text={c.finalCta.text} primary={c.finalCta.primary} backdrop="/images/photos/events/bd-cta-events.webp" />
+      <CtaBand title={c.finalCta.title} text={c.finalCta.text} primary={c.finalCta.primary} backdrop="/images/photos/events/bd-cta-events.webp" photo="/images/photos/events/roundtable-circle.webp" />
     </>
   )
 }

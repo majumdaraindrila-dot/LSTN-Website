@@ -1333,3 +1333,66 @@ section:has(> .backdrop) > .container { position: relative; z-index: 1; }
 .tunnel__row img { position: absolute; width: var(--w); height: var(--h); left: calc(var(--w) / -2); top: calc(var(--h) / -2); max-width: none; object-fit: cover; border-radius: 14px; backface-visibility: hidden; transform: rotateY(var(--a)) translateZ(calc(var(--r) * -1)); }
 @media (max-width: 760px) { .tunnel { --w: 210px; --h: 140px; --r: 500px; perspective: 460px; } .tunnel__scene { transform: translateZ(340px); } }
 .converge__canvas { opacity: calc(1 - var(--logo, 0)); }
+
+/* ---------- Home: why we exist (silos → convergence → community) ---------- */
+.eco { grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr); align-items: stretch; }
+.eco__panel { display: flex; flex-direction: column; padding: clamp(1.5rem, 2.6vw, 2.5rem); background: rgba(50, 27, 69, 0.82); }
+.eco__panel--glow { background: radial-gradient(120% 140% at 50% 120%, rgba(150, 242, 0, 0.14), transparent 60%), rgba(50, 27, 69, 0.82); }
+.eco__head p { color: rgba(255, 255, 255, 0.82); }
+.eco__silos { flex: 1; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.eco__silos li, .eco__silos li + li, .eco__silos li:nth-child(n + 3) { justify-content: center; border: 1.5px dashed rgba(211, 190, 228, 0.4); border-radius: var(--radius); background: rgba(31, 16, 48, 0.55); }
+.eco__system { margin-top: auto; }
+.eco__arrow { padding: 0; z-index: 1; }
+.eco__arrow svg { width: 52px; height: 52px; padding: 13px; border-radius: 50%; background: var(--lime-500); color: var(--aubergine-900); box-shadow: 0 0 0 8px var(--aubergine-900); }
+@media (max-width: 1024px) {
+  .eco { grid-template-columns: minmax(0, 1fr); }
+  .eco__arrow { height: 36px; }
+  .eco__arrow svg { transform: rotate(90deg); }
+}
+.infra { position: relative; overflow: hidden; margin-top: clamp(1.25rem, 2.5vw, 2rem); border-radius: var(--radius-lg); display: grid; align-items: center; min-height: clamp(340px, 34vw, 460px); background: var(--aubergine-700); isolation: isolate; }
+.infra > img { position: absolute; z-index: -1; right: 0; top: 0; width: 68%; height: 100%; object-fit: cover; object-position: center 42%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+.infra__text { width: 46%; padding: clamp(1.5rem, 4vw, 3.5rem); }
+.infra__text h3 { font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.9rem); line-height: 1.1; color: var(--lime-500); margin-bottom: 1rem; }
+.infra__text p { font-size: var(--fs-lg); color: rgba(255, 255, 255, 0.9); margin: 0; }
+.infra__caption { display: inline-flex; align-items: center; gap: 0.7rem; margin-top: 1.75rem; font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255, 255, 255, 0.82); }
+@media (max-width: 760px) {
+  .infra { display: block; min-height: 0; }
+  .infra > img { position: static; display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .infra__text { width: auto; padding: 0.5rem 1.5rem 1.75rem; }
+}
+
+/* Home events: photos sit between the headline and the three formats */
+.tunnel { margin-top: 0; }
+.format-grid { list-style: none; margin: clamp(1.5rem, 3vw, 2.5rem) 0 2.25rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); }
+.format-grid li { padding-top: 1.25rem; border-top: 2px solid var(--lime-500); }
+.format-grid h3 { font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--white); }
+.format-grid p { margin: 0; color: rgba(255, 255, 255, 0.82); }
+@media (max-width: 760px) { .format-grid { grid-template-columns: 1fr; } }
+
+/* People in the empty spots */
+.audience-card__photo { margin: calc(clamp(1.75rem, 4vw, 2.75rem) * -1) calc(clamp(1.75rem, 4vw, 2.75rem) * -1) 0.5rem; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.audience-card__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+.cta-band__photo { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; opacity: 0.34; filter: grayscale(1) contrast(1.1) brightness(0.8); mix-blend-mode: luminosity; }
+.cta-band .lead { color: rgba(255, 255, 255, 0.92); }
+.contact-photo { margin-top: 1.5rem; aspect-ratio: 4 / 3; }
+
+/* Faded photos, one step more prominent; text on top darkens/brightens to match */
+.backdrop--full.backdrop--light img { opacity: 0.31; }
+.backdrop--full.backdrop--dark img { opacity: 0.4; filter: grayscale(1) contrast(1.15) brightness(0.82); }
+@media (max-width: 760px) { .backdrop--full.backdrop--light img { opacity: 0.25; } .backdrop--full.backdrop--dark img { opacity: 0.32; } }
+section:has(> .backdrop--light) { --ink-soft: #43325a; }
+section:has(> .backdrop--dark) { --ink-on-dark-soft: rgba(255, 255, 255, 0.88); }
+
+/* Team photos */
+.crew-avatar { width: 92px; height: 92px; font-size: 1.5rem; }
+.crew-avatar--lg { width: 136px; height: 136px; font-size: 2.1rem; }
+@media (max-width: 760px) { .crew-avatar { width: 84px; height: 84px; } .crew-avatar--lg { width: 120px; height: 120px; } }
+.backdrop--full.backdrop--light img { filter: grayscale(1) sepia(1) hue-rotate(225deg) saturate(2.6) brightness(1.05); }
+:is(.section--light, .section--white, .section--pink) .stat__value span:not(.stat__num) { color: var(--aubergine-600); }
+.city-card:not(.city-card--soon) .city-card__country { align-self: flex-start; padding: 0.3rem 0.6rem; border-radius: 999px; background: rgba(22, 11, 32, 0.78); }
+.city-card__media::after { background: linear-gradient(180deg, rgba(31, 16, 48, 0.15), rgba(31, 16, 48, 0.72) 55%, rgba(31, 16, 48, 0.94)); }
+.contact-panel { position: relative; top: auto; }
+@media (max-width: 900px) { .section-head--split:has(+ *), .section--dark > .container > .section-head--split:last-child { margin-bottom: 2rem; } }
+@media (max-width: 760px) { .tunnel { height: calc(var(--h) * 2 + 60px); } }
+@media (max-width: 760px) { .eco__link { top: 28%; } }
+.city-card--soon .city-card__country { color: var(--aubergine-600); }
