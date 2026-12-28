@@ -4,6 +4,7 @@ import { links } from '../content/site'
 import { testimonials, cities, roundtableTopics, pastRoundtableHosts } from '../content/shared'
 import PageHero from '../components/ui/PageHero'
 import SectionHead from '../components/ui/SectionHead'
+import Frame3D from '../components/ui/Frame3D'
 import Reveal from '../components/ui/Reveal'
 import Points from '../components/ui/Points'
 import TopicFlow from '../components/ui/TopicFlow'
@@ -26,7 +27,7 @@ export default function Events() {
           <div className="features">
             {c.formats.cards.map((card) => (
               <Reveal key={card.title} className="feature">
-                <div className="feature__media"><img src={card.image} alt="" loading="lazy" /></div>
+                <Frame3D ratio="16 / 10" className="feature__media"><img src={card.image} alt="" loading="lazy" /></Frame3D>
                 <div className="feature__text">
                   {card.badge && <span className="flag-badge">{card.badge}</span>}
                   <h3>{card.title}</h3>

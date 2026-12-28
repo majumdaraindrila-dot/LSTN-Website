@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Plus } from 'lucide-react'
 import Reveal from './Reveal'
+import Frame3D from './Frame3D'
 import StageArt from '../graphics/StageArt'
 
 /**
@@ -12,12 +13,12 @@ export default function Showcase({ items, flip = false }) {
   const [active, setActive] = useState(0)
   return (
     <Reveal className={`show ${flip ? 'show--flip' : ''}`}>
-      <div className="show__stage" aria-hidden="true">
+      <Frame3D ratio="6 / 5" className="show__stage">
         {items.map((it, i) => (it.art
           ? <StageArt key={it.title} kind={it.art} className={i === active ? 'is-active' : ''} />
           : <img key={it.title} src={it.image} alt="" loading="lazy" className={i === active ? 'is-active' : ''} />
         ))}
-      </div>
+      </Frame3D>
       <ul className="show__list">
         {items.map((it, i) => (
           <li key={it.title} className={i === active ? 'is-active' : ''} onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(i)}>

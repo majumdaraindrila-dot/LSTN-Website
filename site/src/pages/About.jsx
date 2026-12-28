@@ -3,6 +3,7 @@ import { about as c } from '../content/pages'
 import { founders, chapterLeads, volunteers, ambassadors } from '../content/shared'
 import PageHero from '../components/ui/PageHero'
 import SectionHead from '../components/ui/SectionHead'
+import Frame3D from '../components/ui/Frame3D'
 import Reveal from '../components/ui/Reveal'
 import Backdrop from '../components/ui/Backdrop'
 import { LinkedInIcon } from '../components/ui/Icon'
@@ -74,8 +75,8 @@ export default function About() {
         <div className="container">
           {/* Why we started — short */}
           <div className="split">
-            <Reveal className="media" style={{ aspectRatio: '4 / 3' }}>
-              <img src={c.story.image} alt="Two professionals in a focused 1:1 conversation at one of our events" loading="lazy" />
+            <Reveal>
+              <Frame3D ratio="4 / 3"><img src={c.story.image} alt="Two professionals in a focused 1:1 conversation at one of our events" loading="lazy" /></Frame3D>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="eyebrow">{c.story.eyebrow}</p>
@@ -120,7 +121,7 @@ export default function About() {
         <div className="container">
           <SectionHead eyebrow={c.crew.eyebrow} title={<span id="crew-title">{c.crew.title}</span>} text={c.crew.text} layout="split" />
           <Reveal as="figure" className="crew-photo">
-            <img src="/images/photos/events/team-berlin-2026.webp" alt="Our Berlin volunteer team in purple LSTN shirts at an event booth" loading="lazy" />
+            <Frame3D ratio="21 / 9"><img src="/images/photos/events/team-berlin-2026.webp" alt="Our Berlin volunteer team in purple LSTN shirts at an event booth" loading="lazy" /></Frame3D>
             <figcaption>{c.crew.photoCaption}</figcaption>
           </Reveal>
 

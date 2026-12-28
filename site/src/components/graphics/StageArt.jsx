@@ -33,10 +33,10 @@ function Protein() {
 
 /* Three hubs on one map */
 const LINES = [
-  ['M-20 90 H250 L330 170 H470 L620 20', '#fd67f2'],
-  ['M445 -20 V130 L240 335 H150 V520', '#96f200'],
-  ['M-20 250 H190 L340 400 H620', '#d3bee4'],
-  ['M620 260 H420 L300 380 V520', '#8c5fd0'],
+  ['M-200 90 H250 L330 170 H470 L800 -160', '#fd67f2'],
+  ['M445 -200 V130 L240 335 H150 V700', '#96f200'],
+  ['M-200 250 H190 L340 400 H800', '#d3bee4'],
+  ['M800 260 H420 L300 380 V700', '#8c5fd0'],
 ]
 const STOPS = [[445, 130, 'Berlin'], [240, 335, 'Rhein-Main-Neckar'], [150, 430, 'Basel–Zürich']]
 function Transit() {

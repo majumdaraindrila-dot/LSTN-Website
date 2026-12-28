@@ -9,7 +9,9 @@ import Backdrop from '../components/ui/Backdrop'
 import { LogoMarquee } from '../components/ui/LogoWall'
 import { TestimonialCarousel } from '../components/ui/Testimonials'
 import CtaBand from '../components/ui/CtaBand'
-import Showcase from '../components/ui/Showcase'
+import Frame3D from '../components/ui/Frame3D'
+import MetroLines from '../components/graphics/MetroLines'
+import Molecule from '../components/graphics/Molecule'
 import HubLine from '../components/ui/HubLine'
 import PhraseRotator from '../components/ui/PhraseRotator'
 import ConnectionLines from '../components/graphics/ConnectionLines'
@@ -56,7 +58,7 @@ export default function Home() {
 
       {/* PROOF — connection-based numbers */}
       <section id="proof" className="section section--pink metro" aria-labelledby="proof-title">
-        <div className="metro__map" aria-hidden="true"><img src="/images/textures/metro-map.webp" alt="" /></div>
+        <MetroLines />
         <div className="container">
           <SectionHead title={<span id="proof-title">{c.proof.title}</span>} />
           <div className="stat-row stat-row--4 stat-row--stops">
@@ -78,7 +80,7 @@ export default function Home() {
           <SectionHead eyebrow={c.why.eyebrow} title={<span id="why-title">{c.why.title}</span>} text={c.why.text} layout="split" />
           <EcosystemGraphic />
           <Reveal className="infra">
-            <img src={c.why.image} alt="Members deep in conversation around a roundtable" loading="lazy" />
+            <Frame3D ratio="16 / 10"><img src={c.why.image} alt="Members deep in conversation around a roundtable" loading="lazy" /></Frame3D>
             <div className="infra__text">
               <h3>{c.why.infraTitle}</h3>
               <p>{c.why.infraText}</p>
@@ -93,7 +95,7 @@ export default function Home() {
         <Backdrop src="/images/photos/events/backdrop-conversation-group.webp" tone="light" position="center 35%" />
         <div className="container">
           <SectionHead eyebrow={c.whatWeDo.eyebrow} title={<span id="wwd-title">{c.whatWeDo.title}</span>} text={c.whatWeDo.text} layout="split" />
-          <Showcase items={pillars} />
+          <Molecule items={pillars} label="Six ways to grow" />
         </div>
       </section>
 

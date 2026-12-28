@@ -2,6 +2,7 @@ import { Check, Minus, UserRound, Building2, FlaskConical, Cpu, HeartPulse, Spar
 import { careers as c } from '../content/pages'
 import PageHero from '../components/ui/PageHero'
 import SectionHead from '../components/ui/SectionHead'
+import Frame3D from '../components/ui/Frame3D'
 import Reveal from '../components/ui/Reveal'
 import Backdrop from '../components/ui/Backdrop'
 import Cta from '../components/ui/Cta'
@@ -90,8 +91,8 @@ export default function Careers() {
         <Backdrop src="/images/photos/events/bd-hiring-table.webp" tone="light" position="center 35%" />
         <div className="container">
           <div className="split">
-            <Reveal className="media" style={{ aspectRatio: '4 / 5' }}>
-              <img src={c.companies.image} alt="A hiring team meeting candidates at one of our events" loading="lazy" />
+            <Reveal>
+              <Frame3D ratio="4 / 5"><img src={c.companies.image} alt="A hiring team meeting candidates at one of our events" loading="lazy" /></Frame3D>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="eyebrow">{c.companies.eyebrow}</p>
@@ -108,8 +109,8 @@ export default function Careers() {
         <Backdrop src="/images/photos/events/bd-booth-talks.webp" tone="light" position="center 35%" />
         <div className="container">
           <div className="split split--reverse">
-            <Reveal className="media" style={{ aspectRatio: '16 / 15' }}>
-              <img src={c.professionals.image} alt="Two professionals talking across a table at one of our events" loading="lazy" />
+            <Reveal>
+              <Frame3D ratio="16 / 15"><img src={c.professionals.image} alt="Two professionals talking across a table at one of our events" loading="lazy" /></Frame3D>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="eyebrow">{c.professionals.eyebrow}</p>

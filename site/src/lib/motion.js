@@ -8,7 +8,7 @@
  */
 
 const TILT_SELECTOR = [
-  '.show__stage', '.feature__media', '.person__photo', '.gallery__item',
+  '.f3d', '.person__photo', '.gallery__item',
 ].join(',')
 const MAX_TILT = 6 // degrees
 

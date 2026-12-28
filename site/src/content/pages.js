@@ -425,10 +425,10 @@ export const contact = {
     title: 'How can we help?',
     text: 'Pick a topic so your message reaches the right person.',
     cards: [
-      { icon: 'mail', title: 'General', image: '/images/photos/topics/general.webp', text: 'Anything else on your mind.', topic: 'general' },
-      { icon: 'bizdev', title: 'Partnerships', image: '/images/photos/topics/partnerships.webp', text: 'Sponsorship and partnerships.', topic: 'partnerships' },
-      { icon: 'connections', title: 'Community', image: '/images/photos/topics/community.webp', text: 'Hubs, membership, volunteering.', topic: 'community' },
-      { icon: 'events', title: 'Careers & Events', image: '/images/photos/topics/careers.webp', text: 'Hiring, or event questions.', topic: 'careers' },
+      { icon: 'chat', title: 'General', text: 'Anything else on your mind.', topic: 'general' },
+      { icon: 'puzzle', title: 'Partnerships', text: 'Sponsorship and partnerships.', topic: 'partnerships' },
+      { icon: 'people', title: 'Community', text: 'Hubs, membership, volunteering.', topic: 'community' },
+      { icon: 'calendar', title: 'Careers & Events', text: 'Hiring, or event questions.', topic: 'careers' },
     ],
   },
   form: {
