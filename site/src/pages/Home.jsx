@@ -14,6 +14,8 @@ import { QuoteCard } from '../components/ui/Testimonials'
 import CtaBand from '../components/ui/CtaBand'
 import ConnectionLines from '../components/graphics/ConnectionLines'
 import EcosystemGraphic from '../components/graphics/EcosystemGraphic'
+import ConvergenceScene from '../components/graphics/ConvergenceScene'
+import PhotoTunnel from '../components/graphics/PhotoTunnel'
 import NetworkGlobe from '../components/graphics/NetworkGlobe'
 
 /** Renders `text`, wrapping the first occurrence of `word` in <em> (lime). */
@@ -87,6 +89,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 3D: silos → helix → network, driven by scroll */}
+      <ConvergenceScene content={c.convergence} />
+
       {/* WHY WE EXIST */}
       <section className="section section--deep" aria-labelledby="why-title" style={{ overflow: 'hidden' }}>
         <img src="/images/textures/protein-strand.webp" alt="" aria-hidden="true" loading="lazy" style={{ position: 'absolute', right: '-10%', top: '-4%', width: 'min(900px, 80%)', opacity: 0.14, zIndex: -1, pointerEvents: 'none' }} />
@@ -133,7 +138,8 @@ export default function Home() {
                 <h2 id="events-title">{c.events.title}</h2>
                 {c.events.text.map((t) => <p key={t} className="lead">{t}</p>)}
               </Reveal>
-              <Reveal className="mt-lg" delay={0.1}>
+            </div>
+              <Reveal delay={0.1}>
                 <ul className="feature-list">
                   {c.events.format.map((f) => (
                     <li key={f.title}>
@@ -147,14 +153,9 @@ export default function Home() {
                 </ul>
                 <div className="mt-lg"><Cta cta={c.events.more} variant="link" /></div>
               </Reveal>
-            </div>
-            <Reveal className="collage sticky-col" delay={0.15}>
-              <div className="media"><img src={c.events.images[0]} alt="Participants at a speed-networking evening in Berlin" loading="lazy" /></div>
-              <div className="media"><img src={c.events.images[1]} alt="An expert-led roundtable discussion" loading="lazy" /></div>
-              <div className="media media--duotone"><img src={c.events.images[2]} alt="Two participants in a 1:1 conversation" loading="lazy" /></div>
-            </Reveal>
           </div>
         </div>
+        <PhotoTunnel label={c.events.tunnelLabel} />
       </section>
 
       {/* PROOF — testimonials */}

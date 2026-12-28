@@ -33,6 +33,16 @@ export const home = {
   proof: {
     title: 'Connecting the people building the future of health.',
   },
+  // 3D scroll scene: three short texts, one per shape (silos, helix, logo)
+  convergence: {
+    title: 'How separate fields become one network',
+    silos: ['Science', 'Technology', 'Data', 'Capital'],
+    steps: [
+      { title: 'Brilliant people. Separate silos.', text: 'Science, technology, data and capital each hold a piece of the answer.' },
+      { title: 'Bring them together.', text: 'The right introductions turn separate fields into shared progress.' },
+      { title: 'That’s the network.', text: 'Life Sciences and Tech, advancing health together.' },
+    ],
+  },
   why: {
     eyebrow: 'Why we exist',
     title: 'From silos to convergence.',
@@ -58,7 +68,7 @@ export const home = {
       { title: 'Expert-led roundtables', text: 'Practical insight on AI, regulation, clinical and go-to-market from people doing the work.' },
       { title: 'Open networking', text: 'Keep the conversations going that matter most to you.' },
     ],
-    images: ['/images/photos/events/speed-networking-rows.webp', '/images/photos/events/roundtable-group.webp', '/images/photos/events/one-to-one-chat.webp'],
+    tunnelLabel: 'Photos from our events: speed networking, expert roundtables and open networking', // photos: public/images/photos/ring/
     more: { label: 'How our events work', to: '/events' },
   },
   outcomes: {

@@ -1284,3 +1284,52 @@ section:has(> .backdrop) > .container { position: relative; z-index: 1; }
 .proof-photo { margin: 0; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); overflow: hidden; }
 .proof-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (min-width: 1025px) { .crew-grid--4 { grid-template-columns: repeat(4, 1fr); } }
+
+/* Home: convergence scene (3D particles, scroll-driven) */
+.converge { position: relative; background: var(--aubergine-700); color: var(--white); }
+.converge__canvas, .converge__labels, .converge__logo, .converge__track { display: none; }
+.converge__steps li:last-child h3 { color: var(--lime-500); }
+.converge__stage { padding-block: var(--section-y, 6rem); }
+.converge__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.converge__steps h3 { font-size: var(--fs-2xl); margin: 0.75rem 0 1rem; }
+.converge__steps p { margin: 0; font-size: var(--fs-lg); color: var(--ink-on-dark-soft); }
+.converge__num { font-family: var(--font-mono); font-size: 0.85rem; color: var(--lime-500); }
+@media (prefers-reduced-motion: no-preference) {
+  .js .converge:not(.converge--flat) { height: 340vh; }
+  .js .converge:not(.converge--flat) .converge__stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; overflow: hidden; display: flex; align-items: center; }
+  .js .converge:not(.converge--flat) .converge__stage > .container { width: 100%; position: relative; }
+  .js .converge:not(.converge--flat) .converge__canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+  .js .converge:not(.converge--flat) .converge__steps { max-width: 30rem; }
+  .js .converge:not(.converge--flat) .converge__steps li { grid-area: 1 / 1; align-self: center; opacity: 0; transform: translateY(28px); transition: opacity 0.45s var(--ease), transform 0.6s var(--ease); }
+  .js .converge:not(.converge--flat) .converge__steps li.is-active { opacity: 1; transform: none; transition-delay: 0.15s; }
+  .js .converge:not(.converge--flat) .converge__steps h3 { font-size: clamp(2.1rem, 1.3rem + 2.9vw, 3.75rem); line-height: 1.05; }
+  .js .converge:not(.converge--flat) .converge__labels { display: block; position: absolute; left: 71%; top: 51.5%; --s: min(38vh, 22vw); opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+  .js .converge[data-step='0']:not(.converge--flat) .converge__labels { opacity: 1; }
+  .converge__labels span { position: absolute; transform: translate(-50%, -50%); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--aubergine-700); white-space: nowrap; }
+  .js .converge:not(.converge--flat) .converge__logo { display: block; position: absolute; left: 71%; top: 51.5%; --s: min(38vh, 22vw); width: calc(var(--s) * 1.9); height: calc(var(--s) * 1.9); transform: translate(-50%, -50%); color: var(--lime-500); opacity: var(--logo, 0); pointer-events: none; }
+  .converge__logo svg { display: block; width: 100%; height: auto; }
+  .converge__labels span:nth-child(odd) { left: calc(var(--s) * -0.62); }
+  .converge__labels span:nth-child(even) { left: calc(var(--s) * 0.62); }
+  .converge__labels span:nth-child(-n + 2) { top: calc(var(--s) * -0.55); }
+  .converge__labels span:nth-child(n + 3) { top: calc(var(--s) * 0.55); }
+  .js .converge:not(.converge--flat) .converge__track { display: flex; gap: 0.5rem; position: absolute; left: 50%; bottom: 2rem; transform: translateX(-50%); }
+  .converge__track i { width: 34px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.2); transition: background-color 0.4s; }
+  .converge__track i.is-on { background: var(--lime-500); }
+  @media (max-width: 900px) {
+    .js .converge:not(.converge--flat) .converge__stage { align-items: flex-end; padding-bottom: 5rem; }
+    .js .converge:not(.converge--flat) .converge__steps li { align-self: start; }
+    .js .converge:not(.converge--flat) :is(.converge__labels, .converge__logo) { left: 50%; top: 35%; --s: min(24vh, 40vw); }
+    .converge__labels span { font-size: 0.68rem; }
+  }
+}
+
+/* Home events: 3D photo tunnel */
+.tunnel { --w: 300px; --h: 200px; --r: 715px; position: relative; margin-top: clamp(2.5rem, 5vw, 4rem); height: calc(var(--h) * 2 + 120px); overflow: hidden; perspective: 640px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.tunnel:active { cursor: grabbing; }
+.tunnel__scene { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; transform: translateZ(520px); }
+.tunnel__row { position: absolute; transform-style: preserve-3d; will-change: transform; }
+.tunnel__row--top { top: calc(var(--h) * -0.5 - 10px); }
+.tunnel__row--bottom { top: calc(var(--h) * 0.5 + 10px); }
+.tunnel__row img { position: absolute; width: var(--w); height: var(--h); left: calc(var(--w) / -2); top: calc(var(--h) / -2); max-width: none; object-fit: cover; border-radius: 14px; backface-visibility: hidden; transform: rotateY(var(--a)) translateZ(calc(var(--r) * -1)); }
+@media (max-width: 760px) { .tunnel { --w: 210px; --h: 140px; --r: 500px; perspective: 460px; } .tunnel__scene { transform: translateZ(340px); } }
+.converge__canvas { opacity: calc(1 - var(--logo, 0)); }

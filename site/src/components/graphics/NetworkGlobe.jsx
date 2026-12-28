@@ -74,7 +74,7 @@ export default function NetworkGlobe({ className = '' }) {
 
       // atmosphere
       const glow = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.32)
-      glow.addColorStop(0, 'rgba(150,242,0,0.20)'); glow.addColorStop(0.35, 'rgba(139,108,240,0.12)'); glow.addColorStop(1, 'rgba(139,108,240,0)')
+      glow.addColorStop(0, 'rgba(150,242,0,0.20)'); glow.addColorStop(0.35, 'rgba(211,190,228,0.12)'); glow.addColorStop(1, 'rgba(211,190,228,0)')
       ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, R * 1.32, 0, Math.PI * 2); ctx.fill()
 
       // far side of the planet, seen faintly through the sphere
@@ -104,7 +104,7 @@ export default function NetworkGlobe({ className = '' }) {
         const lit = Math.max(0, p.x * L[0] + p.y * L[1] + p.z * L[2])
         const a = 0.22 + lit * 0.7
         const r = 0.5 + p.z * 1.15
-        ctx.fillStyle = lit > 0.78 ? `rgba(225,255,170,${a})` : `rgba(214,196,236,${a})`
+        ctx.fillStyle = lit > 0.78 ? `rgba(199,255,109,${a})` : `rgba(211,190,228,${a})`
         ctx.beginPath(); ctx.arc(p.X, p.Y, r, 0, Math.PI * 2); ctx.fill()
       }
 

@@ -6,11 +6,11 @@ import useInView from '../../lib/useInView'
  *  • sweeps in when scrolled into view (CSS, see .donut2__wipe)
  *  • gently cycles through its segments, showing each value in the centre
  *  • hover a segment or a legend row to highlight it (pauses the cycle)
- * Colour order (lime, violet, pale lime, magenta) passes colour-blind checks
- * for adjacent segments; every segment is also named with its percentage, and
- * a data table is provided for screen readers. Static for reduced motion.
+ * Brand palette only (lime, lavender, magenta, pale lime). Colour is never the
+ * only cue: segments have gaps, names and percentages, and there is a data
+ * table for screen readers. Static for reduced motion.
  */
-const COLORS = ['#96F200', '#8B6CF0', '#EFFFD5', '#FD67F2']
+const COLORS = ['#96F200', '#D3BEE4', '#FD67F2', '#EFFFD5']
 const R = 42
 const C = 2 * Math.PI * R
 const GAP = 1.4
