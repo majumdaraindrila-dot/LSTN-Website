@@ -44,32 +44,59 @@ export const founders = [
     name: 'Nicholas C. Fiorenza',
     role: 'Co-Founder',
     bio: 'Entrepreneur and community builder with 15+ years of industry experience. Building and growing life sciences startups and communities since 2018.',
-    image: '/images/people/nicholas-fiorenza.webp', // TODO replace — brief notes this photo needs to change
-    linkedin: '', // TODO add LinkedIn profile URL
+    image: '/images/people/nicholas-fiorenza.webp', // TODO replace: brief notes this photo needs to change
+    linkedin: 'https://www.linkedin.com/in/nicholascharlesfiorenza/',
   },
   {
     name: 'Csaba Bujna',
     role: 'Co-Founder',
     bio: 'European Director of Life Sciences Business Development with 15+ years of industry experience. Building and growing professional communities since 2011.',
     image: '/images/people/csaba-bujna.webp',
-    linkedin: '', // TODO add LinkedIn profile URL
+    linkedin: 'https://www.linkedin.com/in/csababujna/',
   },
 ]
 
 /**
- * 2027 Volunteers & Ambassadors roster (About page). Shown as a roster, not group photos.
- * TODO: fill in real names, roles, hubs, headshots (Sasha's photos) and LinkedIn links.
- * Leave image '' to show initials. Remove `placeholder: true` once a row is real.
+ * Volunteers & Ambassadors (About page), in three groups.
+ * Photos: save a square headshot as /images/people/<first-last>.webp and set `image`
+ * to that path. Leave image '' to show initials.
  */
-export const team = [
-  { name: 'Belma', role: 'Team', hub: '', image: '', linkedin: '', placeholder: true }, // TODO full name + role
-  { name: 'Ambassador', role: 'Ambassador', hub: 'Berlin', image: '', linkedin: '', placeholder: true },
-  { name: 'Ambassador', role: 'Ambassador', hub: 'Rhein-Main-Neckar', image: '', linkedin: '', placeholder: true },
-  { name: 'Ambassador', role: 'Ambassador', hub: 'Basel–Zürich', image: '', linkedin: '', placeholder: true },
-  { name: 'Volunteer', role: 'Volunteer', hub: 'Berlin', image: '', linkedin: '', placeholder: true },
-  { name: 'Volunteer', role: 'Volunteer', hub: 'Berlin', image: '', linkedin: '', placeholder: true },
-  { name: 'Volunteer', role: 'Volunteer', hub: 'Rhein-Main-Neckar', image: '', linkedin: '', placeholder: true },
-  { name: 'Volunteer', role: 'Volunteer', hub: 'Basel–Zürich', image: '', linkedin: '', placeholder: true },
+export const chapterLeads = [
+  { name: 'Nicholas Fiorenza', hub: 'Berlin', image: '/images/people/nicholas-fiorenza.webp', linkedin: 'https://www.linkedin.com/in/nicholascharlesfiorenza/' },
+  { name: 'Csaba Bujna', hub: 'Switzerland', image: '/images/people/csaba-bujna.webp', linkedin: 'https://www.linkedin.com/in/csababujna/' },
+  { name: 'Belma Alispahić', hub: 'Rhein-Main', image: '', linkedin: 'https://www.linkedin.com/in/balispahic/' },
+]
+
+export const volunteers = [
+  { name: 'Aindrila Majumdar', image: '', linkedin: 'https://www.linkedin.com/in/aindrila-majumdar-5b48721b4/' },
+  { name: 'Alexandra Vasilyeva', image: '', linkedin: 'https://www.linkedin.com/in/alexandra-vasilyeva-dphil-146b031a9/' },
+  { name: 'Avani Srivastava', image: '', linkedin: 'https://www.linkedin.com/in/avani-srivastava-a60b021b1/' },
+  { name: 'Benjamin Adeline', image: '', linkedin: 'https://www.linkedin.com/in/benjamin-adeline-cybersecurity/' },
+  { name: 'Ishwari Katwe', image: '', linkedin: 'https://www.linkedin.com/in/ishwari-katwe/' },
+  { name: 'Nerea Lopez', image: '', linkedin: 'https://www.linkedin.com/in/nerea-lopez-berlin/' },
+  { name: 'Pooja Sarngadharan', image: '', linkedin: 'https://www.linkedin.com/in/pooja-sarngadharan-phd-b36b64211/' },
+  { name: 'Priya Bose', image: '', linkedin: 'https://www.linkedin.com/in/priyabose/' },
+  { name: 'Rana Madanat', image: '', linkedin: 'https://www.linkedin.com/in/ranamadanat/' },
+  { name: 'Rita Moldován', image: '', linkedin: 'https://www.linkedin.com/in/rita-moldovan/' },
+]
+
+export const ambassadors = [
+  { name: 'Angelina Lesnikova', image: '', linkedin: 'https://www.linkedin.com/in/angelina-lesnikova/' },
+  { name: 'Anita Puppe', image: '', linkedin: 'https://www.linkedin.com/in/dr-anita-puppe/' },
+  { name: 'Bertram Weiss', image: '', linkedin: 'https://www.linkedin.com/in/drbertramweiss/' },
+  { name: 'Daniela Nippraschk', image: '', linkedin: 'https://www.linkedin.com/in/daniela-nippraschk-a21a20212/' },
+  { name: 'Dennis Kwiatkowski', image: '', linkedin: 'https://www.linkedin.com/in/dennis-kwiatkowski/' },
+  { name: 'Giulio Napolitano', image: '', linkedin: 'https://www.linkedin.com/in/giulio-napolitano/' },
+  { name: 'Henrik Seidel', image: '', linkedin: 'https://www.linkedin.com/in/henrikseidel/' },
+  { name: 'Ilya Vladimirskiy', image: '', linkedin: 'https://www.linkedin.com/in/ilya-vladimirskiy/' },
+  { name: 'Luka Nicin', image: '', linkedin: 'https://www.linkedin.com/in/lukanicin/' },
+  { name: 'Niklas Laasch', image: '', linkedin: 'https://www.linkedin.com/in/laasch/' },
+  { name: 'Oliver Mende', image: '', linkedin: 'https://www.linkedin.com/in/oliver-mende/' },
+  { name: 'Pablo-David Rojas', image: '', linkedin: 'https://www.linkedin.com/in/pablo-rojas/' },
+  { name: 'Holger Brämer', image: '', linkedin: 'https://www.linkedin.com/in/holgerbraemer/' },
+  { name: 'Nikolai Genov', image: '', linkedin: 'https://www.linkedin.com/in/dr-nikolai-genov-61a69b12b/' },
+  { name: 'Thibault Geoui', image: '', linkedin: 'https://www.linkedin.com/in/thibaultgeoui/' },
+  { name: 'Nuno Valerio', image: '', linkedin: 'https://www.linkedin.com/in/nunovalerio/' },
 ]
 
 const org = (file, name) => ({ name, src: `/images/logos/organizations/${file}.png` })

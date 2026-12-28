@@ -78,3 +78,8 @@ Every item below is a placeholder or an unconfirmed value in the current build. 
 
 - [ ] Set `to_email`, `from_email`, `allowed_origins` in `public/api/config.php`
 - [ ] Send a test submission after upload
+
+## Volunteers & Ambassadors photos
+- Headshots still needed for Belma Alispahić and all volunteers/ambassadors (initials shown for now).
+- Save each as a square image in site/public/images/people/<first-last>.webp and set `image` in site/src/content/shared.js.
+- Confirm spelling: "Dennis Kwiatkowski" (list said Kwatkowski; LinkedIn URL says kwiatkowski).

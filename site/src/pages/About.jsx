@@ -1,6 +1,6 @@
 import { Target, Telescope, MapPin } from 'lucide-react'
 import { about as c } from '../content/pages'
-import { founders, team } from '../content/shared'
+import { founders, chapterLeads, volunteers, ambassadors } from '../content/shared'
 import PageHero from '../components/ui/PageHero'
 import SectionHead from '../components/ui/SectionHead'
 import Reveal from '../components/ui/Reveal'
@@ -8,7 +8,45 @@ import Backdrop from '../components/ui/Backdrop'
 import { LinkedInIcon } from '../components/ui/Icon'
 import CtaBand from '../components/ui/CtaBand'
 
-const initials = (n) => n.split(' ').map((p) => p[0]).slice(0, 2).join('')
+const initials = (n) => { const w = n.replace(/-/g, ' ').split(' ').filter(Boolean); return (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase() }
+
+function Avatar({ person, size }) {
+  return (
+    <span className={`crew-avatar ${size === 'lg' ? 'crew-avatar--lg' : ''}`} aria-hidden="true">
+      {person.image ? <img src={person.image} alt="" loading="lazy" /> : initials(person.name)}
+    </span>
+  )
+}
+
+function InLink({ person }) {
+  return (
+    <a className="crew-in" href={person.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${person.name} on LinkedIn (opens in a new tab)`}>
+      <LinkedInIcon width={15} height={15} />
+    </a>
+  )
+}
+
+function CrewTile({ person }) {
+  return (
+    <li className="crew-tile">
+      <Avatar person={person} />
+      <strong>{person.name}</strong>
+      <InLink person={person} />
+    </li>
+  )
+}
+
+function CrewGroup({ id, group, count, children }) {
+  return (
+    <div className="crew-group" aria-labelledby={`crew-${id}`}>
+      <Reveal className="crew-group__head">
+        <h3 id={`crew-${id}`}>{group.title} <span className="crew-group__count">{count}</span></h3>
+        <p>{group.text}</p>
+      </Reveal>
+      {children}
+    </div>
+  )
+}
 
 export default function About() {
   return (
@@ -46,7 +84,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* Founders & team */}
+      {/* Founders */}
       <section className="section section--white" aria-labelledby="team-title">
         <Backdrop src="/images/photos/events/bd-roundtable-lights.webp" tone="light" side="right" position="center 35%" />
         <div className="container">
@@ -71,28 +109,43 @@ export default function About() {
             ))}
           </div>
 
-          <Reveal className="mt-xl roster-head">
-            <h3 className="logo-wall__title">{c.team.volunteersTitle}</h3>
-            {c.team.volunteersNote && <p className="roster-head__note">{c.team.volunteersNote}</p>}
+        </div>
+      </section>
+
+      {/* Volunteers and Ambassadors: chapter leads, volunteers, ambassadors */}
+      <section className="section section--light" aria-labelledby="crew-title">
+        <Backdrop src="/images/photos/events/team-volunteers.webp" tone="light" position="center 30%" />
+        <div className="container">
+          <SectionHead eyebrow={c.crew.eyebrow} title={<span id="crew-title">{c.crew.title}</span>} text={c.crew.text} layout="split" />
+          <Reveal as="figure" className="crew-photo">
+            <img src="/images/photos/events/team-berlin-2026.webp" alt="Our Berlin volunteer team in purple LSTN shirts at an event booth" loading="lazy" />
+            <figcaption>{c.crew.photoCaption}</figcaption>
           </Reveal>
-          <Reveal as="ul" className="roster">
-            {team.map((m, i) => (
-              <li key={i} className={`roster__item ${m.placeholder ? 'is-placeholder' : ''}`}>
-                <span className="roster__avatar">
-                  {m.image ? <img src={m.image} alt="" loading="lazy" /> : initials(m.name)}
-                </span>
-                <span className="roster__text">
+
+          <CrewGroup id="leads" group={c.crew.groups.leads} count={chapterLeads.length}>
+            <Reveal as="ul" className="crew-leads">
+              {chapterLeads.map((m) => (
+                <li key={m.name} className="crew-lead">
+                  <Avatar person={m} size="lg" />
                   <strong>{m.name}</strong>
-                  <small>{m.role}{m.hub && <> · <MapPin aria-hidden="true" />{m.hub}</>}</small>
-                </span>
-                {m.linkedin && (
-                  <a className="roster__in" href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} on LinkedIn (opens in a new tab)`}>
-                    <LinkedInIcon width={16} height={16} />
-                  </a>
-                )}
-              </li>
-            ))}
-          </Reveal>
+                  <span className="crew-lead__hub"><MapPin aria-hidden="true" />{m.hub}</span>
+                  <InLink person={m} />
+                </li>
+              ))}
+            </Reveal>
+          </CrewGroup>
+
+          <CrewGroup id="volunteers" group={c.crew.groups.volunteers} count={volunteers.length}>
+            <Reveal as="ul" className="crew-grid">
+              {volunteers.map((m) => <CrewTile key={m.name} person={m} />)}
+            </Reveal>
+          </CrewGroup>
+
+          <CrewGroup id="ambassadors" group={c.crew.groups.ambassadors} count={ambassadors.length}>
+            <Reveal as="ul" className="crew-grid crew-grid--4">
+              {ambassadors.map((m) => <CrewTile key={m.name} person={m} />)}
+            </Reveal>
+          </CrewGroup>
         </div>
       </section>
 

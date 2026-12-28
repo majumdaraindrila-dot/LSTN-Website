@@ -123,11 +123,20 @@ export const about = {
     image: '/images/photos/events/matched-conversation.webp',
   },
   team: {
-    eyebrow: 'Founders & team',
+    eyebrow: 'Founders',
     title: 'The people behind the network.',
     text: 'Built by Life Sciences leaders and builders, and powered by volunteers and ambassadors in every hub.',
-    volunteersTitle: '2027 Volunteers & Ambassadors',
-    volunteersNote: 'Roster to be confirmed. Professional headshots in progress.', // TODO remove when roster is final
+  },
+  crew: {
+    eyebrow: 'Volunteers and Ambassadors',
+    title: 'The people who make it happen.',
+    text: 'Chapter leads run each hub, volunteers bring every event to life, and ambassadors open doors across the industry.',
+    photoCaption: 'The Berlin team, 2026',
+    groups: {
+      leads: { title: 'Chapter Leads', text: 'Running each hub.' },
+      volunteers: { title: 'Volunteers', text: 'Making every event happen.' },
+      ambassadors: { title: 'Ambassadors', text: 'Opening doors across the industry.' },
+    },
   },
   finalCta: {
     title: 'The future of health is built together.',

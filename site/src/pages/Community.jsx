@@ -143,7 +143,9 @@ export default function Community() {
               <StatCounter {...stats.events} />
             </div>
             <Reveal>
-              <Placeholder light label={c.proof.quotePlaceholder} hint="Add it to testimonials in content/shared.js" style={{ minHeight: 200 }} />
+              <figure className="media proof-photo">
+                <img src="/images/photos/events/roundtable-talk-room.webp" alt="A full room of members at round tables listening to speakers at one of our events" loading="lazy" />
+              </figure>
             </Reveal>
           </div>
         </div>
