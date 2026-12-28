@@ -44,7 +44,7 @@ export const founders = [
     name: 'Nicholas C. Fiorenza',
     role: 'Co-Founder',
     bio: 'Entrepreneur and community builder with 15+ years of industry experience. Building and growing life sciences startups and communities since 2018.',
-    image: '/images/people/nicholas-fiorenza.webp', // TODO replace: brief notes this photo needs to change
+    image: '/images/people/nicholas-fiorenza.webp',
     linkedin: 'https://www.linkedin.com/in/nicholascharlesfiorenza/',
   },
   {
@@ -62,7 +62,7 @@ export const founders = [
  * to that path. Leave image '' to show initials.
  */
 export const chapterLeads = [
-  { name: 'Nicholas Fiorenza', hub: 'Berlin', image: '/images/people/nicholas-fiorenza.webp', linkedin: 'https://www.linkedin.com/in/nicholascharlesfiorenza/' },
+  { name: 'Nicholas Fiorenza', hub: 'Berlin', image: '/images/people/nicholas-fiorenza-avatar.webp', linkedin: 'https://www.linkedin.com/in/nicholascharlesfiorenza/' },
   { name: 'Csaba Bujna', hub: 'Switzerland', image: '/images/people/csaba-bujna.webp', linkedin: 'https://www.linkedin.com/in/csababujna/' },
   { name: 'Belma Alispahić', hub: 'Rhein-Main', image: '/images/people/belma-alispahic.webp', linkedin: 'https://www.linkedin.com/in/balispahic/' },
 ]
@@ -90,13 +90,13 @@ export const ambassadors = [
   { name: 'Henrik Seidel', image: '/images/people/henrik-seidel.webp', linkedin: 'https://www.linkedin.com/in/henrikseidel/' },
   { name: 'Ilya Vladimirskiy', image: '/images/people/ilya-vladimirskiy.webp', linkedin: 'https://www.linkedin.com/in/ilya-vladimirskiy/' },
   { name: 'Luka Nićin', image: '/images/people/luka-nicin.webp', linkedin: 'https://www.linkedin.com/in/lukanicin/' },
-  { name: 'Niklas Laasch', image: '', linkedin: 'https://www.linkedin.com/in/laasch/' },
-  { name: 'Oliver Mende', image: '', linkedin: 'https://www.linkedin.com/in/oliver-mende/' },
-  { name: 'Pablo-David Rojas', image: '', linkedin: 'https://www.linkedin.com/in/pablo-rojas/' },
-  { name: 'Holger Brämer', image: '', linkedin: 'https://www.linkedin.com/in/holgerbraemer/' },
-  { name: 'Nikolai Genov', image: '', linkedin: 'https://www.linkedin.com/in/dr-nikolai-genov-61a69b12b/' },
-  { name: 'Thibault Geoui', image: '', linkedin: 'https://www.linkedin.com/in/thibaultgeoui/' },
-  { name: 'Nuno Valerio', image: '', linkedin: 'https://www.linkedin.com/in/nunovalerio/' },
+  { name: 'Niklas Laasch', image: '/images/people/niklas-laasch.webp', linkedin: 'https://www.linkedin.com/in/laasch/' },
+  { name: 'Oliver Mende', image: '/images/people/oliver-mende.webp', linkedin: 'https://www.linkedin.com/in/oliver-mende/' },
+  { name: 'Pablo-David Rojas', image: '/images/people/pablo-david-rojas.webp', linkedin: 'https://www.linkedin.com/in/pablo-rojas/' },
+  { name: 'Holger Brämer', image: '/images/people/holger-braemer.webp', linkedin: 'https://www.linkedin.com/in/holgerbraemer/' },
+  { name: 'Nikolai Genov', image: '/images/people/nikolai-genov.webp', linkedin: 'https://www.linkedin.com/in/dr-nikolai-genov-61a69b12b/' },
+  { name: 'Thibault Geoui', image: '/images/people/thibault-geoui.webp', linkedin: 'https://www.linkedin.com/in/thibaultgeoui/' },
+  { name: 'Nuno Valério', image: '/images/people/nuno-valerio.webp', linkedin: 'https://www.linkedin.com/in/nunovalerio/' },
 ]
 
 const org = (file, name) => ({ name, src: `/images/logos/organizations/${file}.png` })

@@ -114,7 +114,7 @@ export default function About() {
 
       {/* Volunteers and Ambassadors: chapter leads, volunteers, ambassadors */}
       <section className="section section--light" aria-labelledby="crew-title">
-        <Backdrop src="/images/photos/events/team-volunteers.webp" tone="light" position="center 30%" />
+        <Backdrop src="/images/photos/events/pairs-networking-room.webp" tone="light" position="center 60%" />
         <div className="container">
           <SectionHead eyebrow={c.crew.eyebrow} title={<span id="crew-title">{c.crew.title}</span>} text={c.crew.text} layout="split" />
           <Reveal as="figure" className="crew-photo">
